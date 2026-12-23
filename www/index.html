@@ -264,16 +264,18 @@
   </div>
 
   <!-- Popup Flutuante da Kuromi ao Acertar Palavra (SEM empurrar a grade!) -->
-  <div id="cw-word-popup" onclick="hideWordPopup()" class="fixed top-14 left-1/2 -translate-x-1/2 z-[65] hidden w-[92%] max-w-md rounded-2xl bg-[#1F2D2B] dark:bg-[#192926] border-2 border-emerald-400/80 text-white p-2.5 shadow-2xl cursor-pointer items-center gap-2.5">
-    <div id="cw-banner-kuromi" class="w-11 h-11 shrink-0 anim-cheer"></div>
-    <div class="min-w-0 flex-1 space-y-0.5">
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span id="cw-word-popup-title" class="text-xs font-bold text-emerald-300"></span>
-        <span id="cw-note-ref" class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 hidden"></span>
+  <div id="cw-word-popup-wrap" class="fixed inset-x-0 top-14 z-[65] hidden justify-center px-3 pointer-events-none">
+    <div id="cw-word-popup" onclick="hideWordPopup()" class="pointer-events-auto w-full max-w-md rounded-2xl bg-[#1F2D2B] dark:bg-[#192926] border-2 border-emerald-400/80 text-white p-2.5 shadow-2xl cursor-pointer flex items-center gap-2.5">
+      <div id="cw-banner-kuromi" class="w-11 h-11 shrink-0 anim-cheer"></div>
+      <div class="min-w-0 flex-1 space-y-0.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="cw-word-popup-title" class="text-xs font-bold text-emerald-300"></span>
+          <span id="cw-note-ref" class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 hidden"></span>
+        </div>
+        <p id="cw-note-text" class="text-[11px] leading-snug text-emerald-50/95 line-clamp-3"></p>
       </div>
-      <p id="cw-note-text" class="text-[11px] leading-snug text-emerald-50/95 line-clamp-2"></p>
+      <span class="text-xs opacity-70 shrink-0 pr-0.5">✕</span>
     </div>
-    <span class="text-xs opacity-70 shrink-0 pr-0.5">✕</span>
   </div>
 
   <!-- ==================== CABEÇALHO COMPACTO ==================== -->
@@ -713,7 +715,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast-box" class="fixed top-14 left-1/2 -translate-x-1/2 z-[92] flex flex-col gap-2 w-[90%] max-w-xs pointer-events-none"></div>
+  <div id="toast-box" class="fixed inset-x-0 top-14 z-[92] flex flex-col items-center gap-2 px-4 pointer-events-none"></div>
 
   <script>
     // ==================== UTILITÁRIOS DE SEGURANÇA ====================
@@ -1450,13 +1452,16 @@
     function showToast(msg) {
       const box = document.getElementById('toast-box');
       const el = document.createElement('div');
-      el.className = 'bg-[#211733] text-white border border-km-pink/60 px-4 py-2 rounded-2xl shadow-lg text-xs font-bold text-center screen-enter';
+      el.className = 'w-full max-w-xs bg-[#211733] text-white border border-km-pink/60 px-4 py-2 rounded-2xl shadow-lg text-xs font-bold text-center screen-enter';
       el.textContent = msg;
       box.appendChild(el);
       setTimeout(() => { if (el.parentNode) el.remove(); }, 2800);
     }
 
     function showWordPopup(entry) {
+      const toastBox = document.getElementById('toast-box');
+      if (toastBox) toastBox.innerHTML = '';
+      const wrap = document.getElementById('cw-word-popup-wrap');
       const popup = document.getElementById('cw-word-popup');
       const refEl = document.getElementById('cw-note-ref');
       document.getElementById('cw-word-popup-title').textContent = `✨ ${entry.display || entry.word} completa!`;
@@ -1467,18 +1472,24 @@
         refEl.classList.add('hidden');
       }
       document.getElementById('cw-note-text').textContent = entry.note;
-      popup.classList.remove('hidden');
-      popup.classList.add('flex', 'anim-bounce-in');
+      wrap.classList.remove('hidden');
+      wrap.classList.add('flex');
+      popup.classList.remove('anim-bounce-in');
+      void popup.offsetWidth;
+      popup.classList.add('anim-bounce-in');
       clearTimeout(wordPopupTimer);
       wordPopupTimer = setTimeout(hideWordPopup, 4800);
     }
 
     function hideWordPopup() {
       clearTimeout(wordPopupTimer);
+      const wrap = document.getElementById('cw-word-popup-wrap');
       const popup = document.getElementById('cw-word-popup');
-      if (!popup) return;
-      popup.classList.add('hidden');
-      popup.classList.remove('flex', 'anim-bounce-in');
+      if (wrap) {
+        wrap.classList.add('hidden');
+        wrap.classList.remove('flex');
+      }
+      if (popup) popup.classList.remove('anim-bounce-in');
     }
 
     function fireConfetti(count = 24) {
