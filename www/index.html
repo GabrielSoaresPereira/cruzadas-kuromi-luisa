@@ -50,6 +50,10 @@
       0%, 92%, 100% { transform: scaleY(1); }
       96% { transform: scaleY(0.1); }
     }
+    @keyframes kuroSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
     @keyframes confettiFall {
       0% { opacity: 1; transform: translateY(-20px) translateX(0) rotate(0deg) scale(0.85); }
       85% { opacity: 1; }
@@ -62,6 +66,7 @@
 
     .anim-float { animation: kuroFloat 3.4s ease-in-out infinite; }
     .anim-pop { animation: kuroPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .anim-spin { display: inline-block; animation: kuroSpin 0.85s linear infinite; }
     .kuro-eye { transform-box: fill-box; transform-origin: center; animation: kuroBlink 4.2s infinite; }
     .screen-enter { animation: fadeUp 0.22s ease-out; }
 
@@ -156,6 +161,8 @@
       transition: transform 0.08s ease, background-color 0.12s ease;
     }
     .cw-key:active { transform: scale(0.93); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-km-lightBg text-km-ink dark:bg-km-bg dark:text-purple-50 font-sans min-h-screen flex flex-col transition-colors duration-200">
@@ -239,7 +246,7 @@
             <span class="text-lg">📖</span>
             <h3 class="font-display text-base font-bold">Lembrete de Estudo da Luisa</h3>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-km-lav/20 text-purple-700 dark:text-km-lav">
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-km-lav/20 text-purple-700 dark:text-km-lav whitespace-nowrap shrink-0">
             🔥 <span id="study-count">0</span> dias
           </span>
         </div>
@@ -272,43 +279,85 @@
       <!-- Card Principal: Palavras Cruzadas Psicanalíticas -->
       <div class="space-y-3">
         <h3 class="font-display text-base font-bold px-1">Estudo passivo brincando</h3>
-        <button onclick="switchScreen('crossword')" class="w-full text-left group bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/70 rounded-3xl p-5 shadow-sm transition active:scale-[0.99] space-y-3.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-km-pink/15 text-2xl flex items-center justify-center shrink-0">✏️</div>
-              <div>
-                <h4 class="font-display text-lg font-bold group-hover:text-km-pink transition">Palavras Cruzadas de Psicanálise</h4>
-                <p class="text-xs text-purple-700/70 dark:text-km-lav/80 mt-0.5 leading-relaxed">4 cruzadas temáticas com notas da Kuromi a cada conceito resolvido.</p>
+        <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-3xl p-5 shadow-sm space-y-3.5">
+          <button onclick="switchScreen('crossword')" class="w-full text-left group space-y-3.5 focus:outline-none">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-km-pink/15 text-2xl flex items-center justify-center shrink-0">✏️</div>
+                <div class="min-w-0">
+                  <h4 class="font-display text-lg font-bold group-hover:text-km-pink transition leading-tight">Palavras Cruzadas de Psicanálise</h4>
+                  <p id="home-cw-subtitle" class="text-xs text-purple-700/70 dark:text-km-lav/80 mt-0.5 leading-relaxed"></p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-purple-700 dark:text-km-lav">
+                  🏆 <span id="home-cw-wins">0</span>
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-km-pink/15 text-km-pinkDark dark:text-km-pink">
+                  🧠 <span id="home-cw-mastered">0/0</span>
+                </span>
               </div>
             </div>
-            <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-purple-700 dark:text-km-lav">
-              🏆 <span id="home-cw-wins">0</span>
-            </span>
+            <div id="home-cw-pills" class="flex flex-wrap gap-1.5"></div>
+          </button>
+
+          <div class="flex gap-2 pt-1 border-t border-km-lightBorder/80 dark:border-km-border/80">
+            <button onclick="quickNewCrosswordFromHome()" class="flex-1 py-2.5 px-3 rounded-2xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm shadow-km-pink/20 transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+              <span>🎲</span>
+              <span>Gerar nova cruzada</span>
+            </button>
+            <button onclick="openBankModal()" class="py-2.5 px-3.5 rounded-2xl text-xs font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink text-purple-800 dark:text-km-lav transition flex items-center justify-center gap-1.5">
+              <span>☁️</span>
+              <span>Banco</span>
+            </button>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-lav/15 text-purple-700 dark:text-km-lav">Freud: Base &amp; Tópicas</span>
-            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-pink/15 text-km-pinkDark dark:text-km-pink">Estruturas &amp; Casos</span>
-            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-lav/15 text-purple-700 dark:text-km-lav">Técnica Clínica</span>
-            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-pink/15 text-km-pinkDark dark:text-km-pink">Ferenczi &amp; Winnicott</span>
-          </div>
-        </button>
+        </div>
       </div>
     </section>
 
     <!-- ==================== TELA 2: PALAVRAS CRUZADAS PSICANALÍTICAS ==================== -->
-    <section id="screen-crossword" class="app-screen hidden space-y-3.5">
-      <!-- Seletor de Pacotes Temáticos -->
-      <div class="flex gap-2 overflow-x-auto pb-1" id="cw-pack-tabs"></div>
+    <section id="screen-crossword" class="app-screen hidden space-y-3">
+      <!-- Seletor de Categorias Temáticas -->
+      <div class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" id="cw-category-tabs"></div>
+
+      <!-- Barra do Banco de Cruzadas + Botões de Atualização -->
+      <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-3 shadow-sm space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <p id="cw-board-label" class="text-xs font-bold text-km-ink dark:text-white truncate"></p>
+          <p id="cw-bank-summary" class="text-[10px] font-semibold text-purple-600/80 dark:text-km-lav/80 whitespace-nowrap shrink-0"></p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="cw-new-btn" onclick="cwGenerateNewPuzzle()" title="Gerar uma cruzada inédita agora usando o banco de conceitos" class="flex-1 py-2 px-3 rounded-xl text-[11px] font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm shadow-km-pink/25 transition active:scale-95 flex items-center justify-center gap-1">
+            <span>🎲</span>
+            <span>Nova cruzada</span>
+          </button>
+          <button id="cw-sync-btn" onclick="checkRemoteBankUpdate({ showToastOnSuccess: true })" title="Atualizar banco de cruzadas" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/35 transition flex items-center justify-center gap-1 whitespace-nowrap">
+            <span id="cw-sync-icon">🔄</span>
+            <span>Atualizar</span>
+          </button>
+          <button onclick="openBankModal()" title="Gerenciar banco, versão e importação .json" class="w-9 self-stretch rounded-xl text-xs font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition flex items-center justify-center shrink-0">
+            <span>⚙️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletor de Cruzadas Prontas da Categoria -->
+      <div class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" id="cw-pack-tabs"></div>
 
       <!-- Barra de Progresso e Ações -->
       <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl px-3.5 py-2.5 shadow-sm">
-        <span class="text-xs font-bold text-km-pinkDark dark:text-km-pink">
-          Resolvidas: <span id="cw-solved-count">0</span>/<span id="cw-total-count">0</span>
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-km-pinkDark dark:text-km-pink">
+            Resolvidas: <span id="cw-solved-count">0</span>/<span id="cw-total-count">0</span>
+          </span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-purple-700 dark:text-km-lav">
+            🧠 <span id="cw-mastered-pill">0/0</span>
+          </span>
+        </div>
         <div class="flex items-center gap-1.5">
           <button onclick="cwRevealLetter()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/30 transition">💡 Letra</button>
           <button onclick="cwCheckBoard()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-pink/15 text-km-pinkDark dark:text-km-pink hover:bg-km-pink/25 transition">✓ Conferir</button>
-          <button onclick="cwResetPuzzle()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition">🔄 Limpar</button>
+          <button onclick="cwResetPuzzle()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition">↺ Limpar</button>
         </div>
       </div>
 
@@ -316,9 +365,10 @@
       <div class="rounded-2xl bg-gradient-to-r from-[#2A1845] to-[#361B4A] text-white border border-km-pink/45 p-3 shadow-sm flex items-center gap-2">
         <button onclick="cwCycleWord(-1)" aria-label="Dica anterior" class="w-8 h-8 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm flex items-center justify-center transition">‹</button>
         <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5 mb-0.5">
+          <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
             <span id="cw-clue-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-km-pink text-white">1H</span>
-            <span id="cw-clue-len" class="text-[10px] text-purple-200/80 font-semibold"></span>
+            <span id="cw-clue-len" class="text-[10px] text-purple-200/85 font-semibold"></span>
+            <span id="cw-clue-ref" class="text-[10px] px-1.5 py-0.2 rounded bg-white/10 text-pink-200 font-semibold hidden"></span>
           </div>
           <p id="cw-active-clue" class="text-xs sm:text-sm font-medium leading-snug"></p>
         </div>
@@ -326,9 +376,12 @@
       </div>
 
       <!-- Mini-Nota de Estudo Passivo da Kuromi (ao acertar palavra) -->
-      <div id="cw-note-banner" class="hidden rounded-2xl bg-emerald-500/15 dark:bg-emerald-500/15 border border-emerald-500/40 p-3 shadow-sm flex items-center gap-3">
+      <div id="cw-note-banner" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/40 p-3 shadow-sm flex items-center gap-3">
         <div id="cw-banner-kuromi" class="w-11 h-11 shrink-0"></div>
-        <p id="cw-note-text" class="text-xs leading-relaxed text-emerald-950 dark:text-emerald-100 font-medium"></p>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <p id="cw-note-ref" class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 hidden"></p>
+          <p id="cw-note-text" class="text-xs leading-relaxed text-emerald-950 dark:text-emerald-100 font-medium"></p>
+        </div>
       </div>
 
       <!-- Grade das Palavras Cruzadas -->
@@ -368,6 +421,92 @@
     </div>
   </nav>
 
+  <!-- ==================== MODAL: BANCO DE PALAVRAS CRUZADAS ==================== -->
+  <div id="modal-bank" class="fixed inset-0 z-[72] hidden items-center justify-center bg-km-bg/80 backdrop-blur-sm p-4" onclick="if (event.target === this) closeBankModal()">
+    <div class="bg-white dark:bg-km-card border-2 border-km-pink/70 rounded-3xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="bank-modal-kuromi" class="w-11 h-11 shrink-0"></div>
+          <div class="leading-tight min-w-0">
+            <h3 class="font-display text-lg font-bold text-km-pinkDark dark:text-km-pink truncate">Banco de Cruzadas</h3>
+            <p id="bank-modal-origin" class="text-[11px] text-purple-700/75 dark:text-km-lav/80 leading-snug"></p>
+          </div>
+        </div>
+        <button onclick="closeBankModal()" aria-label="Fechar" class="w-8 h-8 rounded-xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-sm font-bold hover:border-km-pink transition shrink-0">✕</button>
+      </div>
+
+      <!-- Estatísticas do Banco -->
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="p-2.5 rounded-2xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border">
+          <p id="bank-stat-words" class="font-display text-lg font-bold text-km-pinkDark dark:text-km-pink">0</p>
+          <p class="text-[10px] font-semibold text-purple-700/75 dark:text-km-lav/80">Conceitos</p>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border">
+          <p id="bank-stat-packs" class="font-display text-lg font-bold text-purple-700 dark:text-km-lav">0</p>
+          <p class="text-[10px] font-semibold text-purple-700/75 dark:text-km-lav/80">Prontas</p>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border">
+          <p id="bank-stat-mastered" class="font-display text-lg font-bold text-emerald-600 dark:text-emerald-400">0</p>
+          <p class="text-[10px] font-semibold text-purple-700/75 dark:text-km-lav/80">Dominados</p>
+        </div>
+      </div>
+
+      <!-- Metadados de Versão -->
+      <div class="p-3 rounded-2xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-[11px] space-y-1 text-purple-800/90 dark:text-purple-100/85">
+        <div class="flex justify-between gap-2">
+          <span class="opacity-75">Versão ativa:</span>
+          <strong id="bank-meta-version">v2.0.0</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="opacity-75">Atualizado em:</span>
+          <strong id="bank-meta-date">-</strong>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="opacity-75">Última verificação:</span>
+          <strong id="bank-meta-checked">Ainda não verificada</strong>
+        </div>
+      </div>
+
+      <!-- Feedback da atualização -->
+      <div id="bank-feedback-box" class="hidden p-3 rounded-2xl text-[11px] leading-relaxed font-medium border"></div>
+
+      <!-- Ações principais -->
+      <div class="space-y-2">
+        <button id="bank-modal-sync-btn" onclick="checkRemoteBankUpdate({ showModalFeedback: true, showToastOnSuccess: true })" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+          <span id="bank-modal-sync-icon">🔄</span>
+          <span>Atualizar banco online</span>
+        </button>
+        <button onclick="closeBankModal(); switchScreen('crossword'); cwGenerateNewPuzzle();" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/30 transition flex items-center justify-center gap-1.5">
+          <span>🎲</span>
+          <span>Gerar nova cruzada offline agora</span>
+        </button>
+      </div>
+
+      <!-- Link do banco remoto -->
+      <div class="space-y-1.5 pt-1 border-t border-km-lightBorder dark:border-km-border">
+        <label for="bank-url-input" class="block text-[10px] font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink">Link do banco remoto (.json)</label>
+        <div class="flex gap-1.5">
+          <input id="bank-url-input" type="url" placeholder="https://.../crosswords-bank.json" class="flex-1 min-w-0 px-3 py-2 rounded-xl text-[11px] bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border focus:border-km-pink focus:outline-none" />
+          <button onclick="saveBankUrl()" class="px-3 py-2 rounded-xl text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink shrink-0 transition">Salvar</button>
+        </div>
+        <p class="text-[10px] leading-snug text-purple-700/70 dark:text-km-lav/70">
+          Dica: funciona automaticamente com um repositório GitHub público, GitHub Pages, Cloudflare ou Gist raw (HTTPS). Se o repositório for privado, você também pode importar um arquivo <code>.json</code> abaixo!
+        </p>
+      </div>
+
+      <!-- Importar / Restaurar -->
+      <div class="flex gap-2 pt-1">
+        <button onclick="document.getElementById('bank-file-input').click()" class="flex-1 py-2 px-3 rounded-xl text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition">
+          📂 Importar .json
+        </button>
+        <button onclick="restoreDefaultBank()" class="py-2 px-3 rounded-xl text-[11px] font-bold text-purple-600/85 dark:text-km-lav/80 bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition">
+          ↺ Restaurar padrão
+        </button>
+        <input id="bank-file-input" type="file" accept=".json,application/json" class="hidden" onchange="handleBankFileImport(event)" />
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL COMEMORATIVO DE VITÓRIA ==================== -->
   <div id="modal-victory" class="fixed inset-0 z-[70] hidden items-center justify-center bg-km-bg/80 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-km-card border-2 border-km-pink rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
@@ -384,7 +523,7 @@
       </div>
       <div class="flex gap-2.5 pt-1">
         <button onclick="closeVictoryModal(); switchScreen('home');" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border">Ir pro Início</button>
-        <button id="vic-play-again" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm">Jogar de novo</button>
+        <button id="vic-play-again" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm">🎲 Próxima cruzada</button>
       </div>
     </div>
   </div>
@@ -393,6 +532,50 @@
   <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-[75] flex flex-col gap-2 w-[90%] max-w-xs pointer-events-none"></div>
 
   <script>
+    // ==================== UTILITÁRIOS DE SEGURANÇA ====================
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeWord(raw) {
+      return String(raw || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/[^A-Z]/g, '');
+    }
+
+    function isSafeBankUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return false;
+      if (trimmed.startsWith('./') || trimmed.startsWith('data/')) return true;
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'https:') return true;
+        if (parsed.protocol === 'http:' && (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1')) {
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function compareVersions(a, b) {
+      const pa = String(a || '0.0.0').split('.').map(n => parseInt(n, 10) || 0);
+      const pb = String(b || '0.0.0').split('.').map(n => parseInt(n, 10) || 0);
+      const len = Math.max(pa.length, pb.length);
+      for (let i = 0; i < len; i++) {
+        const da = pa[i] || 0;
+        const db = pb[i] || 0;
+        if (da !== db) return da > db ? 1 : -1;
+      }
+      return 0;
+    }
+
     // ==================== SVGs ANIMADOS DA KUROMI (4 EXPRESSÕES) ====================
     function getKuromiSVG(mood = 'normal') {
       const eyes = mood === 'happy'
@@ -436,7 +619,7 @@
         : '';
 
       return `
-        <svg viewBox="0 0 120 112" class="w-full h-full" aria-label="Kuromi ${mood}">
+        <svg viewBox="0 0 120 112" class="w-full h-full" aria-label="Kuromi ${escapeHtml(mood)}">
           <path d="M36 42 Q22 14 14 20 Q12 34 26 52 Z" fill="#1A1226"/>
           <circle cx="14" cy="20" r="6.5" fill="#FF6EB8" stroke="#1A1226" stroke-width="1.5"/>
           <path d="M84 42 Q98 14 106 20 Q108 34 94 52 Z" fill="#1A1226"/>
@@ -461,8 +644,15 @@
       `;
     }
 
+    // ==================== BANCO PADRÃO EMBUTIDO (SINCRONIZADO) ====================
+    /* CW_BANK_START */
+    const DEFAULT_CW_BANK = {"schemaVersion":1,"bankVersion":"2.0.0","updatedAt":"2026-12-23","sourceLabel":"Banco Oficial — Edição Luisa","categories":[{"id":"freud","name":"Freud: Base & Tópicas","shortName":"Freud","emoji":"🧠","description":"Da 1ª tópica (1900) ao narcisismo, virada de 1920, 2ª tópica (Isso / Eu / Supereu) e cultura."},{"id":"estruturas","name":"Estruturas & Casos","shortName":"Estruturas","emoji":"🔍","description":"Neurose, psicose, perversão, mecanismos fundamentais e os grandes casos clínicos de Freud."},{"id":"tecnica","name":"Técnica Clínica","shortName":"Técnica","emoji":"🛋️","description":"Setting, associação livre, atenção flutuante, transferência, elaboração e Freud tardio (1937)."},{"id":"pos","name":"Ferenczi & Winnicott","shortName":"Pós-Freud","emoji":"💜","description":"Trauma real, tato, elasticidade técnica, ambiente facilitador, holding, self e o brincar."},{"id":"misto","name":"Desafio Misto","shortName":"Misto","emoji":"🎀","description":"Cruzadas sorteadas combinando conceitos de toda a trilha psicanalítica."}],"packs":[{"id":"freud","categoryId":"freud","name":"Freud: Base & Tópicas","difficulty":"Clássica","rows":11,"cols":11,"entries":[{"word":"RECALQUE","display":"RECALQUE","obraRef":"1915 • 1ª Tópica","dir":"H","r":0,"c":1,"clue":"Mecanismo que afasta representações incompatíveis da consciência (Verdrängung, 1915).","note":"RECALQUE (Verdrängung) — Mecanismo central das neuroses (Imago: \"repressão\"). O conteúdo recalcado segue ativo no inconsciente."},{"word":"EDIPO","display":"ÉDIPO","obraRef":"1923–1925 • 2ª Tópica","dir":"V","r":0,"c":2,"clue":"Complexo central da constituição subjetiva e origem do Supereu (Superego).","note":"COMPLEXO DE ÉDIPO (1923–1925) — Encruzilhada do desejo, da lei e da angústia de castração."},{"word":"PULSAO","display":"PULSÃO","obraRef":"1915 • 1ª Tópica","dir":"H","r":3,"c":2,"clue":"Conceito-limite entre o psíquico e o somático (Trieb; na Imago: \"instinto\").","note":"PULSÃO (Trieb) — Força constante distinta do instinto biológico fixo; tema central dos artigos de 1915."},{"word":"LIBIDO","display":"LIBIDO","obraRef":"1905 / 1914","dir":"V","r":3,"c":4,"clue":"Energia das pulsões sexuais que investe o Eu (Ego) e os objetos.","note":"LIBIDO — Em Introdução ao Narcisismo (1914), Freud distingue libido do Eu e libido objetal."},{"word":"ISSO","display":"ISSO","obraRef":"1923 • 2ª Tópica","dir":"V","r":5,"c":7,"clue":"Tradução direta de \"Es\" (Id) na 2ª tópica freudiana (1923).","note":"ISSO / EU / SUPEREU (Id / Ego / Superego) — Instâncias da 2ª tópica em O Eu e o Id (1923)."},{"word":"TOPICA","display":"TÓPICA","obraRef":"1900 / 1923","dir":"V","r":5,"c":9,"clue":"Modelo espacial do aparelho psíquico (Freud formulou a 1ª em 1900 e a 2ª em 1923).","note":"TÓPICA — 1ª tópica (Cs, Pcs, Ics) e 2ª tópica (Isso / Eu / Supereu — Id / Ego / Superego)."},{"word":"NARCISISMO","display":"NARCISISMO","obraRef":"1914 • Transição","dir":"H","r":6,"c":0,"clue":"Investimento libidinal no próprio Eu, estudado por Freud no texto clássico de 1914.","note":"NARCISISMO (1914) — Introduz Eu ideal e Ideal do Eu, abrindo ponte para o estudo das psicoses."},{"word":"SONHOS","display":"SONHOS","obraRef":"1900 • 1ª Tópica","dir":"H","r":8,"c":0,"clue":"Obra inaugural de 1900 (\"A Interpretação dos ___\") que traz a 1ª tópica no Cap. VII.","note":"A INTERPRETAÇÃO DOS SONHOS (1900) — No Cap. VII, Freud formula o 1º modelo do aparelho psíquico."},{"word":"ANGUSTIA","display":"ANGÚSTIA","obraRef":"1926 • 2ª Tópica","dir":"H","r":10,"c":2,"clue":"Em 1926, passa a ser compreendida como sinal de perigo que mobiliza defesas do Eu.","note":"ANGÚSTIA — Inibição, Sintoma e Angústia (1926): a segunda teoria define a angústia-sinal."}]},{"id":"estruturas","categoryId":"estruturas","name":"Estruturas & Casos","difficulty":"Clássica","rows":11,"cols":11,"entries":[{"word":"NEUROSE","display":"NEUROSE","obraRef":"1924 • 2ª Tópica","dir":"V","r":0,"c":3,"clue":"Estrutura marcada pelo conflito entre o Eu e o Isso (Id / Ego), sob o recalque.","note":"NEUROSE (1924) — O Eu preserva a realidade externa em linhas gerais recalcando exigências pulsionais."},{"word":"FETICHE","display":"FETICHE","obraRef":"1927 • 2ª Tópica","dir":"H","r":1,"c":2,"clue":"Objeto substituto que ilustra a recusa da castração no texto de 1927.","note":"O FETICHISMO (1927) — Paradigma freudiano da recusa/desmentido (Verleugnung) e da cisão do Eu."},{"word":"PERVERSAO","display":"PERVERSÃO","obraRef":"1927 / 1938–1940","dir":"H","r":3,"c":1,"clue":"Estrutura clínica ligada à recusa/desmentido (Verleugnung) da castração e cisão do Eu.","note":"PERVERSÃO — Coexistem no Eu duas correntes contraditórias: reconhece e recusa a castração."},{"word":"PSICOSE","display":"PSICOSE","obraRef":"1924 • 2ª Tópica","dir":"V","r":3,"c":1,"clue":"Conflito entre o Eu e o mundo externo, com perda e reconstrução delirante da realidade.","note":"PSICOSE (1924) — Rejeição/foraclusão e perda da realidade seguida de reconstrução delirante."},{"word":"SCHREBER","display":"SCHREBER","obraRef":"1911 • 1ª Tópica","dir":"V","r":3,"c":7,"clue":"Caso clínico de paranoia (1911) em que o delírio é lido como tentativa de cura.","note":"CASO SCHREBER (1911) — O delírio é tentativa de cura e reconstrução da realidade perdida."},{"word":"HANS","display":"HANS","obraRef":"1909 • 1ª Tópica","dir":"H","r":5,"c":7,"clue":"Menino de 5 anos (caso de 1909) cuja fobia ilustrou Édipo e castração na infância.","note":"O PEQUENO HANS (1909) — Demonstra a histeria de angústia (fobia) e a angústia de castração."},{"word":"FOBIA","display":"FOBIA","obraRef":"1909 • 1ª Tópica","dir":"H","r":8,"c":5,"clue":"Histeria de angústia observada no caso do Pequeno Hans (1909).","note":"FOBIA — Subtipo clínico da neurose ilustrado por Freud em O Pequeno Hans (1909)."},{"word":"HISTERIA","display":"HISTERIA","obraRef":"1895 / 1905","dir":"H","r":10,"c":2,"clue":"Subtipo neurótico clássico (Anna O., 1895; Dora, 1905) com sintoma conversivo.","note":"HISTERIA (1895 / 1905) — Sintoma conversivo e descoberta clínica da transferência."}]},{"id":"tecnica","categoryId":"tecnica","name":"Técnica Clínica","difficulty":"Clássica","rows":10,"cols":11,"entries":[{"word":"RESISTENCIA","display":"RESISTÊNCIA","obraRef":"1912–1914 • Técnica","dir":"H","r":0,"c":0,"clue":"Força inconsciente que se opõe ao avanço da análise e à recordação.","note":"RESISTÊNCIA — A transferência atua como motor e obstáculo da análise (1912–1914)."},{"word":"ESCUTA","display":"ESCUTA","obraRef":"1912 • Técnica","dir":"V","r":0,"c":1,"clue":"Postura do analista guiada pela atenção flutuante (Recomendações, 1912).","note":"ESCUTA ANALÍTICA — Atenção flutuante, neutralidade, abstinência e análise pessoal (1912)."},{"word":"SETTING","display":"SETTING","obraRef":"1913 • Técnica","dir":"V","r":0,"c":4,"clue":"Enquadre clínico (entrevistas preliminares, divã, tempo, honorários) que sustenta a análise.","note":"SETTING — Sobre o Início do Tratamento (1913): delimita o enquadre seguro do tratamento."},{"word":"ELABORACAO","display":"ELABORAÇÃO","obraRef":"1914 • Técnica","dir":"V","r":0,"c":6,"clue":"Terceiro termo do artigo técnico de 1914 (\"Recordar, Repetir e ___\").","note":"ELABORAÇÃO (1914) — Trabalho psíquico que articula repetição em ato (acting out) e elaboração."},{"word":"ANALISE","display":"ANÁLISE","obraRef":"1912 • Técnica","dir":"V","r":0,"c":10,"clue":"Experiência pessoal que Freud recomenda ao próprio analista em 1912.","note":"ANÁLISE PESSOAL — Pilar ético e técnico recomendado já em Recomendações aos Médicos (1912)."},{"word":"ATO","display":"ATO","obraRef":"1901 / 1914","dir":"H","r":2,"c":6,"clue":"Pode ser \"falho\" no cotidiano (1901) ou repetição em ato (acting out) na sessão (1914).","note":"ATO FALHO / ACTING OUT — Formações do inconsciente e repetição em ato no manejo clínico."},{"word":"DIVA","display":"DIVÃ","obraRef":"1913 • Técnica","dir":"V","r":5,"c":8,"clue":"Recurso clássico do setting abordado em Sobre o Início do Tratamento (1913).","note":"DIVÃ — Parte do enquadre clínico clássico que favorece a associação livre."},{"word":"ASSOCIACAO","display":"ASSOCIAÇÃO","obraRef":"1913 • Técnica","dir":"H","r":8,"c":0,"clue":"Regra fundamental da psicanálise: \"___ livre\" (1913).","note":"ASSOCIAÇÃO LIVRE (1913) — Regra fundamental apresentada em Sobre o Início do Tratamento."}]},{"id":"pos","categoryId":"pos","name":"Ferenczi & Winnicott","difficulty":"Clássica","rows":10,"cols":10,"entries":[{"word":"WINNICOTT","display":"WINNICOTT","obraRef":"1958–1988 • Pós-Freud","dir":"V","r":0,"c":5,"clue":"Pediatra e psicanalista criador dos conceitos de holding e espaço potencial.","note":"DONALD W. WINNICOTT — Aprofunda o papel do ambiente precoce, da dependência e do brincar."},{"word":"AMBIENTE","display":"AMBIENTE","obraRef":"1965 • Winnicott","dir":"V","r":1,"c":3,"clue":"Na teoria winnicottiana (1965), precisa ser \"facilitador\" para o amadurecimento.","note":"AMBIENTE FACILITADOR (1965) — Processos de amadurecimento e ambiente facilitador."},{"word":"HOLDING","display":"HOLDING","obraRef":"1965 • Winnicott","dir":"V","r":1,"c":9,"clue":"Sustentação oferecida ao bebê no período de dependência absoluta (Winnicott, 1965).","note":"HOLDING — Pilar da mãe suficientemente boa na constituição do self e integração psique-soma."},{"word":"DESMENTIDO","display":"DESMENTIDO","obraRef":"1933 • Ferenczi","dir":"H","r":2,"c":0,"clue":"Em Ferenczi (1933), ocorre quando o adulto invalida o trauma real da criança.","note":"DESMENTIDO (Verleugnung, 1933) — Em Confusão de língua; distinto do uso freudiano na perversão."},{"word":"FERENCZI","display":"FERENCZI","obraRef":"1928–1933 • Pós-Freud","dir":"H","r":5,"c":0,"clue":"Psicanalista húngaro que propôs a elasticidade da técnica e criticou a rigidez clássica.","note":"SÁNDOR FERENCZI — Tensionou a neutralidade/abstinência clássica diante de traumas graves."},{"word":"FALSO","display":"FALSO","obraRef":"1965 • Winnicott","dir":"V","r":5,"c":0,"clue":"Tipo de \"self\" contrastado ao verdadeiro self em Winnicott (1965).","note":"VERDADEIRO E FALSO SELF (1965) — Organização ligada às falhas ou sustentações do ambiente."},{"word":"TATO","display":"TATO","obraRef":"1928 • Ferenczi","dir":"H","r":7,"c":3,"clue":"Noção proposta junto à empatia em Elasticidade da técnica psicanalítica (1928).","note":"TATO (Ferenczi, 1928) — Crítica à rigidez técnica em favor da elasticidade na clínica."}]},{"id":"freud-virada","categoryId":"freud","name":"Freud: 1920 & 2ª Tópica","difficulty":"Desafio","rows":11,"cols":11,"entries":[{"word":"CONSCIENTE","display":"CONSCIENTE","obraRef":"1900 • 1ª Tópica","dir":"H","r":5,"c":0,"clue":"Instância da 1ª tópica (1900) ao lado de Pré-consciente e Inconsciente.","note":"CONSCIENTE (Cs) — Compõe a 1ª tópica formulada em A Interpretação dos Sonhos (1900)."},{"word":"SECUNDARIO","display":"SECUNDÁRIO","obraRef":"1900 / 1914","dir":"V","r":1,"c":7,"clue":"Processo psíquico contraposto ao primário no Capítulo VII de 1900.","note":"PROCESSO SECUNDÁRIO (1900) — Caracteriza o funcionamento psíquico articulado ao Pré-consciente/Consciente."},{"word":"MELANCOLIA","display":"MELANCOLIA","obraRef":"1917 • Transição","dir":"H","r":10,"c":1,"clue":"Sofrimento articulado à identificação e à perda de objeto no texto de 1917.","note":"LUTO E MELANCOLIA (1917 — Transição) — Fundamental para pensar perda de objeto e identificação."},{"word":"CASTRACAO","display":"CASTRAÇÃO","obraRef":"1924 • 2ª Tópica","dir":"H","r":7,"c":0,"clue":"Complexo articulado ao Édipo (1924) e recusado via Verleugnung na perversão (1927).","note":"COMPLEXO DE CASTRAÇÃO — Central no ciclo de 1924 e no mecanismo de recusa (Verleugnung, 1927)."},{"word":"LAPLANCHE","display":"LAPLANCHE","obraRef":"1967 • Apoio","dir":"H","r":3,"c":1,"clue":"Coautor (com Pontalis) do clássico Vocabulário da Psicanálise (1967).","note":"LAPLANCHE & PONTALIS (1967) — Vocabulário da Psicanálise (Martins Fontes), apoio essencial da trilha."},{"word":"SUPEREU","display":"SUPEREU","obraRef":"1923 • 2ª Tópica","dir":"V","r":0,"c":9,"clue":"Equivalente de \"Superego\" (Über-Ich), tematizado em O Eu e o Id (1923).","note":"SUPEREU (Superego / Über-Ich) — Formado na articulação com o Complexo de Édipo (1923 — 2ª Tópica)."},{"word":"FALICA","display":"FÁLICA","obraRef":"1924 • 2ª Tópica","dir":"V","r":2,"c":5,"clue":"Fase psicossexual destacada no ciclo do Édipo e da castração (1924).","note":"FASE FÁLICA (1924) — Trabalhada em A Organização Genital Infantil e A Dissolução do Complexo de Édipo."},{"word":"FALHO","display":"FALHO","obraRef":"1901 • 1ª Tópica","dir":"V","r":1,"c":1,"clue":"Tipo de \"ato\" cotidiano analisado por Freud em 1901 e nas Conferências de 1917.","note":"ATO FALHO (1901) — Mostra as formações do inconsciente fora do campo estrito da patologia."},{"word":"VIDA","display":"VIDA","obraRef":"1920 • Virada de 1920","dir":"V","r":7,"c":10,"clue":"No dualismo de 1920, faz par com a pulsão de morte (\"pulsão de ___\").","note":"PULSÃO DE VIDA (1920) — Parte do segundo dualismo pulsional da metapsicologia freudiana."}]},{"id":"estruturas-casos","categoryId":"estruturas","name":"Casos & Mecanismos","difficulty":"Desafio","rows":11,"cols":10,"entries":[{"word":"FORACLUSAO","display":"FORACLUSÃO","obraRef":"Apoio Estrutural","dir":"H","r":5,"c":0,"clue":"Mecanismo estrutural associado à rejeição na psicose (articulado no apoio com Joël Dor).","note":"REJEIÇÃO / FORACLUSÃO — Diferencia estruturalmente a psicose da neurose e da perversão."},{"word":"RENEGACAO","display":"RENEGAÇÃO","obraRef":"Nota de tradução • Imago","dir":"V","r":0,"c":3,"clue":"Tradução da Imago para Verleugnung (no padrão acadêmico: recusa / desmentido).","note":"VERLEUGNUNG — Padrão acadêmico: recusa / desmentido. \"Renegação\" apenas como nota de tradução (Imago)."},{"word":"REPRESSAO","display":"REPRESSÃO","obraRef":"Nota de tradução • Imago","dir":"H","r":0,"c":0,"clue":"Equivalência usada pela Imago para Verdrängung (termo principal: recalque).","note":"VERDRÄNGUNG — Termo principal adotado: recalque. \"Repressão\" apenas como equivalência de tradução."},{"word":"REALIDADE","display":"REALIDADE","obraRef":"1924 • 2ª Tópica","dir":"V","r":2,"c":5,"clue":"Em 1924, Freud compara a perda da ___ na neurose e na psicose.","note":"A PERDA DA REALIDADE NA NEUROSE E NA PSICOSE (1924) — Texto-chave da distinção estrutural."},{"word":"CONVERSAO","display":"CONVERSÃO","obraRef":"1895 / 1905","dir":"H","r":10,"c":1,"clue":"Caráter do sintoma histérico clássico (Anna O. e Dora), expresso no corpo.","note":"SINTOMA CONVERSIVO — Destaque clínico dos casos Anna O. (1895) e Dora (1905)."},{"word":"REJEICAO","display":"REJEIÇÃO","obraRef":"Psicose","dir":"H","r":3,"c":2,"clue":"Termo associado à foraclusão como mecanismo fundamental da psicose.","note":"REJEIÇÃO / FORACLUSÃO — Mecanismo fundamental relacionado à perda e reconstrução da realidade."},{"word":"CISAO","display":"CISÃO","obraRef":"1938/1940 • Freud","dir":"V","r":3,"c":7,"clue":"Divisão do Eu no processo de defesa (1938/1940), mantendo duas posições contraditórias.","note":"CISÃO DO EU (1938/1940) — Acompanha a recusa (Verleugnung) na lógica da perversão."},{"word":"LOBOS","display":"LOBOS","obraRef":"1918 • Transição","dir":"V","r":2,"c":9,"clue":"Em \"O Homem dos ___\" (1918), Freud examina trauma infantil, cena primária e limites.","note":"O HOMEM DOS LOBOS (1918) — Explora limites diagnósticos, cena primária e trauma infantil."},{"word":"DORA","display":"DORA","obraRef":"1905 • 1ª Tópica","dir":"H","r":8,"c":2,"clue":"Famoso caso de histeria publicado por Freud em 1905, ligado à transferência.","note":"CASO DORA (1905) — Fundamental para compreender o sintoma conversivo e a transferência."}]},{"id":"tecnica-transferencia","categoryId":"tecnica","name":"Transferência & 1937","difficulty":"Desafio","rows":11,"cols":11,"entries":[{"word":"AMOR","display":"AMOR","obraRef":"1915 • Técnica","dir":"V","r":3,"c":5,"clue":"Em \"Observações sobre o ___ Transferencial\" (1915), exige abstinência e ética clínica.","note":"AMOR TRANSFERENCIAL (1915) — Exige manejo ético sustentado pela abstinência."},{"word":"RECORDAR","display":"RECORDAR","obraRef":"1914 • Técnica","dir":"H","r":5,"c":2,"clue":"Primeiro termo do famoso texto técnico freudiano de 1914 (\"___, Repetir e Elaborar\").","note":"RECORDAR, REPETIR E ELABORAR (1914) — Articula memória, resistência e neurose de transferência."},{"word":"CONTRATO","display":"CONTRATO","obraRef":"1986 • Etchegoyen","dir":"H","r":3,"c":0,"clue":"Acordo do enquadre clínico estudado junto ao setting em Etchegoyen (1986).","note":"CONTRATO E SETTING — Temas enciclopédicos de Fundamentos da Técnica Psicanalítica (Etchegoyen, 1986)."},{"word":"CONSTRUCAO","display":"CONSTRUÇÃO","obraRef":"1937 • Freud tardio","dir":"V","r":0,"c":9,"clue":"Recurso técnico do Freud tardio (1937) que aponta os limites da interpretação clássica.","note":"CONSTRUÇÕES EM ANÁLISE (1937) — Marca a revisão madura de Freud sobre os alcances da interpretação."},{"word":"HONORARIOS","display":"HONORÁRIOS","obraRef":"1913 • Técnica","dir":"V","r":1,"c":2,"clue":"Elemento do manejo do setting (junto a tempo e divã) tratado por Freud em 1913.","note":"HONORÁRIOS (1913) — Parte integrante do enquadre analítico discutida desde Freud."},{"word":"OBSTACULO","display":"OBSTÁCULO","obraRef":"1912 • Técnica","dir":"H","r":10,"c":0,"clue":"Na dinâmica da transferência (1912), par dialético de \"motor do tratamento\".","note":"TRANSFERÊNCIA (1912) — Paradoxo clássico: simultaneamente motor e obstáculo da análise."},{"word":"MOTOR","display":"MOTOR","obraRef":"1912 • Técnica","dir":"H","r":1,"c":6,"clue":"Segundo A Dinâmica da Transferência (1912), a transferência é resistência e ___ do tratamento.","note":"MOTOR DO TRATAMENTO (1912) — Sem transferência não há análise, mas ela também atua como resistência."},{"word":"ETICA","display":"ÉTICA","obraRef":"1912 / 1915","dir":"H","r":8,"c":0,"clue":"Dimensão clínica sustentada por abstinência e neutralidade no amor transferencial (1915).","note":"ÉTICA CLÍNICA (1912 / 1915) — Guia o manejo da transferência e do lugar do analista."},{"word":"MANEJO","display":"MANEJO","obraRef":"1915 / Winnicott","dir":"V","r":5,"c":0,"clue":"Condução clínica da transferência (1915) e da regressão à dependência em Winnicott.","note":"MANEJO CLÍNICO — Central no amor transferencial (1915) e na clínica winnicottiana."}]},{"id":"pos-brincar-trauma","categoryId":"pos","name":"Brincar, Trauma & Self","difficulty":"Desafio","rows":10,"cols":10,"entries":[{"word":"CUIDADO","display":"CUIDADO","obraRef":"2019 • Kupermann","dir":"V","r":1,"c":5,"clue":"Tema de \"Estilos do ___\" (Daniel Kupermann, 2019), comentador de Ferenczi.","note":"DANIEL KUPERMANN (2019) — Introdução didática ao pensamento clínico e ao cuidado em Ferenczi."},{"word":"CONFUSAO","display":"CONFUSÃO","obraRef":"1933 • Ferenczi","dir":"H","r":2,"c":1,"clue":"Primeiro termo de \"___ de língua entre os adultos e a criança\" (1933).","note":"CONFUSÃO DE LÍNGUA (1933) — Obra central da teoria ferencziana do trauma."},{"word":"BRINCAR","display":"BRINCAR","obraRef":"1971 • Winnicott","dir":"H","r":5,"c":0,"clue":"Em \"O ___ e a realidade\" (1971), define o próprio espaço da psicoterapia.","note":"O BRINCAR E A REALIDADE (1971) — A clínica como espaço de brincar e transicionalidade."},{"word":"ACOLHIDA","display":"ACOLHIDA","obraRef":"1929 • Ferenczi","dir":"V","r":0,"c":2,"clue":"Em \"A criança mal ___ e sua pulsão de morte\" (1929), aponta falhas precoces.","note":"A CRIANÇA MAL ACOLHIDA (1929) — Ferenczi lê a pulsão de morte em relação ao ambiente precoce."},{"word":"ABSOLUTA","display":"ABSOLUTA","obraRef":"1965 • Winnicott","dir":"H","r":7,"c":2,"clue":"Qualifica a dependência inicial do bebê (antes da relativa) em Winnicott (1965).","note":"DEPENDÊNCIA ABSOLUTA (1965) — Primeira etapa antes da dependência relativa em Winnicott."},{"word":"MAE","display":"MÃE","obraRef":"1965 • Winnicott","dir":"V","r":1,"c":7,"clue":"Figura da expressão winnicottiana \"___ suficientemente boa\" (1965).","note":"MÃE SUFICIENTEMENTE BOA (1965) — Pilar do ambiente facilitador em Winnicott."},{"word":"CASA","display":"CASA","obraRef":"1965 • Winnicott","dir":"H","r":0,"c":1,"clue":"Em \"Tudo começa em ___\" (1965), porta de entrada acessível a Winnicott.","note":"TUDO COMEÇA EM CASA (1965) — Porta de entrada acessível ao pensamento winnicottiano."},{"word":"HUMANA","display":"HUMANA","obraRef":"1988 • Winnicott","dir":"V","r":4,"c":9,"clue":"Em \"Natureza ___\" (1988), Winnicott apresenta síntese geral de sua teoria.","note":"NATUREZA HUMANA (1988) — Sistematização geral da teoria winnicottiana (psique-soma)."},{"word":"CRIANCA","display":"CRIANÇA","obraRef":"1929 / 1933 • Ferenczi","dir":"H","r":9,"c":3,"clue":"Figura central de \"A ___ mal acolhida\" (1929) e de \"Confusão de língua\" (1933).","note":"FERENCZI (1929 / 1933) — Enfatiza o acolhimento precoce e o trauma real na infância."}]},{"id":"misto-trilha","categoryId":"misto","name":"Revisão Geral da Trilha","difficulty":"Desafio","rows":11,"cols":10,"entries":[{"word":"ELABORACAO","display":"ELABORAÇÃO","obraRef":"1914 • Técnica","dir":"H","r":5,"c":0,"clue":"Trabalho psíquico necessário para ultrapassar a repetição em ato (acting out).","note":"ELABORAÇÃO (1914) — Em Recordar, Repetir e Elaborar, articula-se à neurose de transferência."},{"word":"DESMENTIDO","display":"DESMENTIDO","obraRef":"1933 • Ferenczi","dir":"V","r":1,"c":0,"clue":"Sentido ferencziano de Verleugnung (distinto do uso freudiano na perversão).","note":"DESMENTIDO (Verleugnung, 1933) — Conceito central de Confusão de língua entre os adultos e a criança."},{"word":"FLUTUANTE","display":"FLUTUANTE","obraRef":"1912 • Técnica","dir":"V","r":0,"c":6,"clue":"Escuta sem privilegiar previamente nenhum elemento do discurso do paciente.","note":"ATENÇÃO FLUTUANTE (1912) — Postura ética descrita em Recomendações aos Médicos."},{"word":"CASTRACAO","display":"CASTRAÇÃO","obraRef":"1924 • 2ª Tópica","dir":"V","r":0,"c":8,"clue":"Angústia observada no caso do Pequeno Hans (1909) e no ciclo de 1924.","note":"COMPLEXO DE CASTRAÇÃO — Central no ciclo de 1924 e no mecanismo de recusa (Verleugnung, 1927)."},{"word":"RECALQUE","display":"RECALQUE","obraRef":"1915 • 1ª Tópica","dir":"V","r":2,"c":2,"clue":"Um dos três pilares da metapsicologia de 1915; na Imago aparece como \"repressão\".","note":"RECALQUE (Verdrängung, 1915) — Termo padrão (Cia. das Letras / Autêntica). \"Repressão\" apenas como nota de tradução (Imago)."},{"word":"HOLDING","display":"HOLDING","obraRef":"1965 • Winnicott","dir":"V","r":4,"c":4,"clue":"Conceito winnicottiano essencial à integração psique-soma e à proteção do self.","note":"HOLDING (1965) — Sustenta o bebê e inspira o manejo clínico winnicottiano."},{"word":"PULSAO","display":"PULSÃO","obraRef":"1915 • 1ª Tópica","dir":"H","r":1,"c":4,"clue":"Tradução acadêmica de Trieb, distinta de instinto biológico fixo.","note":"PULSÃO (Trieb) — Padrão acadêmico (Cia. das Letras / Autêntica). Nunca \"instinto\", exceto ao explicar a Imago."},{"word":"TATO","display":"TATO","obraRef":"1928 • Ferenczi","dir":"H","r":3,"c":6,"clue":"Conceito de Ferenczi (1928) que critica a aplicação rígida da técnica clássica.","note":"TATO (1928) — Um dos conceitos-chave com que Ferenczi tensiona a rigidez técnica freudiana."}]}],"words":[{"id":"fr-recalque","categoryId":"freud","word":"RECALQUE","display":"RECALQUE","obraRef":"1915 • 1ª Tópica","clue":"Mecanismo que afasta representações incompatíveis da consciência (Verdrängung, 1915).","altClues":["Um dos três pilares da metapsicologia de 1915; na Imago aparece como \"repressão\".","Mecanismo de defesa central das neuroses no modelo freudiano."],"note":"RECALQUE (Verdrängung, 1915) — Termo padrão (Cia. das Letras / Autêntica). \"Repressão\" apenas como nota de tradução (Imago)."},{"id":"fr-edipo","categoryId":"freud","word":"EDIPO","display":"ÉDIPO","obraRef":"1923–1925 • 2ª Tópica","clue":"Complexo cuja dissolução (1924) se articula à formação do Supereu (Superego).","altClues":["Ciclo conceitual de 1924 ligado à fase fálica e ao complexo de castração.","Trama infantil central trabalhada por Freud em O Eu e o Id (1923) e no Pequeno Hans (1909)."],"note":"COMPLEXO DE ÉDIPO (1923–1924) — Articula castração, constituição subjetiva e formação do Supereu (Superego)."},{"id":"fr-pulsao","categoryId":"freud","word":"PULSAO","display":"PULSÃO","obraRef":"1915 • 1ª Tópica","clue":"Conceito-limite entre o psíquico e o somático (Trieb; na Imago: \"instinto\").","altClues":["Tradução acadêmica de Trieb, distinta de instinto biológico fixo.","Em 1920 ganha um segundo dualismo: de vida e de morte."],"note":"PULSÃO (Trieb) — Padrão acadêmico (Cia. das Letras / Autêntica). Nunca \"instinto\", exceto ao explicar a Imago."},{"id":"fr-libido","categoryId":"freud","word":"LIBIDO","display":"LIBIDO","obraRef":"1905 / 1914","clue":"Energia sexual abordada nos Três Ensaios (1905) e dividida em do Eu e objetal em 1914.","altClues":["Investimento energético reformulado por Freud em Introdução ao Narcisismo (1914)."],"note":"LIBIDO — Em 1914, a distinção libido do Eu vs. libido objetal abre ponte para as psicoses."},{"id":"fr-isso","categoryId":"freud","word":"ISSO","display":"ISSO","obraRef":"1923 • 2ª Tópica","clue":"Equivalente acadêmico de \"Id\" (Es) na 2ª tópica freudiana (1923).","altClues":["Instância pulsional da 2ª tópica que entra em conflito com o Eu na neurose (1924)."],"note":"ISSO / EU / SUPEREU (Id / Ego / Superego) — Instâncias de O Eu e o Id (1923 — 2ª Tópica)."},{"id":"fr-supereu","categoryId":"freud","word":"SUPEREU","display":"SUPEREU","obraRef":"1923 • 2ª Tópica","clue":"Equivalente de \"Superego\" (Über-Ich), tematizado em O Eu e o Id (1923).","altClues":["Terceira instância da 2ª tópica, articulada ao Complexo de Édipo em 1923."],"note":"SUPEREU (Superego / Über-Ich) — Formado na articulação com o Complexo de Édipo (1923 — 2ª Tópica)."},{"id":"fr-topica","categoryId":"freud","word":"TOPICA","display":"TÓPICA","obraRef":"1900 / 1923","clue":"Nome dado aos dois modelos do aparelho psíquico (1ª em 1900 e 2ª em 1923).","altClues":["Na 1ª: Cs, Pcs e Ics; na 2ª: Isso / Eu / Supereu (Id / Ego / Superego)."],"note":"TÓPICA — A passagem da 1ª para a 2ª tópica reorganiza conceitos como Eu, pulsão e angústia."},{"id":"fr-narcisismo","categoryId":"freud","word":"NARCISISMO","display":"NARCISISMO","obraRef":"1914 • Transição","clue":"Tema do texto de 1914 que introduz Eu ideal, Ideal do Eu e formas primária e secundária.","altClues":["Obra de transição (1914) que reformula a teoria da libido e cria ponte com as psicoses."],"note":"INTRODUÇÃO AO NARCISISMO (1914) — Divide o conceito em primário e secundário e prepara o estudo das psicoses."},{"id":"fr-sonhos","categoryId":"freud","word":"SONHOS","display":"SONHOS","obraRef":"1900 • 1ª Tópica","clue":"Tema da obra de 1900 cujo Capítulo VII apresenta a 1ª tópica do aparelho psíquico.","altClues":["Assunto de um dos eixos das Conferências Introdutórias (1917), junto a atos falhos e neuroses."],"note":"A INTERPRETAÇÃO DOS SONHOS (1900) — Inaugura o primeiro modelo (Cs, Pcs, Ics) e processos primário e secundário."},{"id":"fr-angustia","categoryId":"freud","word":"ANGUSTIA","display":"ANGÚSTIA","obraRef":"1926 • 2ª Tópica","clue":"Em 1926, ganha segunda teoria como sinal do Eu que mobiliza mecanismos de defesa.","altClues":["Terceiro termo da obra freudiana de 1926 ao lado de Inibição e Sintoma."],"note":"INIBIÇÃO, SINTOMA E ANGÚSTIA (1926) — Formula a angústia-sinal, mudando a leitura da 1ª tópica."},{"id":"fr-castracao","categoryId":"freud","word":"CASTRACAO","display":"CASTRAÇÃO","obraRef":"1924 • 2ª Tópica","clue":"Complexo articulado ao Édipo (1924) e recusado via Verleugnung na perversão (1927).","altClues":["Angústia observada no caso do Pequeno Hans (1909) e no ciclo de 1924."],"note":"COMPLEXO DE CASTRAÇÃO — Central no ciclo de 1924 e no mecanismo de recusa (Verleugnung, 1927)."},{"id":"fr-trauma","categoryId":"freud","word":"TRAUMA","display":"TRAUMA","obraRef":"1920 • Virada de 1920","clue":"Ao lado da compulsão à repetição, impulsiona a virada de Além do Princípio do Prazer (1920).","altClues":["Na obra de Ferenczi (1933), é estudado em sua dimensão real seguida de desmentido."],"note":"TRAUMA — Em Freud (1920) desafia o princípio do prazer; em Ferenczi (1933) ganha ênfase no trauma real."},{"id":"fr-morte","categoryId":"freud","word":"MORTE","display":"MORTE","obraRef":"1920 • Virada de 1920","clue":"No 2º dualismo pulsional (1920), contrapõe-se à pulsão de vida (\"pulsão de ___\").","altClues":["Reaparece em O Mal-Estar na Civilização (1930) e em Ferenczi (1929, criança mal acolhida)."],"note":"PULSÃO DE MORTE (1920) — Segundo dualismo pulsional de Além do Princípio do Prazer (Trieb)."},{"id":"fr-vida","categoryId":"freud","word":"VIDA","display":"VIDA","obraRef":"1920 • Virada de 1920","clue":"No dualismo de 1920, faz par com a pulsão de morte (\"pulsão de ___\").","altClues":["Junto à pulsão de morte, compõe a virada de Além do Princípio do Prazer (1920)."],"note":"PULSÃO DE VIDA (1920) — Parte do segundo dualismo pulsional da metapsicologia freudiana."},{"id":"fr-prazer","categoryId":"freud","word":"PRAZER","display":"PRAZER","obraRef":"1920 • Virada de 1920","clue":"Princípio cuja soberania é revista em \"Além do Princípio do ___\" (1920).","altClues":["Conceito do título da grande virada teórica de Freud em 1920."],"note":"ALÉM DO PRINCÍPIO DO PRAZER (1920) — Introduz compulsão à repetição e dualismo pulsional."},{"id":"fr-luto","categoryId":"freud","word":"LUTO","display":"LUTO","obraRef":"1917 • Transição","clue":"Trabalho psíquico frente à perda de objeto, comparado à melancolia em 1917.","altClues":["Primeiro termo do ensaio de transição de 1917 sobre perda de objeto e identificação."],"note":"LUTO E MELANCOLIA (1917) — Diferencia a elaboração da perda de objeto no luto e na melancolia."},{"id":"fr-melancolia","categoryId":"freud","word":"MELANCOLIA","display":"MELANCOLIA","obraRef":"1917 • Transição","clue":"Sofrimento articulado à identificação e à perda de objeto no texto de 1917.","altClues":["Segundo termo do título de Freud (1917) que ilumina a dinâmica da identificação."],"note":"LUTO E MELANCOLIA (1917 — Transição) — Fundamental para pensar perda de objeto e identificação."},{"id":"fr-cultura","categoryId":"freud","word":"CULTURA","display":"CULTURA","obraRef":"1930 • 2ª Tópica","clue":"Em O Mal-Estar na Civilização (1930), entra em conflito direto com a pulsão.","altClues":["Articulada à culpa e à pulsão de morte na leitura freudiana do laço social (1930)."],"note":"O MAL-ESTAR NA CIVILIZAÇÃO (1930) — Integra a teoria pulsional à leitura da cultura e da culpa."},{"id":"fr-culpa","categoryId":"freud","word":"CULPA","display":"CULPA","obraRef":"1909 / 1930","clue":"Sentimento analisado em O Mal-Estar na Civilização (1930) e na neurose obsessiva (1909).","altClues":["Presente no laço social em 1930 e na lógica do caso Homem dos Ratos (1909)."],"note":"CULPA — Central na 2ª tópica (1930) e na clínica da neurose obsessiva (Homem dos Ratos, 1909)."},{"id":"fr-lapso","categoryId":"freud","word":"LAPSO","display":"LAPSO","obraRef":"1901 • 1ª Tópica","clue":"Formação cotidiana do inconsciente estudada em 1901 junto aos esquecimentos.","altClues":["Manifestação abordada em Sobre a Psicopatologia da Vida Cotidiana (1901)."],"note":"PSICOPATOLOGIA DA VIDA COTIDIANA (1901) — Lapsos, esquecimentos e atos falhos no dia a dia."},{"id":"fr-falho","categoryId":"freud","word":"FALHO","display":"FALHO","obraRef":"1901 • 1ª Tópica","clue":"Tipo de \"ato\" cotidiano analisado por Freud em 1901 e nas Conferências de 1917.","altClues":["Ao lado de lapsos e esquecimentos, evidencia o inconsciente no cotidiano (1901)."],"note":"ATO FALHO (1901) — Mostra as formações do inconsciente fora do campo estrito da patologia."},{"id":"fr-primario","categoryId":"freud","word":"PRIMARIO","display":"PRIMÁRIO","obraRef":"1900 • 1ª Tópica","clue":"Processo de funcionamento psíquico descrito no Cap. VII de A Interpretação dos Sonhos (1900).","altClues":["Também nomeia o primeiro tipo de narcisismo (1914) e a preocupação materna (Winnicott, 1956)."],"note":"PROCESSO PRIMÁRIO (1900) — Compõe o 1º modelo do aparelho psíquico ao lado do processo secundário."},{"id":"fr-secundario","categoryId":"freud","word":"SECUNDARIO","display":"SECUNDÁRIO","obraRef":"1900 / 1914","clue":"Processo psíquico contraposto ao primário no Capítulo VII de 1900.","altClues":["Em 1914, qualifica o narcisismo que se distingue do narcisismo primário."],"note":"PROCESSO SECUNDÁRIO (1900) — Caracteriza o funcionamento psíquico articulado ao Pré-consciente/Consciente."},{"id":"fr-infantil","categoryId":"freud","word":"INFANTIL","display":"INFANTIL","obraRef":"1905 • 1ª Tópica","clue":"Qualifica a sexualidade ampliada por Freud nos Três Ensaios (1905).","altClues":["Também qualifica a organização genital (1924) e a neurose do Homem dos Lobos (1918)."],"note":"SEXUALIDADE INFANTIL (1905) — Eixo central de Três Ensaios sobre a Teoria da Sexualidade."},{"id":"fr-polimorfa","categoryId":"freud","word":"POLIMORFA","display":"POLIMORFA","obraRef":"1905 • 1ª Tópica","clue":"Na expressão \"perversão ___\", descreve a sexualidade infantil nos Três Ensaios (1905).","altClues":["Conceito de 1905 que expressa a multiplicidade de zonas erógenas antes da organização adulta."],"note":"PERVERSÃO POLIMORFA (1905) — Conceito-chave de Três Ensaios sobre a Teoria da Sexualidade."},{"id":"fr-falica","categoryId":"freud","word":"FALICA","display":"FÁLICA","obraRef":"1924 • 2ª Tópica","clue":"Fase psicossexual destacada no ciclo do Édipo e da castração (1924).","altClues":["Etapa articulada à organização genital infantil nos textos de 1924."],"note":"FASE FÁLICA (1924) — Trabalhada em A Organização Genital Infantil e A Dissolução do Complexo de Édipo."},{"id":"fr-ideal","categoryId":"freud","word":"IDEAL","display":"IDEAL","obraRef":"1914 • Transição","clue":"Em Introdução ao Narcisismo (1914), forma os pares \"Eu ___\" e \"___ do Eu\".","altClues":["Conceito que surge em 1914 na reformulação freudiana do narcisismo e do Eu (Ego)."],"note":"EU IDEAL / IDEAL DO EU (1914) — Introduzidos em Introdução ao Narcisismo (Transição)."},{"id":"fr-repeticao","categoryId":"freud","word":"REPETICAO","display":"REPETIÇÃO","obraRef":"1920 • Virada de 1920","clue":"Na expressão \"compulsão à ___\", leva Freud ao segundo dualismo pulsional em 1920.","altClues":["Conceito central da virada teórica de Além do Princípio do Prazer (1920)."],"note":"COMPULSÃO À REPETIÇÃO (1920) — Desafia o domínio exclusivo do princípio do prazer."},{"id":"fr-sintoma","categoryId":"freud","word":"SINTOMA","display":"SINTOMA","obraRef":"1926 • 2ª Tópica","clue":"Termo do título \"Inibição, ___ e Angústia\" (1926) e formação de compromisso na neurose.","altClues":["Na histeria (1895 / 1905), destaca-se por sua expressão conversiva."],"note":"SINTOMA (1926) — Formação de compromisso articulada ao recalque e à angústia-sinal."},{"id":"fr-inibicao","categoryId":"freud","word":"INIBICAO","display":"INIBIÇÃO","obraRef":"1926 • 2ª Tópica","clue":"Primeiro conceito do título freudiano de 1926 sobre a segunda teoria da angústia.","altClues":["Acompanha Sintoma e Angústia na revisão de 1926 (2ª Tópica)."],"note":"INIBIÇÃO, SINTOMA E ANGÚSTIA (1926) — Marca a revisão da angústia como sinal do Eu."},{"id":"fr-defesa","categoryId":"freud","word":"DEFESA","display":"DEFESA","obraRef":"1894 / 1926","clue":"Presente em \"As Neuropsicoses de ___\" (1894) e nos mecanismos acionados em 1926.","altClues":["Também integra o título de 1938/1940 sobre a cisão do Eu no processo de ___."],"note":"DEFESA — Conceito presente desde 1894 até a revisão da angústia-sinal (1926) e cisão do Eu (1938/1940)."},{"id":"fr-consciente","categoryId":"freud","word":"CONSCIENTE","display":"CONSCIENTE","obraRef":"1900 • 1ª Tópica","clue":"Instância da 1ª tópica (1900) ao lado de Pré-consciente e Inconsciente.","altClues":["Um dos três sistemas do primeiro modelo do aparelho psíquico no Cap. VII (1900)."],"note":"CONSCIENTE (Cs) — Compõe a 1ª tópica formulada em A Interpretação dos Sonhos (1900)."},{"id":"fr-trieb","categoryId":"freud","word":"TRIEB","display":"TRIEB","obraRef":"Glossário Alemão","clue":"Termo alemão traduzido por \"pulsão\" (Cia. das Letras / Autêntica) e \"instinto\" (Imago).","altClues":["Vocábulo original de Freud para o conceito-limite entre o psíquico e o somático."],"note":"TRIEB → PULSÃO — Nunca usar \"instinto\", exceto ao explicar a equivalência de tradução da Imago."},{"id":"fr-aparelho","categoryId":"freud","word":"APARELHO","display":"APARELHO","obraRef":"1900 • 1ª Tópica","clue":"Na expressão \"___ psíquico\", designa o modelo construído no Cap. VII (1900).","altClues":["Descrito por tópicas: 1ª em 1900 (Cs/Pcs/Ics) e 2ª em 1923 (Isso/Eu/Supereu)."],"note":"APARELHO PSÍQUICO (1900 / 1923) — Sua evolução atravessa toda a metapsicologia freudiana."},{"id":"fr-sinal","categoryId":"freud","word":"SINAL","display":"SINAL","obraRef":"1926 • 2ª Tópica","clue":"Em \"angústia-___\" (1926), designa a função defensiva que alerta o Eu (Ego).","altClues":["Palavra-chave da segunda teoria da angústia em Inibição, Sintoma e Angústia (1926)."],"note":"ANGÚSTIA-SINAL (1926) — Mobiliza os mecanismos de defesa do Eu diante do perigo."},{"id":"fr-laplanche","categoryId":"freud","word":"LAPLANCHE","display":"LAPLANCHE","obraRef":"1967 • Apoio","clue":"Coautor (com Pontalis) do clássico Vocabulário da Psicanálise (1967).","altClues":["Referência de consulta paralela contínua do Módulo 0 para verbetes conceituais."],"note":"LAPLANCHE & PONTALIS (1967) — Vocabulário da Psicanálise (Martins Fontes), apoio essencial da trilha."},{"id":"es-neurose","categoryId":"estruturas","word":"NEUROSE","display":"NEUROSE","obraRef":"1924 • 2ª Tópica","clue":"Estrutura marcada pelo conflito entre o Eu e o Isso (Id / Ego), sob o recalque.","altClues":["Inclui histeria, fobia (histeria de angústia) e obsessiva como subtipos clássicos."],"note":"NEUROSE (1924) — Mecanismo fundamental: recalque (Verdrängung); realidade preservada em linhas gerais."},{"id":"es-psicose","categoryId":"estruturas","word":"PSICOSE","display":"PSICOSE","obraRef":"1924 • 2ª Tópica","clue":"Conflito entre o Eu e o mundo externo, com perda e reconstrução delirante da realidade.","altClues":["Estrutura associada à rejeição/foraclusão e ilustrada pelo Caso Schreber (1911)."],"note":"PSICOSE (1924) — Perda da realidade seguida de tentativa de reconstrução delirante."},{"id":"es-perversao","categoryId":"estruturas","word":"PERVERSAO","display":"PERVERSÃO","obraRef":"1927 / 1938–1940","clue":"Estrutura ligada à recusa/desmentido (Verleugnung) da castração e cisão do Eu.","altClues":["Estudada teoricamente em O Fetichismo (1927) e A Cisão do Eu no Processo de Defesa."],"note":"PERVERSÃO — Mecanismo central: recusa/desmentido (Verleugnung; Imago: \"renegação\")."},{"id":"es-fetiche","categoryId":"estruturas","word":"FETICHE","display":"FETICHE","obraRef":"1927 • 2ª Tópica","clue":"Objeto paradigma do texto de 1927 sobre a recusa (Verleugnung) da castração.","altClues":["Tema de O Fetichismo (1927), articulado à cisão do Eu no processo de defesa."],"note":"O FETICHISMO (1927) — Mostra a coexistência de duas posições contraditórias no Eu (Ego)."},{"id":"es-schreber","categoryId":"estruturas","word":"SCHREBER","display":"SCHREBER","obraRef":"1911 • 1ª Tópica","clue":"Caso de paranoia (1911) em que Freud lê o delírio como tentativa de cura.","altClues":["Grande caso clínico freudiano focado na estrutura da psicose e no narcisismo (1911)."],"note":"CASO SCHREBER (1911) — O delírio não é só patologia, mas tentativa de reconstruir a realidade."},{"id":"es-hans","categoryId":"estruturas","word":"HANS","display":"HANS","obraRef":"1909 • 1ª Tópica","clue":"Menino de cinco anos (1909) cuja fobia ilustrou o Édipo e a angústia de castração.","altClues":["Caso clássico de histeria de angústia (fobia) publicado por Freud em 1909."],"note":"O PEQUENO HANS (1909) — Fobia infantil articulada ao Complexo de Édipo e à castração."},{"id":"es-fobia","categoryId":"estruturas","word":"FOBIA","display":"FOBIA","obraRef":"1909 • 1ª Tópica","clue":"Histeria de angústia investigada no caso do Pequeno Hans (1909).","altClues":["Subtipo neurótico focado na angústia de castração e no Complexo de Édipo na infância."],"note":"FOBIA / HISTERIA DE ANGÚSTIA — Estudada no caso do Pequeno Hans (1909)."},{"id":"es-histeria","categoryId":"estruturas","word":"HISTERIA","display":"HISTERIA","obraRef":"1895 / 1905","clue":"Subtipo neurótico clássico (Anna O., 1895; Dora, 1905) com sintoma conversivo.","altClues":["Quadro central em Cinco Lições de Psicanálise (1910) e na descoberta da transferência."],"note":"HISTERIA (1895 / 1905) — Berço clínico da psicanálise e da transferência."},{"id":"es-dora","categoryId":"estruturas","word":"DORA","display":"DORA","obraRef":"1905 • 1ª Tópica","clue":"Famoso caso de histeria publicado por Freud em 1905, ligado à transferência.","altClues":["Caso clínico estudado ao lado de Anna O. (1895) no eixo das neuroses histéricas."],"note":"CASO DORA (1905) — Fundamental para compreender o sintoma conversivo e a transferência."},{"id":"es-anna","categoryId":"estruturas","word":"ANNA","display":"ANNA","obraRef":"1895 • Breuer & Freud","clue":"Nome do caso inaugural \"___ O.\" em Estudos sobre a Histeria (1895).","altClues":["Paciente histórica de Breuer citada em Estudos sobre a Histeria (1895)."],"note":"ANNA O. (1895) — Caso emblemático de Estudos sobre a Histeria (Freud & Breuer)."},{"id":"es-ratos","categoryId":"estruturas","word":"RATOS","display":"RATOS","obraRef":"1909 • 1ª Tópica","clue":"Em \"O Homem dos ___\" (1909), Freud analisa a lógica da neurose obsessiva.","altClues":["Caso de 1909 marcado por ambivalência, pensamento mágico e culpa."],"note":"O HOMEM DOS RATOS (1909) — Caso clássico da neurose obsessiva (ambivalência e culpa)."},{"id":"es-lobos","categoryId":"estruturas","word":"LOBOS","display":"LOBOS","obraRef":"1918 • Transição","clue":"Em \"O Homem dos ___\" (1918), Freud examina trauma infantil, cena primária e limites.","altClues":["Caso fronteiriço de 1918 importante para pensar questões-limite e trauma precoce."],"note":"O HOMEM DOS LOBOS (1918) — Explora limites diagnósticos, cena primária e trauma infantil."},{"id":"es-paranoia","categoryId":"estruturas","word":"PARANOIA","display":"PARANOIA","obraRef":"1911 • 1ª Tópica","clue":"Quadro psicótico examinado no Caso Schreber (1911).","altClues":["Tema de \"Observações Psicanalíticas sobre um Caso de ___\" (1911)."],"note":"PARANOIA (1911) — Articulada por Freud ao narcisismo e ao delírio como tentativa de cura."},{"id":"es-delirio","categoryId":"estruturas","word":"DELIRIO","display":"DELÍRIO","obraRef":"1911 / 1924","clue":"Na paranoia (Schreber, 1911), é compreendido por Freud como tentativa de cura.","altClues":["Produção que busca reconstruir a realidade perdida na psicose (1924)."],"note":"DELÍRIO (1911 / 1924) — Tentativa de reconstrução e cura diante da perda da realidade."},{"id":"es-recusa","categoryId":"estruturas","word":"RECUSA","display":"RECUSA","obraRef":"1927 • Verleugnung","clue":"Tradução acadêmica de Verleugnung frente à castração na perversão (Imago: \"renegação\").","altClues":["Mecanismo central de O Fetichismo (1927), acompanhado de cisão do Eu."],"note":"RECUSA / DESMENTIDO (Verleugnung) — Em Freud liga-se à perversão; em Ferenczi, ao trauma real."},{"id":"es-cisao","categoryId":"estruturas","word":"CISAO","display":"CISÃO","obraRef":"1938/1940 • Freud","clue":"Divisão do Eu no processo de defesa (1938/1940), mantendo duas posições contraditórias.","altClues":["No fetichismo, uma parte do Eu reconhece a castração e outra a recusa."],"note":"CISÃO DO EU (1938/1940) — Acompanha a recusa (Verleugnung) na lógica da perversão."},{"id":"es-foraclusao","categoryId":"estruturas","word":"FORACLUSAO","display":"FORACLUSÃO","obraRef":"Apoio Estrutural","clue":"Mecanismo estrutural associado à rejeição na psicose (articulado no apoio com Joël Dor).","altClues":["Contrapõe-se ao recalque (neurose) e à recusa/desmentido (perversão)."],"note":"REJEIÇÃO / FORACLUSÃO — Diferencia estruturalmente a psicose da neurose e da perversão."},{"id":"es-rejeicao","categoryId":"estruturas","word":"REJEICAO","display":"REJEIÇÃO","obraRef":"Psicose","clue":"Termo associado à foraclusão como mecanismo fundamental da psicose.","altClues":["Operação distinta do recalque neurótico e da recusa perversa."],"note":"REJEIÇÃO / FORACLUSÃO — Mecanismo fundamental relacionado à perda e reconstrução da realidade."},{"id":"es-obsessiva","categoryId":"estruturas","word":"OBSESSIVA","display":"OBSESSIVA","obraRef":"1909 • 1ª Tópica","clue":"Subtipo de neurose ilustrado pelo Homem dos Ratos (1909): ambivalência, pensamento mágico e culpa.","altClues":["Já aparece nas primeiras distinções clínicas de As Neuropsicoses de Defesa (1894)."],"note":"NEUROSE OBSESSIVA (1894 / 1909) — Subtipo neurótico clássico sob o mecanismo do recalque."},{"id":"es-realidade","categoryId":"estruturas","word":"REALIDADE","display":"REALIDADE","obraRef":"1924 • 2ª Tópica","clue":"Em 1924, Freud compara a perda da ___ na neurose e na psicose.","altClues":["Na psicose é perdida e reconstruída delirantemente; em 1971, compõe \"O brincar e a ___\"."],"note":"A PERDA DA REALIDADE NA NEUROSE E NA PSICOSE (1924) — Texto-chave da distinção estrutural."},{"id":"es-conversao","categoryId":"estruturas","word":"CONVERSAO","display":"CONVERSÃO","obraRef":"1895 / 1905","clue":"Caráter do sintoma histérico clássico (Anna O. e Dora), expresso no corpo.","altClues":["Mecanismo simbólico corporal típico da clínica clássica da histeria."],"note":"SINTOMA CONVERSIVO — Destaque clínico dos casos Anna O. (1895) e Dora (1905)."},{"id":"es-cura","categoryId":"estruturas","word":"CURA","display":"CURA","obraRef":"1911 • Schreber","clue":"No Caso Schreber (1911), o delírio é interpretado como tentativa de ___.","altClues":["Reconstrução psíquica empreendida pelo psicótico diante da perda da realidade."],"note":"TENTATIVA DE CURA (1911) — Formulação decisiva de Freud sobre a função do delírio na paranoia."},{"id":"es-primaria","categoryId":"estruturas","word":"PRIMARIA","display":"PRIMÁRIA","obraRef":"1918 / 1956","clue":"Na expressão \"cena ___\", remete ao caso O Homem dos Lobos (1918).","altClues":["Também integra \"preocupação materna ___\" em Winnicott (1956)."],"note":"CENA PRIMÁRIA (1918) — Conceito problematizado no caso O Homem dos Lobos junto ao trauma infantil."},{"id":"es-estrutura","categoryId":"estruturas","word":"ESTRUTURA","display":"ESTRUTURA","obraRef":"1991 • Joël Dor","clue":"Organização clínica fundamental (neurose, psicose ou perversão) sistematizada por Joël Dor.","altClues":["Permite pensar a lógica diagnóstica além da mera lista de sintomas."],"note":"ESTRUTURAS E CLÍNICA PSICANALÍTICA (Joël Dor, 1991) — Apoio didático transversal com ponte para Lacan."},{"id":"es-limite","categoryId":"estruturas","word":"LIMITE","display":"LIMITE","obraRef":"1918 / 1937","clue":"Em \"casos-___\", aponta questões fronteiriças além da tríade clássica (ex.: Homem dos Lobos).","altClues":["Em Freud tardio (1937), também se discutem os alcances e ___ da análise."],"note":"CASOS-LIMITE / FRONTEIRIÇOS — Explorados no estudo do Homem dos Lobos (1918) e no trauma precoce."},{"id":"es-renegacao","categoryId":"estruturas","word":"RENEGACAO","display":"RENEGAÇÃO","obraRef":"Nota de tradução • Imago","clue":"Tradução da Imago para Verleugnung (no padrão acadêmico: recusa / desmentido).","altClues":["Equivalência da Imago para o mecanismo central da perversão em Freud (1927)."],"note":"VERLEUGNUNG — Padrão acadêmico: recusa / desmentido. \"Renegação\" apenas como nota de tradução (Imago)."},{"id":"es-repressao","categoryId":"estruturas","word":"REPRESSAO","display":"REPRESSÃO","obraRef":"Nota de tradução • Imago","clue":"Equivalência usada pela Imago para Verdrängung (termo principal: recalque).","altClues":["Nota de tradução de Verdrängung encontrada também em edições como Cia. das Letras Vol. 12."],"note":"VERDRÄNGUNG — Termo principal adotado: recalque. \"Repressão\" apenas como equivalência de tradução."},{"id":"tc-resistencia","categoryId":"tecnica","word":"RESISTENCIA","display":"RESISTÊNCIA","obraRef":"1912–1914 • Técnica","clue":"Força que atua como obstáculo ao trabalho analítico, ligada à transferência (1912–1914).","altClues":["Conceito trabalhado em A Dinâmica da Transferência (1912) e Recordar, Repetir e Elaborar (1914)."],"note":"RESISTÊNCIA (1912–1914) — A transferência é simultaneamente motor e resistência/obstáculo do tratamento."},{"id":"tc-escuta","categoryId":"tecnica","word":"ESCUTA","display":"ESCUTA","obraRef":"1912 • Técnica","clue":"Postura clínica do analista guiada pela atenção flutuante (1912).","altClues":["Acompanha neutralidade, abstinência e análise pessoal nas Recomendações aos Médicos (1912)."],"note":"ESCUTA ANALÍTICA (1912) — Sustentada pela atenção flutuante e pela ética do enquadre."},{"id":"tc-setting","categoryId":"tecnica","word":"SETTING","display":"SETTING","obraRef":"1913 • Técnica","clue":"Enquadre clínico (contrato, tempo, honorários, divã) que sustenta a análise.","altClues":["Pilar técnico abordado em Sobre o Início do Tratamento (1913) e por Etchegoyen (1986)."],"note":"SETTING — Conjunto de condições constantes que delimitam e protegem o processo analítico."},{"id":"tc-elaboracao","categoryId":"tecnica","word":"ELABORACAO","display":"ELABORAÇÃO","obraRef":"1914 • Técnica","clue":"Terceiro termo do artigo técnico de 1914 (\"Recordar, Repetir e ___\").","altClues":["Trabalho psíquico necessário para ultrapassar a repetição em ato (acting out)."],"note":"ELABORAÇÃO (1914) — Em Recordar, Repetir e Elaborar, articula-se à neurose de transferência."},{"id":"tc-analise","categoryId":"tecnica","word":"ANALISE","display":"ANÁLISE","obraRef":"1912 • Técnica","clue":"Em \"___ pessoal\", é exigida do próprio analista em Recomendações aos Médicos (1912).","altClues":["Em 1937, Freud discute sua dimensão \"terminável e interminável\" e construções em ___."],"note":"ANÁLISE PESSOAL (1912) — Mantida como central tanto em Freud quanto em Ferenczi."},{"id":"tc-ato","categoryId":"tecnica","word":"ATO","display":"ATO","obraRef":"1901 / 1914","clue":"Pode ser \"falho\" no cotidiano (1901) ou repetição em ___ (acting out, 1914).","altClues":["Substitui a recordação em palavras quando a resistência prevalece (1914)."],"note":"ACTING OUT / ATO FALHO — O que resiste à simbolização retorna em ato."},{"id":"tc-diva","categoryId":"tecnica","word":"DIVA","display":"DIVÃ","obraRef":"1913 • Técnica","clue":"Recurso clássico do consultório citado em Sobre o Início do Tratamento (1913).","altClues":["Integra o manejo do setting junto ao tempo, aos honorários e às entrevistas preliminares."],"note":"DIVÃ (1913) — Parte do enquadre clássico que favorece a regra fundamental (associação livre)."},{"id":"tc-associacao","categoryId":"tecnica","word":"ASSOCIACAO","display":"ASSOCIAÇÃO","obraRef":"1913 • Técnica","clue":"Regra fundamental da psicanálise: \"___ livre\" (Sobre o Início do Tratamento, 1913).","altClues":["Convite ao paciente para falar livremente sem censura prévia durante a sessão."],"note":"ASSOCIAÇÃO LIVRE (1913) — Contraparte da atenção flutuante do analista."},{"id":"tc-flutuante","categoryId":"tecnica","word":"FLUTUANTE","display":"FLUTUANTE","obraRef":"1912 • Técnica","clue":"Tipo de \"atenção\" recomendada ao analista em 1912.","altClues":["Escuta sem privilegiar previamente nenhum elemento do discurso do paciente."],"note":"ATENÇÃO FLUTUANTE (1912) — Postura ética descrita em Recomendações aos Médicos."},{"id":"tc-abstinencia","categoryId":"tecnica","word":"ABSTINENCIA","display":"ABSTINÊNCIA","obraRef":"1912 / 1915","clue":"Princípio técnico clássico (1912 / 1915) depois revisado por Ferenczi no relaxamento (1930).","altClues":["Orienta o manejo ético do amor transferencial (1915) ao lado da neutralidade."],"note":"ABSTINÊNCIA (1912 / 1915) — Ferenczi (1930) tensiona sua rigidez diante de pacientes traumatizados."},{"id":"tc-construcao","categoryId":"tecnica","word":"CONSTRUCAO","display":"CONSTRUÇÃO","obraRef":"1937 • Freud tardio","clue":"Recurso técnico do Freud tardio (1937) que aponta os limites da interpretação clássica.","altClues":["Conceito singular do texto \"Construções em Análise\" (1937)."],"note":"CONSTRUÇÕES EM ANÁLISE (1937) — Marca a revisão madura de Freud sobre os alcances da interpretação."},{"id":"tc-recordar","categoryId":"tecnica","word":"RECORDAR","display":"RECORDAR","obraRef":"1914 • Técnica","clue":"Primeiro termo do famoso texto técnico freudiano de 1914 (\"___, Repetir e Elaborar\").","altClues":["Movimento que se opõe à mera repetição em ato (acting out) durante a análise."],"note":"RECORDAR, REPETIR E ELABORAR (1914) — Articula memória, resistência e neurose de transferência."},{"id":"tc-repetir","categoryId":"tecnica","word":"REPETIR","display":"REPETIR","obraRef":"1914 • Técnica","clue":"Segundo verbo do título técnico de 1914, associado ao acting out na transferência.","altClues":["Situa-se entre Recordar e Elaborar no artigo de 1914."],"note":"REPETIR (1914) — Na transferência, o que não é recordado retorna em ato."},{"id":"tc-contrato","categoryId":"tecnica","word":"CONTRATO","display":"CONTRATO","obraRef":"1986 • Etchegoyen","clue":"Acordo do enquadre clínico estudado junto ao setting em Etchegoyen (1986).","altClues":["Define combinações iniciais de tempo, faltas e honorários no tratamento."],"note":"CONTRATO E SETTING — Temas enciclopédicos de Fundamentos da Técnica Psicanalítica (Etchegoyen, 1986)."},{"id":"tc-honorarios","categoryId":"tecnica","word":"HONORARIOS","display":"HONORÁRIOS","obraRef":"1913 • Técnica","clue":"Elemento do manejo do setting (junto a tempo e divã) tratado por Freud em 1913.","altClues":["Questão prática e simbólica abordada em Sobre o Início do Tratamento (1913)."],"note":"HONORÁRIOS (1913) — Parte integrante do enquadre analítico discutida desde Freud."},{"id":"tc-tempo","categoryId":"tecnica","word":"TEMPO","display":"TEMPO","obraRef":"1913 • Técnica","clue":"Dimensão do manejo do setting (ao lado de honorários e divã) em 1913.","altClues":["Variável estruturante do contrato e da constância do tratamento analítico."],"note":"TEMPO (1913) — Discutido em Sobre o Início do Tratamento como parte do enquadre."},{"id":"tc-motor","categoryId":"tecnica","word":"MOTOR","display":"MOTOR","obraRef":"1912 • Técnica","clue":"Segundo A Dinâmica da Transferência (1912), a transferência é resistência e ___ do tratamento.","altClues":["Papel paradoxal atribuído à transferência em 1912: obstáculo e ___."],"note":"MOTOR DO TRATAMENTO (1912) — Sem transferência não há análise, mas ela também atua como resistência."},{"id":"tc-obstaculo","categoryId":"tecnica","word":"OBSTACULO","display":"OBSTÁCULO","obraRef":"1912 • Técnica","clue":"Na dinâmica da transferência (1912), par dialético de \"motor do tratamento\".","altClues":["Face resistente da transferência destacada por Freud em 1912."],"note":"TRANSFERÊNCIA (1912) — Paradoxo clássico: simultaneamente motor e obstáculo da análise."},{"id":"tc-manejo","categoryId":"tecnica","word":"MANEJO","display":"MANEJO","obraRef":"1915 / Winnicott","clue":"Condução clínica da transferência (1915) e da regressão à dependência em Winnicott.","altClues":["Em Winnicott (1958), complementa ou antecede a interpretação verbal clássica."],"note":"MANEJO CLÍNICO — Central no amor transferencial (1915) e na clínica winnicottiana."},{"id":"tc-amor","categoryId":"tecnica","word":"AMOR","display":"AMOR","obraRef":"1915 • Técnica","clue":"Em \"Observações sobre o ___ Transferencial\" (1915), exige abstinência e ética clínica.","altClues":["Afeto dirigido ao analista cujo manejo técnico é examinado em 1915."],"note":"AMOR TRANSFERENCIAL (1915) — Exige manejo ético sustentado pela abstinência."},{"id":"tc-terminavel","categoryId":"tecnica","word":"TERMINAVEL","display":"TERMINÁVEL","obraRef":"1937 • Freud tardio","clue":"Em \"Análise ___ e Interminável\" (1937), Freud revê os limites do tratamento.","altClues":["Primeiro adjetivo do famoso texto técnico tardio de 1937."],"note":"ANÁLISE TERMINÁVEL E INTERMINÁVEL (1937) — Balanço maduro sobre os limites da análise."},{"id":"tc-enquadre","categoryId":"tecnica","word":"ENQUADRE","display":"ENQUADRE","obraRef":"1913 / 1930","clue":"Sinônimo em português de setting, flexibilizado por Ferenczi (1930) diante do trauma.","altClues":["Estabelecido em Sobre o Início do Tratamento (1913) para sustentar a clínica."],"note":"ENQUADRE (SETTING) — Delimita a sessão; Ferenczi (1930) discute sua flexibilização para traumatizados."},{"id":"tc-preliminar","categoryId":"tecnica","word":"PRELIMINAR","display":"PRELIMINAR","obraRef":"1913 • Técnica","clue":"Tipo de entrevista anterior ao início do tratamento formal no setting (1913).","altClues":["Qualifica o tempo inicial de avaliação antes do uso regular do divã."],"note":"ENTREVISTAS PRELIMINARES (1913) — Etapa inicial trabalhada em Sobre o Início do Tratamento."},{"id":"tc-etica","categoryId":"tecnica","word":"ETICA","display":"ÉTICA","obraRef":"1912 / 1915","clue":"Dimensão clínica sustentada por abstinência e neutralidade no amor transferencial (1915).","altClues":["Eixo inseparável da postura técnica recomendada aos médicos/analistas em 1912."],"note":"ÉTICA CLÍNICA (1912 / 1915) — Guia o manejo da transferência e do lugar do analista."},{"id":"pf-winnicott","categoryId":"pos","word":"WINNICOTT","display":"WINNICOTT","obraRef":"1958–1988 • Pós-Freud","clue":"Pediatra e psicanalista autor da teoria do amadurecimento e do espaço potencial.","altClues":["Propôs holding, mãe suficientemente boa e a psicoterapia como espaço de brincar."],"note":"DONALD W. WINNICOTT — Desloca o foco exclusivo na interpretação para o manejo e o ambiente."},{"id":"pf-ferenczi","categoryId":"pos","word":"FERENCZI","display":"FERENCZI","obraRef":"1928–1933 • Pós-Freud","clue":"Psicanalista húngaro que propôs tato, empatia e elasticidade da técnica (1928).","altClues":["Autor de Confusão de língua (1933) e do Diário Clínico (1932)."],"note":"SÁNDOR FERENCZI — Tensiona a rigidez técnica clássica diante do trauma real e da clínica difícil."},{"id":"pf-ambiente","categoryId":"pos","word":"AMBIENTE","display":"AMBIENTE","obraRef":"1965 • Winnicott","clue":"Em Winnicott (1965), precisa ser \"facilitador\" para sustentar o amadurecimento pessoal.","altClues":["Na falta de acolhimento (Ferenczi, 1929), suas falhas também ganham peso clínico."],"note":"AMBIENTE FACILITADOR (1965) — Pilar de Processos de amadurecimento e ambiente facilitador."},{"id":"pf-holding","categoryId":"pos","word":"HOLDING","display":"HOLDING","obraRef":"1965 • Winnicott","clue":"Sustentação oferecida no cuidado precoce e na dependência absoluta (Winnicott, 1965).","altClues":["Conceito winnicottiano essencial à integração psique-soma e à proteção do self."],"note":"HOLDING (1965) — Sustenta o bebê e inspira o manejo clínico winnicottiano."},{"id":"pf-desmentido","categoryId":"pos","word":"DESMENTIDO","display":"DESMENTIDO","obraRef":"1933 • Ferenczi","clue":"Em Ferenczi (1933), nomeia a invalidação do trauma real da criança pelo adulto.","altClues":["Sentido ferencziano de Verleugnung (distinto do uso freudiano na perversão)."],"note":"DESMENTIDO (Verleugnung, 1933) — Conceito central de Confusão de língua entre os adultos e a criança."},{"id":"pf-tato","categoryId":"pos","word":"TATO","display":"TATO","obraRef":"1928 • Ferenczi","clue":"Faculdade clínica ligada à empatia em Elasticidade da técnica psicanalítica (1928).","altClues":["Conceito de Ferenczi (1928) que critica a aplicação rígida da técnica clássica."],"note":"TATO (1928) — Um dos conceitos-chave com que Ferenczi tensiona a rigidez técnica freudiana."},{"id":"pf-empatia","categoryId":"pos","word":"EMPATIA","display":"EMPATIA","obraRef":"1928 • Ferenczi","clue":"Caminha junto ao tato e à elasticidade técnica em Ferenczi (1928).","altClues":["Sensibilidade clínica destacada em Elasticidade da técnica psicanalítica (1928)."],"note":"EMPATIA E TATO (1928) — Critérios clínicos propostos por Ferenczi diante de traumas graves."},{"id":"pf-neocatarse","categoryId":"pos","word":"NEOCATARSE","display":"NEOCATARSE","obraRef":"1930 • Ferenczi","clue":"Conceito de Ferenczi (1930) unido ao princípio de relaxamento na revisão da abstinência.","altClues":["Segundo termo do título de Ferenczi de 1930 sobre flexibilização do enquadre."],"note":"RELAXAMENTO E NEOCATARSE (1930) — Flexibilização do enquadre clássico para pacientes traumatizados."},{"id":"pf-agressor","categoryId":"pos","word":"AGRESSOR","display":"AGRESSOR","obraRef":"1933 • Ferenczi","clue":"Em \"identificação com o ___\" (1933), compõe o tripé traumático de Confusão de língua.","altClues":["Conceito ferencziano de 1933 ligado ao trauma real e ao desmentido."],"note":"IDENTIFICAÇÃO COM O AGRESSOR (1933) — Articulada ao trauma real e ao desmentido em Ferenczi."},{"id":"pf-introjecao","categoryId":"pos","word":"INTROJECAO","display":"INTROJEÇÃO","obraRef":"1909 • Ferenczi","clue":"Conceito do texto ferencziano de 1909 \"Transferência e ___\".","altClues":["Obra inicial de Ferenczi retomada no aprofundamento de suas experiências clínicas."],"note":"TRANSFERÊNCIA E INTROJEÇÃO (Ferenczi, 1909) — Um dos textos fundantes da obra ferencziana."},{"id":"pf-diario","categoryId":"pos","word":"DIARIO","display":"DIÁRIO","obraRef":"1932 • Ferenczi","clue":"Em \"___ Clínico\" (1932), Ferenczi registra experimentações como a análise mútua.","altClues":["Escrito radical de Ferenczi (1932) sobre contratransferência e clínica do trauma."],"note":"DIÁRIO CLÍNICO (1932) — Documento das experimentações técnicas e da análise mútua em Ferenczi."},{"id":"pf-mutua","categoryId":"pos","word":"MUTUA","display":"MÚTUA","obraRef":"1932 • Ferenczi","clue":"Qualifica a \"análise\" experimental registrada no Diário Clínico (1932).","altClues":["Experiência radical ferencziana ligada ao exame da contratransferência (1932)."],"note":"ANÁLISE MÚTUA (1932) — Experimentação clínica radical relatada no Diário Clínico."},{"id":"pf-acolhida","categoryId":"pos","word":"ACOLHIDA","display":"ACOLHIDA","obraRef":"1929 • Ferenczi","clue":"Em \"A criança mal ___ e sua pulsão de morte\" (1929), aponta falhas precoces.","altClues":["Destaca impactos psíquicos da ausência de acolhimento precoce em Ferenczi (1929)."],"note":"A CRIANÇA MAL ACOLHIDA (1929) — Ferenczi lê a pulsão de morte em relação ao ambiente precoce."},{"id":"pf-confusao","categoryId":"pos","word":"CONFUSAO","display":"CONFUSÃO","obraRef":"1933 • Ferenczi","clue":"Primeiro termo de \"___ de língua entre os adultos e a criança\" (1933).","altClues":["Texto célebre de Ferenczi sobre trauma real, desmentido e identificação com o agressor."],"note":"CONFUSÃO DE LÍNGUA (1933) — Obra central da teoria ferencziana do trauma."},{"id":"pf-lingua","categoryId":"pos","word":"LINGUA","display":"LÍNGUA","obraRef":"1933 • Ferenczi","clue":"No título \"Confusão de ___\" (Ferenczi, 1933), separa adultos e criança no trauma.","altClues":["Palavra-chave do clássico de 1933 sobre desmentido e trauma real."],"note":"CONFUSÃO DE LÍNGUA (1933) — Distingue o registro infantil e o do adulto no traumatismo."},{"id":"pf-crianca","categoryId":"pos","word":"CRIANCA","display":"CRIANÇA","obraRef":"1929 / 1933 • Ferenczi","clue":"Figura central de \"A ___ mal acolhida\" (1929) e de \"Confusão de língua\" (1933).","altClues":["Em Ferenczi, sofre o desmentido do adulto diante do trauma real vivido."],"note":"FERENCZI (1929 / 1933) — Enfatiza o acolhimento precoce e o trauma real na infância."},{"id":"pf-brincar","categoryId":"pos","word":"BRINCAR","display":"BRINCAR","obraRef":"1971 • Winnicott","clue":"Em \"O ___ e a realidade\" (1971), define o próprio espaço da psicoterapia.","altClues":["Articula criatividade, espaço potencial e objetos transicionais em Winnicott (1971)."],"note":"O BRINCAR E A REALIDADE (1971) — A clínica como espaço de brincar e transicionalidade."},{"id":"pf-potencial","categoryId":"pos","word":"POTENCIAL","display":"POTENCIAL","obraRef":"1971 • Winnicott","clue":"Em \"espaço ___\" (1971), nomeia a área intermediária ligada ao brincar.","altClues":["Conceito winnicottiano unido aos fenômenos e objetos transicionais."],"note":"ESPAÇO POTENCIAL (1971) — Eixo de O brincar e a realidade (Winnicott)."},{"id":"pf-self","categoryId":"pos","word":"SELF","display":"SELF","obraRef":"1965 • Winnicott","clue":"Em Winnicott (1965), aparece como verdadeiro ou falso na relação com o ambiente.","altClues":["Núcleo da constituição pessoal na teoria winnicottiana do amadurecimento."],"note":"VERDADEIRO E FALSO SELF (1965) — Um dos pilares de Processos de amadurecimento e ambiente facilitador."},{"id":"pf-falso","categoryId":"pos","word":"FALSO","display":"FALSO","obraRef":"1965 • Winnicott","clue":"Tipo de \"self\" em Winnicott (1965) que se organiza diante de falhas ambientais.","altClues":["Contrapõe-se ao verdadeiro self na teoria do amadurecimento pessoal."],"note":"FALSO SELF (1965) — Conceito-chave de Processos de amadurecimento e ambiente facilitador."},{"id":"pf-verdadeiro","categoryId":"pos","word":"VERDADEIRO","display":"VERDADEIRO","obraRef":"1965 • Winnicott","clue":"Tipo de \"self\" que se opõe ao falso self no ambiente facilitador (1965).","altClues":["Conceito winnicottiano sustentado pela mãe suficientemente boa e pelo holding."],"note":"VERDADEIRO SELF (1965) — Desenvolve-se com o cuidado contínuo do ambiente facilitador."},{"id":"pf-materna","categoryId":"pos","word":"MATERNA","display":"MATERNA","obraRef":"1956 • Winnicott","clue":"Em \"preocupação ___ primária\" (1956), descreve a sintonia inicial com o bebê.","altClues":["Artigo decisivo de 1956 incluído em Da pediatria à psicanálise (1958)."],"note":"PREOCUPAÇÃO MATERNA PRIMÁRIA (1956) — Destaque de Da pediatria à psicanálise (Winnicott, 1958)."},{"id":"pf-pediatria","categoryId":"pos","word":"PEDIATRIA","display":"PEDIATRIA","obraRef":"1958 • Winnicott","clue":"Em \"Da ___ à psicanálise\" (1958), reúne artigos como o de 1947 e o de 1956.","altClues":["Formação médica inicial de Winnicott presente no título de sua coletânea de 1958."],"note":"DA PEDIATRIA À PSICANÁLISE (1958) — Reúne manejo, regressão, ódio na contratransferência (1947) e 1956."},{"id":"pf-odio","categoryId":"pos","word":"ODIO","display":"ÓDIO","obraRef":"1947 • Winnicott","clue":"No artigo de 1947 \"O ___ na contratransferência\", discute manejo clínico difícil.","altClues":["Afeto trabalhado por Winnicott em artigo decisivo incluído na obra de 1958."],"note":"O ÓDIO NA CONTRATRANSFERÊNCIA (1947) — Destaque clínico de Da pediatria à psicanálise (1958)."},{"id":"pf-regressao","categoryId":"pos","word":"REGRESSAO","display":"REGRESSÃO","obraRef":"1958 • Winnicott","clue":"Movimento à dependência priorizado por Winnicott junto ao manejo em vez da interpretação.","altClues":["Tema central dos artigos de manejo reunidos em Da pediatria à psicanálise (1958)."],"note":"REGRESSÃO À DEPENDÊNCIA — Tensiona o foco exclusivo na interpretação verbal de conflitos edípicos."},{"id":"pf-humana","categoryId":"pos","word":"HUMANA","display":"HUMANA","obraRef":"1988 • Winnicott","clue":"Em \"Natureza ___\" (1988), Winnicott apresenta síntese geral de sua teoria.","altClues":["Obra póstuma (1988) que sistematiza amadurecimento e integração psique-soma."],"note":"NATUREZA HUMANA (1988) — Sistematização geral da teoria winnicottiana (psique-soma)."},{"id":"pf-cuidado","categoryId":"pos","word":"CUIDADO","display":"CUIDADO","obraRef":"2019 • Kupermann","clue":"Tema de \"Estilos do ___\" (Daniel Kupermann, 2019), comentador de Ferenczi.","altClues":["Palavra-chave da clínica ferencziana e da sustentação ambiental winnicottiana."],"note":"DANIEL KUPERMANN (2019) — Introdução didática ao pensamento clínico e ao cuidado em Ferenczi."},{"id":"pf-psique","categoryId":"pos","word":"PSIQUE","display":"PSIQUE","obraRef":"1988 • Winnicott","clue":"Na expressão \"___-soma\" (Natureza humana, 1988), designa uma integração precoce.","altClues":["Faz par com \"soma\" na síntese teórica winnicottiana de 1988."],"note":"PSIQUE-SOMA (1988) — Conceito sistematizado em Natureza humana (Winnicott)."},{"id":"pf-absoluta","categoryId":"pos","word":"ABSOLUTA","display":"ABSOLUTA","obraRef":"1965 • Winnicott","clue":"Qualifica a dependência inicial do bebê (antes da relativa) em Winnicott (1965).","altClues":["Fase em que o holding e a mãe suficientemente boa são indispensáveis."],"note":"DEPENDÊNCIA ABSOLUTA (1965) — Primeira etapa antes da dependência relativa em Winnicott."},{"id":"pf-soma","categoryId":"pos","word":"SOMA","display":"SOMA","obraRef":"1988 • Winnicott","clue":"Par de \"psique\" na integração estudada em Natureza humana (Winnicott, 1988).","altClues":["Dimensão corporal integrada à psique pelo cuidado ambiental inicial."],"note":"PSIQUE-SOMA (1988) — Integração central da teoria winnicottiana do amadurecimento."},{"id":"pf-casa","categoryId":"pos","word":"CASA","display":"CASA","obraRef":"1965 • Winnicott","clue":"Em \"Tudo começa em ___\" (1965), porta de entrada acessível a Winnicott.","altClues":["Obra introdutória de Winnicott sobre saúde, criatividade, ambiente e família."],"note":"TUDO COMEÇA EM CASA (1965) — Porta de entrada acessível ao pensamento winnicottiano."},{"id":"pf-mae","categoryId":"pos","word":"MAE","display":"MÃE","obraRef":"1965 • Winnicott","clue":"Figura da expressão winnicottiana \"___ suficientemente boa\" (1965).","altClues":["Oferece holding e sustentação ambiental sem precisar ser perfeita."],"note":"MÃE SUFICIENTEMENTE BOA (1965) — Pilar do ambiente facilitador em Winnicott."}]};
+    /* CW_BANK_END */
+
     // ==================== ESTADO GLOBAL & LOCALSTORAGE ====================
     const STORE_KEY = 'jogos_kuromi_luisa_v1';
+    const BANK_STORE_KEY = 'jogos_kuromi_luisa_bank_v1';
+    const DEFAULT_BANK_URL = 'https://raw.githubusercontent.com/GabrielSoaresPereira/cruzadas-kuromi-luisa/main/www/data/crosswords-bank.json';
     const ANDROID_CHANNEL_ID = 'kuromi_luisa';
 
     const KUROMI_QUOTES = [
@@ -471,7 +661,7 @@
       'Só mais uma Palavra Cruzada e depois 10 minutinhos de leitura, combinado, Luisa? 🎀',
       'Ferenczi aprova essa pausa gentil! Cada palavra resolvida revisa um conceito sem esforço ☕',
       'Luisa, descansar também é cuidar do aparelho psíquico! Mas sem esquecer sua meta de hoje 💀✨',
-      'Que tal resolver umas Palavras Cruzadas de Psicanálise pra aquecer a mente antes de ler? ✏️💜'
+      'Toque em "Gerar nova cruzada" sempre que quiser um tabuleiro fresquinho de Psicanálise! ✏️💜'
     ];
 
     const AUTO_REMINDER_SLOTS = [
@@ -498,19 +688,38 @@
         crosswordWins: 0,
         notificationsMuted: false,
         firedReminders: {},
-        completedPacks: []
+        completedPacks: [],
+        masteredWords: [],
+        recentWords: [],
+        generatedCount: 0,
+        activeCategoryId: 'freud',
+        bankUrl: DEFAULT_BANK_URL,
+        bankMeta: null,
+        savedBoard: null
       };
     }
 
     let state = loadState();
+    let cwBank = loadActiveBank();
     let currentScreen = 'home';
     let homeQuoteIdx = 0;
     let reminderIntervalId = null;
+    let isUpdatingBank = false;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) return { ...defaultState(), ...JSON.parse(raw) };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaultState(), ...parsed };
+          if (!Array.isArray(merged.studyDays)) merged.studyDays = [];
+          if (!Array.isArray(merged.completedPacks)) merged.completedPacks = [];
+          if (!Array.isArray(merged.masteredWords)) merged.masteredWords = [];
+          if (!Array.isArray(merged.recentWords)) merged.recentWords = [];
+          if (!merged.firedReminders || typeof merged.firedReminders !== 'object') merged.firedReminders = {};
+          if (!merged.bankUrl) merged.bankUrl = DEFAULT_BANK_URL;
+          return merged;
+        }
       } catch (e) {
         console.error('Erro ao carregar dados:', e);
       }
@@ -523,6 +732,420 @@
       } catch (e) {
         console.error('Erro ao salvar dados:', e);
       }
+    }
+
+    // ==================== VALIDAÇÃO E GERENCIAMENTO DO BANCO ====================
+    function validateAndSanitizeBank(rawBank) {
+      if (!rawBank || typeof rawBank !== 'object') {
+        throw new Error('O arquivo JSON não contém um objeto válido.');
+      }
+      if (rawBank.schemaVersion !== 1) {
+        throw new Error('Versão de esquema incompatível (esperado schemaVersion: 1).');
+      }
+      if (!Array.isArray(rawBank.categories) || rawBank.categories.length === 0) {
+        throw new Error('Lista de categorias ausente ou vazia.');
+      }
+      if (!Array.isArray(rawBank.packs) || rawBank.packs.length === 0) {
+        throw new Error('Lista de cruzadas prontas (packs) ausente ou vazia.');
+      }
+      if (!Array.isArray(rawBank.words) || rawBank.words.length === 0) {
+        throw new Error('Lista de conceitos (words) ausente ou vazia.');
+      }
+
+      const categories = [];
+      const catIds = new Set();
+      for (const c of rawBank.categories) {
+        if (!c || typeof c.id !== 'string' || !c.name) continue;
+        const id = c.id.trim();
+        if (!id || catIds.has(id)) continue;
+        catIds.add(id);
+        categories.push({
+          id,
+          name: String(c.name).trim(),
+          shortName: String(c.shortName || c.name).trim(),
+          emoji: String(c.emoji || '✨').slice(0, 4),
+          description: String(c.description || '').trim()
+        });
+      }
+      if (categories.length === 0) {
+        throw new Error('Nenhuma categoria válida encontrada.');
+      }
+
+      const packs = [];
+      const seenPackIds = new Set();
+      for (const p of rawBank.packs) {
+        if (!p || typeof p.id !== 'string' || !p.name || !Array.isArray(p.entries)) continue;
+        if (seenPackIds.has(p.id) || !catIds.has(p.categoryId)) continue;
+        const rows = Number(p.rows);
+        const cols = Number(p.cols);
+        if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 4 || cols < 4 || rows > 12 || cols > 12) {
+          continue;
+        }
+        const entries = [];
+        const gridCheck = new Map();
+        let validPack = true;
+        for (const e of p.entries) {
+          const word = normalizeWord(e && e.word);
+          if (word.length < 3 || word.length > 11 || (e.dir !== 'H' && e.dir !== 'V')) {
+            validPack = false;
+            break;
+          }
+          const r = Number(e.r);
+          const c = Number(e.c);
+          if (!Number.isInteger(r) || !Number.isInteger(c)) {
+            validPack = false;
+            break;
+          }
+          for (let k = 0; k < word.length; k++) {
+            const rr = e.dir === 'V' ? r + k : r;
+            const cc = e.dir === 'H' ? c + k : c;
+            if (rr < 0 || cc < 0 || rr >= rows || cc >= cols) {
+              validPack = false;
+              break;
+            }
+            const key = `${rr},${cc}`;
+            if (gridCheck.has(key) && gridCheck.get(key) !== word[k]) {
+              validPack = false;
+              break;
+            }
+            gridCheck.set(key, word[k]);
+          }
+          if (!validPack) break;
+          entries.push({
+            word,
+            display: String(e.display || e.word).trim(),
+            obraRef: e.obraRef ? String(e.obraRef).trim() : '',
+            dir: e.dir,
+            r,
+            c,
+            clue: String(e.clue || '').trim(),
+            note: String(e.note || `${word} — conceito de Psicanálise.`).trim()
+          });
+        }
+        if (validPack && entries.length >= 4 && entries.every(x => x.clue.length >= 5)) {
+          seenPackIds.add(p.id);
+          packs.push({
+            id: p.id.trim(),
+            categoryId: p.categoryId,
+            name: String(p.name).trim(),
+            difficulty: String(p.difficulty || 'Clássica').trim(),
+            rows,
+            cols,
+            entries
+          });
+        }
+      }
+      if (packs.length === 0) {
+        throw new Error('Nenhuma grade de cruzada válida encontrada no banco.');
+      }
+
+      const words = [];
+      const seenWords = new Set();
+      for (const w of rawBank.words) {
+        const word = normalizeWord(w && w.word);
+        if (word.length < 3 || word.length > 11 || seenWords.has(word)) continue;
+        if (!catIds.has(w.categoryId) || !w.clue || String(w.clue).trim().length < 5) continue;
+        seenWords.add(word);
+        words.push({
+          id: String(w.id || `${w.categoryId}-${word.toLowerCase()}`),
+          categoryId: w.categoryId,
+          word,
+          display: String(w.display || w.word).trim(),
+          obraRef: w.obraRef ? String(w.obraRef).trim() : '',
+          clue: String(w.clue).trim(),
+          altClues: Array.isArray(w.altClues)
+            ? w.altClues.map(x => String(x || '').trim()).filter(x => x.length >= 5)
+            : [],
+          note: String(w.note || `${w.display || word} — conceito de Psicanálise.`).trim()
+        });
+      }
+      if (words.length < 8) {
+        throw new Error('O banco precisa ter ao menos 8 conceitos válidos.');
+      }
+
+      return {
+        schemaVersion: 1,
+        bankVersion: String(rawBank.bankVersion || '1.0.0').trim(),
+        updatedAt: String(rawBank.updatedAt || getTodayStr()).trim(),
+        sourceLabel: String(rawBank.sourceLabel || 'Banco Personalizado').trim(),
+        categories,
+        packs,
+        words
+      };
+    }
+
+    function loadActiveBank() {
+      try {
+        const rawCustom = localStorage.getItem(BANK_STORE_KEY);
+        if (rawCustom) {
+          const sanitized = validateAndSanitizeBank(JSON.parse(rawCustom));
+          const embeddedVer = DEFAULT_CW_BANK && DEFAULT_CW_BANK.bankVersion ? DEFAULT_CW_BANK.bankVersion : '0.0.0';
+          // Se o APK foi atualizado com um banco embutido mais novo que o cache, prioriza o embutido
+          if (compareVersions(embeddedVer, sanitized.bankVersion) <= 0) {
+            return sanitized;
+          }
+        }
+      } catch (e) {
+        console.warn('Banco salvo inválido, voltando ao padrão:', e);
+      }
+      return DEFAULT_CW_BANK;
+    }
+
+    function getBankOriginLabel() {
+      if (state.bankMeta && state.bankMeta.source === 'remote') return 'Atualizado online';
+      if (state.bankMeta && state.bankMeta.source === 'file') return 'Importado (.json)';
+      return 'Embutido no app';
+    }
+
+    function getMasteredInBankCount() {
+      const bankWords = new Set(cwBank.words.map(w => w.word));
+      return state.masteredWords.filter(w => bankWords.has(w)).length;
+    }
+
+    function saveCustomBank(validatedBank, source, urlUsed) {
+      try {
+        localStorage.setItem(BANK_STORE_KEY, JSON.stringify(validatedBank));
+      } catch (e) {
+        throw new Error('Sem espaço no armazenamento do aparelho para salvar o novo banco.');
+      }
+      const prevWords = cwBank.words.length;
+      const prevPacks = cwBank.packs.length;
+      cwBank = validatedBank;
+      state.bankMeta = {
+        version: validatedBank.bankVersion,
+        source,
+        updatedAt: validatedBank.updatedAt,
+        url: urlUsed || state.bankUrl,
+        lastCheckedAt: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+      };
+      if (!cwBank.categories.some(c => c.id === state.activeCategoryId)) {
+        state.activeCategoryId = cwBank.categories[0].id;
+      }
+      saveState();
+      renderHome();
+      renderBankModal();
+      return {
+        addedWords: Math.max(0, validatedBank.words.length - prevWords),
+        addedPacks: Math.max(0, validatedBank.packs.length - prevPacks)
+      };
+    }
+
+    function setBankFeedback(kind, message) {
+      const box = document.getElementById('bank-feedback-box');
+      if (!box) return;
+      box.className = 'p-3 rounded-2xl text-[11px] leading-relaxed font-medium border';
+      if (kind === 'success') {
+        box.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-950', 'dark:text-emerald-200');
+      } else if (kind === 'info') {
+        box.classList.add('bg-km-lav/15', 'border-km-lav/40', 'text-purple-900', 'dark:text-purple-100');
+      } else {
+        box.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-900', 'dark:text-rose-200');
+      }
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    async function fetchBankJson(url) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        if (!res.ok) {
+          const err = new Error(`HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
+        }
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setSyncButtonsLoading(loading) {
+      isUpdatingBank = loading;
+      const syncBtn = document.getElementById('cw-sync-btn');
+      const syncIcon = document.getElementById('cw-sync-icon');
+      const modalBtn = document.getElementById('bank-modal-sync-btn');
+      const modalIcon = document.getElementById('bank-modal-sync-icon');
+      if (syncBtn) syncBtn.disabled = loading;
+      if (modalBtn) modalBtn.disabled = loading;
+      if (syncIcon) syncIcon.classList.toggle('anim-spin', loading);
+      if (modalIcon) modalIcon.classList.toggle('anim-spin', loading);
+    }
+
+    async function checkRemoteBankUpdate({ showModalFeedback = false, showToastOnSuccess = true } = {}) {
+      if (isUpdatingBank) return;
+      const configuredUrl = (state.bankUrl || DEFAULT_BANK_URL).trim();
+      if (!isSafeBankUrl(configuredUrl)) {
+        const msg = 'Link do banco inválido. Use uma URL HTTPS válida (ou importe um .json).';
+        if (showModalFeedback) setBankFeedback('error', msg);
+        showToast(msg);
+        return;
+      }
+
+      setSyncButtonsLoading(true);
+      if (showModalFeedback) setBankFeedback('info', 'Buscando atualizações do banco de cruzadas...');
+
+      try {
+        let raw = null;
+        let usedUrl = configuredUrl;
+        let primaryErr = null;
+        try {
+          raw = await fetchBankJson(configuredUrl);
+        } catch (err) {
+          primaryErr = err;
+          // Fallback para arquivo local empacotado quando servido via HTTP/HTTPS
+          if (location.protocol === 'http:' || location.protocol === 'https:') {
+            try {
+              usedUrl = './data/crosswords-bank.json';
+              raw = await fetchBankJson(usedUrl);
+            } catch (_) {
+              throw primaryErr;
+            }
+          } else {
+            throw primaryErr;
+          }
+        }
+
+        const validated = validateAndSanitizeBank(raw);
+        const verCmp = compareVersions(validated.bankVersion, cwBank.bankVersion);
+        const grew = validated.words.length > cwBank.words.length || validated.packs.length > cwBank.packs.length;
+        const checkedLabel = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+        if (verCmp > 0 || (verCmp === 0 && grew)) {
+          const { addedWords, addedPacks } = saveCustomBank(validated, 'remote', usedUrl);
+          cwRefreshAfterBankChange();
+          const detail = (addedWords || addedPacks)
+            ? ` (+${addedWords} conceito(s), +${addedPacks} cruzada(s)!)`
+            : '';
+          const msg = `🎀 Banco atualizado para v${validated.bankVersion}!${detail}`;
+          if (showModalFeedback) setBankFeedback('success', msg);
+          if (showToastOnSuccess) showToast(msg);
+        } else {
+          state.bankMeta = {
+            ...(state.bankMeta || { version: cwBank.bankVersion, source: 'embedded', updatedAt: cwBank.updatedAt, url: configuredUrl }),
+            lastCheckedAt: checkedLabel
+          };
+          saveState();
+          renderBankModal();
+          const msg = `💜 Banco já está atualizado (v${cwBank.bankVersion} • ${cwBank.words.length} conceitos). Toque em "🎲 Nova cruzada" para outro tabuleiro!`;
+          if (showModalFeedback) setBankFeedback('info', msg);
+          if (showToastOnSuccess) showToast(`Banco já em dia (v${cwBank.bankVersion})! 💜`);
+        }
+      } catch (err) {
+        const is404 = err && err.status === 404;
+        const isAbort = err && err.name === 'AbortError';
+        let msg;
+        if (is404) {
+          msg = `Não foi possível acessar o link online (404 — o repositório GitHub pode estar privado). Seus ${cwBank.words.length} conceitos seguem funcionando offline em "🎲 Nova cruzada", ou configure um link público / importe um .json!`;
+        } else if (isAbort) {
+          msg = `Tempo esgotado ao buscar o banco online. Continue jogando offline com os ${cwBank.words.length} conceitos salvos!`;
+        } else {
+          msg = `Sem conexão com o banco online agora. Você pode continuar gerando cruzadas offline (${cwBank.words.length} conceitos) ou importar um .json em ⚙️.`;
+        }
+        if (showModalFeedback) setBankFeedback('error', msg);
+        showToast(is404 ? 'Banco online privado (404). Usando banco local! ⚙️' : 'Sem conexão. Usando banco offline! 💜');
+      } finally {
+        setSyncButtonsLoading(false);
+      }
+    }
+
+    function saveBankUrl() {
+      const input = document.getElementById('bank-url-input');
+      const val = input.value.trim();
+      if (!val) {
+        state.bankUrl = DEFAULT_BANK_URL;
+        input.value = DEFAULT_BANK_URL;
+        saveState();
+        setBankFeedback('info', 'Link restaurado para o repositório padrão.');
+        return;
+      }
+      if (!isSafeBankUrl(val)) {
+        setBankFeedback('error', 'Use uma URL HTTPS válida (ou ./data/crosswords-bank.json).');
+        return;
+      }
+      state.bankUrl = val;
+      saveState();
+      setBankFeedback('success', 'Link salvo! Agora toque em "Atualizar banco online".');
+    }
+
+    function handleBankFileImport(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const validated = validateAndSanitizeBank(parsed);
+          const { addedWords, addedPacks } = saveCustomBank(validated, 'file', state.bankUrl);
+          cwRefreshAfterBankChange();
+          const msg = `📂 Banco v${validated.bankVersion} importado! (${validated.words.length} conceitos • ${validated.packs.length} cruzadas${addedWords ? ` • +${addedWords} novos` : ''})`;
+          setBankFeedback('success', msg);
+          showToast('Banco importado com sucesso! 💜');
+        } catch (err) {
+          setBankFeedback('error', `Arquivo inválido: ${err.message}`);
+        }
+      };
+      reader.onerror = () => setBankFeedback('error', 'Não foi possível ler o arquivo selecionado.');
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function restoreDefaultBank() {
+      try { localStorage.removeItem(BANK_STORE_KEY); } catch (e) {}
+      cwBank = DEFAULT_CW_BANK;
+      state.bankMeta = {
+        version: DEFAULT_CW_BANK.bankVersion,
+        source: 'embedded',
+        updatedAt: DEFAULT_CW_BANK.updatedAt,
+        url: state.bankUrl,
+        lastCheckedAt: null
+      };
+      state.activeCategoryId = cwBank.categories[0].id;
+      saveState();
+      cwRefreshAfterBankChange();
+      renderHome();
+      renderBankModal();
+      setBankFeedback('info', `Banco padrão restaurado (v${DEFAULT_CW_BANK.bankVersion} • ${DEFAULT_CW_BANK.words.length} conceitos).`);
+      showToast('Banco padrão restaurado! 💜');
+    }
+
+    function renderBankModal() {
+      document.getElementById('bank-modal-origin').textContent = `${getBankOriginLabel()} • ${cwBank.sourceLabel}`;
+      document.getElementById('bank-stat-words').textContent = cwBank.words.length;
+      document.getElementById('bank-stat-packs').textContent = cwBank.packs.length;
+      document.getElementById('bank-stat-mastered').textContent = `${getMasteredInBankCount()}/${cwBank.words.length}`;
+      document.getElementById('bank-meta-version').textContent = `v${cwBank.bankVersion}`;
+      document.getElementById('bank-meta-date').textContent = cwBank.updatedAt || '-';
+      document.getElementById('bank-meta-checked').textContent = (state.bankMeta && state.bankMeta.lastCheckedAt) || 'Ainda não verificada';
+      const urlInput = document.getElementById('bank-url-input');
+      if (urlInput && document.activeElement !== urlInput) {
+        urlInput.value = state.bankUrl || DEFAULT_BANK_URL;
+      }
+    }
+
+    function isBankModalOpen() {
+      const m = document.getElementById('modal-bank');
+      return m && !m.classList.contains('hidden');
+    }
+
+    function openBankModal() {
+      document.getElementById('bank-modal-kuromi').innerHTML = getKuromiSVG('thinking');
+      document.getElementById('bank-feedback-box').classList.add('hidden');
+      renderBankModal();
+      const modal = document.getElementById('modal-bank');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBankModal() {
+      const modal = document.getElementById('modal-bank');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     // ==================== TEMA, NAVEGAÇÃO, TOAST & CONFETE ====================
@@ -556,6 +1179,7 @@
         btn.classList.toggle('text-purple-500/70', !active);
         btn.classList.toggle('dark:text-purple-300/60', !active);
       });
+      if (screenId === 'crossword') renderCrossword();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -569,7 +1193,7 @@
       el.className = 'bg-[#211733] text-white border border-km-pink/60 px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold text-center screen-enter';
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => { if (el.parentNode) el.remove(); }, 2800);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 3000);
     }
 
     function fireConfetti() {
@@ -620,6 +1244,17 @@
       document.getElementById('study-goal-text').textContent = state.studyGoal;
       document.getElementById('study-count').textContent = state.studyDays.length;
       document.getElementById('home-cw-wins').textContent = state.crosswordWins || 0;
+      document.getElementById('home-cw-mastered').textContent = `${getMasteredInBankCount()}/${cwBank.words.length}`;
+      document.getElementById('home-cw-subtitle').textContent =
+        `${cwBank.packs.length} cruzadas prontas + gerador infinito (${cwBank.words.length} conceitos • v${cwBank.bankVersion}).`;
+
+      document.getElementById('home-cw-pills').innerHTML = cwBank.categories.map((cat, idx) => `
+        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${
+          idx % 2 === 0
+            ? 'bg-km-lav/15 text-purple-700 dark:text-km-lav'
+            : 'bg-km-pink/15 text-km-pinkDark dark:text-km-pink'
+        }">${escapeHtml(cat.emoji)} ${escapeHtml(cat.name)}</span>
+      `).join('');
 
       const todayDone = state.studyDays.includes(getTodayStr());
       const btnStudy = document.getElementById('btn-studied-today');
@@ -635,6 +1270,11 @@
       }
 
       renderNotifHeaderBtn();
+    }
+
+    function quickNewCrosswordFromHome() {
+      switchScreen('crossword');
+      cwGenerateNewPuzzle();
     }
 
     function renderNotifHeaderBtn() {
@@ -899,74 +1539,180 @@
       syncNativeAutoReminders(false);
     }
 
-    // ==================== TELA 2: PALAVRAS CRUZADAS PSICANALÍTICAS ====================
-    const CW_PACKS = [
-      {
-        id: 'freud',
-        name: 'Freud: Base & Tópicas',
-        rows: 11,
-        cols: 11,
-        entries: [
-          { word: 'RECALQUE', dir: 'H', r: 0, c: 1, clue: 'Mecanismo que afasta representações incompatíveis da consciência (Verdrängung, 1915).', note: 'RECALQUE (Verdrängung) — Mecanismo central das neuroses; o conteúdo recalcado segue ativo no inconsciente.' },
-          { word: 'EDIPO', dir: 'V', r: 0, c: 2, clue: 'Complexo central da constituição subjetiva e origem do Supereu.', note: 'COMPLEXO DE ÉDIPO (1923–1925) — Encruzilhada do desejo, da lei e da angústia de castração.' },
-          { word: 'PULSAO', dir: 'H', r: 3, c: 2, clue: 'Conceito-limite entre o psíquico e o somático (Trieb — nunca "instinto").', note: 'PULSÃO (Trieb) — Força constante definida por pressão, meta, objeto e fonte (1915).' },
-          { word: 'LIBIDO', dir: 'V', r: 3, c: 4, clue: 'Energia das pulsões sexuais que investe o Eu e os objetos.', note: 'LIBIDO — Em 1914 (Narcisismo), Freud distingue libido do Eu e libido objetal.' },
-          { word: 'ISSO', dir: 'V', r: 5, c: 7, clue: 'Tradução direta de "Es" (Id) na 2ª tópica freudiana (1923).', note: 'ISSO (Id) — Polo pulsional inconsciente da 2ª tópica apresentada em O Eu e o Id (1923).' },
-          { word: 'TOPICA', dir: 'V', r: 5, c: 9, clue: 'Modelo espacial do aparelho psíquico (Freud formulou a 1ª em 1900 e a 2ª em 1923).', note: 'TÓPICA — 1ª tópica (Cs, Pcs, Ics) e 2ª tópica (Isso, Eu, Supereu).' },
-          { word: 'NARCISISMO', dir: 'H', r: 6, c: 0, clue: 'Investimento libidinal no próprio Eu, estudado por Freud no texto clássico de 1914.', note: 'NARCISISMO (1914) — Introduz Eu ideal e Ideal do Eu, abrindo caminho para o estudo das psicoses.' },
-          { word: 'SONHOS', dir: 'H', r: 8, c: 0, clue: 'Obra inaugural de 1900 chamada por Freud de "via régia" para o inconsciente.', note: 'A INTERPRETAÇÃO DOS SONHOS (1900) — No Cap. VII, Freud formula o 1º modelo do aparelho psíquico.' },
-          { word: 'ANGUSTIA', dir: 'H', r: 10, c: 2, clue: 'Em 1926, deixa de ser libido represada e passa a ser sinal de perigo do Eu.', note: 'ANGÚSTIA — Inibição, Sintoma e Angústia (1926): a angústia-sinal é que dispara o recalque.' }
-        ]
-      },
-      {
-        id: 'estruturas',
-        name: 'Estruturas & Casos',
-        rows: 11,
-        cols: 11,
-        entries: [
-          { word: 'NEUROSE', dir: 'V', r: 0, c: 3, clue: 'Estrutura marcada pelo conflito entre o Eu e o Isso, sob o mecanismo do recalque.', note: 'NEUROSE (1924) — O Eu preserva a realidade externa recalcando parte da exigência pulsional.' },
-          { word: 'FETICHE', dir: 'H', r: 1, c: 2, clue: 'Objeto substituto que ilustra a recusa da castração no texto de 1927.', note: 'O FETICHISMO (1927) — Paradigma freudiano da recusa (Verleugnung) e da cisão do Eu.' },
-          { word: 'PERVERSAO', dir: 'H', r: 3, c: 1, clue: 'Estrutura clínica ligada à recusa (Verleugnung) da castração e cisão do Eu.', note: 'PERVERSÃO — Coexistem no Eu duas correntes opostas: reconhece e recusa a falta ao mesmo tempo.' },
-          { word: 'PSICOSE', dir: 'V', r: 3, c: 1, clue: 'Conflito entre o Eu e o mundo externo, com perda e reconstrução delirante da realidade.', note: 'PSICOSE (1924) — Envolve rejeição radical (Verwerfung) e reconstrução da realidade pelo delírio.' },
-          { word: 'SCHREBER', dir: 'V', r: 3, c: 7, clue: 'Caso clínico de paranoia (1911) em que o delírio é lido como tentativa de cura.', note: 'CASO SCHREBER (1911) — O delírio não é só patologia, mas tentativa de reconstruir laço com o mundo.' },
-          { word: 'HANS', dir: 'H', r: 5, c: 7, clue: 'Menino de 5 anos (caso de 1909) cuja fobia de cavalos ilustrou o Édipo.', note: 'PEQUENO HANS (1909) — Demonstra a histeria de angústia infantil e a angústia de castração.' },
-          { word: 'FOBIA', dir: 'H', r: 8, c: 5, clue: 'Histeria de angústia em que o medo é deslocado para um objeto externo evitável.', note: 'FOBIA — Localizar a angústia em um objeto externo permite ao Eu tentar evitá-la.' },
-          { word: 'HISTERIA', dir: 'H', r: 10, c: 2, clue: 'Quadro neurótico clássico (Anna O., Dora) marcado por sintomas conversivos.', note: 'HISTERIA (1895 / 1905) — Berço da psicanálise e da descoberta clínica da transferência.' }
-        ]
-      },
-      {
-        id: 'tecnica',
-        name: 'Técnica Clínica',
-        rows: 10,
-        cols: 11,
-        entries: [
-          { word: 'RESISTENCIA', dir: 'H', r: 0, c: 0, clue: 'Força inconsciente que se opõe ao avanço da análise e à recordação.', note: 'RESISTÊNCIA — Trabalhá-la na transferência é parte central da clínica (1912–1914).' },
-          { word: 'ESCUTA', dir: 'V', r: 0, c: 1, clue: 'Postura do analista guiada pela atenção uniformemente flutuante (1912).', note: 'ESCUTA ANALÍTICA — Atenção flutuante sem privilegiar previamente nenhum fragmento do discurso.' },
-          { word: 'SETTING', dir: 'V', r: 0, c: 4, clue: 'Enquadre clínico (horário, contrato, constância) que sustenta a análise.', note: 'SETTING — Sobre o Início do Tratamento (1913): delimita o espaço seguro do processo analítico.' },
-          { word: 'ELABORACAO', dir: 'V', r: 0, c: 6, clue: 'Terceiro termo do texto de 1914 ("Recordar, Repetir e ___").', note: 'ELABORAÇÃO (Durcharbeiten, 1914) — Trabalho psíquico que supera a repetição em ato.' },
-          { word: 'ANALISE', dir: 'V', r: 0, c: 10, clue: 'Experiência clínica que Freud recomenda inclusive ao próprio analista (1912).', note: 'ANÁLISE PESSOAL — Pilar do tripé psicanalítico junto ao estudo teórico e à supervisão.' },
-          { word: 'ATO', dir: 'H', r: 2, c: 6, clue: 'Pode ser "falho" no cotidiano (1901) ou atuação (acting out) na sessão.', note: 'ATO FALHO / ACTING OUT — O que não se simboliza pela palavra tende a emergir em ato.' },
-          { word: 'DIVA', dir: 'V', r: 5, c: 8, clue: 'Recurso clássico do consultório (1913) que favorece a associação livre.', note: 'DIVÃ — Retira o olhar direto para facilitar a associação livre e a atenção flutuante.' },
-          { word: 'ASSOCIACAO', dir: 'H', r: 8, c: 0, clue: 'Regra fundamental da psicanálise: "___ livre", falar sem censura prévia.', note: 'ASSOCIAÇÃO LIVRE (1913) — Dizer tudo o que vier à mente, mesmo o que parecer sem sentido.' }
-        ]
-      },
-      {
-        id: 'pos',
-        name: 'Ferenczi & Winnicott',
-        rows: 10,
-        cols: 10,
-        entries: [
-          { word: 'WINNICOTT', dir: 'V', r: 0, c: 5, clue: 'Pediatra e psicanalista criador dos conceitos de holding e espaço potencial.', note: 'DONALD W. WINNICOTT — Desenvolveu a teoria do amadurecimento pessoal e do brincar na clínica.' },
-          { word: 'AMBIENTE', dir: 'V', r: 1, c: 3, clue: 'Na teoria winnicottiana, precisa ser "facilitador" e suficientemente bom.', note: 'AMBIENTE FACILITADOR (1965) — O amadurecimento depende do cuidado contínuo no início da vida.' },
-          { word: 'HOLDING', dir: 'V', r: 1, c: 9, clue: 'Sustentação física e emocional oferecida ao bebê na dependência absoluta.', note: 'HOLDING — Protege o bebê de agonias impensáveis e sustenta a integração do self.' },
-          { word: 'DESMENTIDO', dir: 'H', r: 2, c: 0, clue: 'Em Ferenczi (1933), ocorre quando o adulto invalida o trauma real da criança.', note: 'DESMENTIDO (Verleugnung, 1933) — Segundo tempo do trauma em Confusão de Língua.' },
-          { word: 'FERENCZI', dir: 'H', r: 5, c: 0, clue: 'Psicanalista húngaro que propôs a elasticidade da técnica e o conceito de tato.', note: 'SÁNDOR FERENCZI — Tensionou a rigidez técnica clássica diante de pacientes traumatizados.' },
-          { word: 'FALSO', dir: 'V', r: 5, c: 0, clue: 'Tipo de "Self" defensivo e submisso que protege o verdadeiro self em Winnicott.', note: 'FALSO SELF — Organiza-se quando o ambiente falha e exige adaptação precoce do bebê.' },
-          { word: 'TATO', dir: 'H', r: 7, c: 3, clue: 'Faculdade de "sentir com" o paciente em Elasticidade da Técnica (1928).', note: 'TATO (Ferenczi, 1928) — Saber quando, como e se uma interpretação deve ser comunicada.' }
-        ]
-      }
-    ];
+    // ==================== GERADOR ESTRITO DE PALAVRAS CRUZADAS ====================
+    function cwCanPlaceWord(grid, rows, cols, word, r, c, dir) {
+      const dr = dir === 'V' ? 1 : 0;
+      const dc = dir === 'H' ? 1 : 0;
+      const pr = dir === 'H' ? 1 : 0;
+      const pc = dir === 'V' ? 1 : 0;
 
+      if (r < 0 || c < 0 || r + dr * (word.length - 1) >= rows || c + dc * (word.length - 1) >= cols) {
+        return -1;
+      }
+      if (grid.has(`${r - dr},${c - dc}`) || grid.has(`${r + dr * word.length},${c + dc * word.length}`)) {
+        return -1;
+      }
+
+      let intersections = 0;
+      for (let k = 0; k < word.length; k++) {
+        const rr = r + dr * k;
+        const cc = c + dc * k;
+        const existing = grid.get(`${rr},${cc}`);
+        if (existing) {
+          if (existing !== word[k]) return -1;
+          intersections++;
+        } else {
+          if (grid.has(`${rr + pr},${cc + pc}`) || grid.has(`${rr - pr},${cc - pc}`)) {
+            return -1;
+          }
+        }
+      }
+      return intersections;
+    }
+
+    function cwPlaceOnGrid(grid, word, r, c, dir) {
+      const dr = dir === 'V' ? 1 : 0;
+      const dc = dir === 'H' ? 1 : 0;
+      for (let k = 0; k < word.length; k++) {
+        grid.set(`${r + dr * k},${c + dc * k}`, word[k]);
+      }
+    }
+
+    function cwBuildDynamicPuzzle(categoryId) {
+      const pool = categoryId === 'misto'
+        ? cwBank.words.slice()
+        : cwBank.words.filter(w => w.categoryId === categoryId);
+
+      if (pool.length < 4) return null;
+
+      const masteredSet = new Set(state.masteredWords);
+      const recentSet = new Set(state.recentWords);
+      const GRID = 11;
+      const targetCount = Math.min(9, Math.max(6, pool.length));
+      let best = null;
+
+      for (let attempt = 0; attempt < 55; attempt++) {
+        // Prioriza conceitos não dominados e fora do histórico recente, com aleatoriedade
+        const scored = pool.map(w => {
+          let priority = Math.random() * 1.4;
+          if (!recentSet.has(w.word)) priority += 2.2;
+          if (!masteredSet.has(w.word)) priority += 1.1;
+          if (attempt % 3 === 0) priority += w.word.length * 0.08;
+          return { w, priority };
+        });
+        scored.sort((a, b) => b.priority - a.priority);
+        const candidates = scored.map(x => x.w);
+
+        const grid = new Map();
+        const placed = [];
+        const first = candidates.shift();
+        const fDir = attempt % 2 === 0 ? 'H' : 'V';
+        const fr = fDir === 'H' ? Math.floor(GRID / 2) : Math.floor((GRID - first.word.length) / 2);
+        const fc = fDir === 'H' ? Math.floor((GRID - first.word.length) / 2) : Math.floor(GRID / 2);
+        cwPlaceOnGrid(grid, first.word, fr, fc, fDir);
+        placed.push({ item: first, r: fr, c: fc, dir: fDir });
+
+        let totalInter = 0;
+        let freshCount = recentSet.has(first.word) ? 0 : 1;
+        let madeProgress = true;
+
+        while (placed.length < targetCount && madeProgress) {
+          madeProgress = false;
+          for (let i = 0; i < candidates.length && placed.length < targetCount; i++) {
+            const cand = candidates[i];
+            const options = [];
+            for (const p of placed) {
+              const dir = p.dir === 'H' ? 'V' : 'H';
+              const drP = p.dir === 'V' ? 1 : 0;
+              const dcP = p.dir === 'H' ? 1 : 0;
+              for (let pk = 0; pk < p.item.word.length; pk++) {
+                const ch = p.item.word[pk];
+                for (let ck = 0; ck < cand.word.length; ck++) {
+                  if (cand.word[ck] !== ch) continue;
+                  const pr = p.r + drP * pk;
+                  const pc = p.c + dcP * pk;
+                  const sr = dir === 'V' ? pr - ck : pr;
+                  const sc = dir === 'H' ? pc - ck : pc;
+                  const inter = cwCanPlaceWord(grid, GRID, GRID, cand.word, sr, sc, dir);
+                  if (inter > 0) {
+                    options.push({ r: sr, c: sc, dir, inter });
+                  }
+                }
+              }
+            }
+            if (options.length) {
+              options.sort((a, b) => b.inter - a.inter || Math.random() - 0.5);
+              const pick = options[0];
+              cwPlaceOnGrid(grid, cand.word, pick.r, pick.c, pick.dir);
+              placed.push({ item: cand, r: pick.r, c: pick.c, dir: pick.dir });
+              totalInter += pick.inter;
+              if (!recentSet.has(cand.word)) freshCount++;
+              candidates.splice(i, 1);
+              i--;
+              madeProgress = true;
+            }
+          }
+        }
+
+        if (placed.length < 5) continue;
+
+        let minR = GRID, maxR = 0, minC = GRID, maxC = 0;
+        for (const key of grid.keys()) {
+          const [rr, cc] = key.split(',').map(Number);
+          if (rr < minR) minR = rr;
+          if (rr > maxR) maxR = rr;
+          if (cc < minC) minC = cc;
+          if (cc > maxC) maxC = cc;
+        }
+        const rows = maxR - minR + 1;
+        const cols = maxC - minC + 1;
+        const area = rows * cols;
+        const score = placed.length * 100 + freshCount * 28 + totalInter * 16 - area * 0.55 - Math.abs(rows - cols) * 3;
+        if (!best || score > best.score) {
+          best = { placed, minR, minC, rows, cols, score, freshCount };
+        }
+      }
+
+      if (!best) return null;
+
+      const genNum = (state.generatedCount || 0) + 1;
+      const cat = cwBank.categories.find(c => c.id === categoryId) || cwBank.categories[0];
+      const puzzle = {
+        id: `gen-${categoryId}-${Date.now()}`,
+        categoryId,
+        name: `Gerada #${genNum} • ${cat.shortName}`,
+        difficulty: best.placed.length >= 8 ? 'Desafio' : 'Leve',
+        rows: best.rows,
+        cols: best.cols,
+        isGenerated: true,
+        freshCount: best.freshCount,
+        entries: best.placed.map(({ item, r, c, dir }) => {
+          const allClues = [item.clue, ...(Array.isArray(item.altClues) ? item.altClues : [])];
+          const chosenClue = allClues[Math.floor(Math.random() * allClues.length)];
+          return {
+            word: item.word,
+            display: item.display || item.word,
+            obraRef: item.obraRef || '',
+            dir,
+            r: r - best.minR,
+            c: c - best.minC,
+            clue: chosenClue,
+            note: item.note
+          };
+        })
+      };
+
+      state.generatedCount = genNum;
+      const maxRecent = Math.min(28, Math.max(8, Math.floor(pool.length * 0.55)));
+      const updatedRecent = state.recentWords.filter(w => !puzzle.entries.some(e => e.word === w));
+      puzzle.entries.forEach(e => updatedRecent.push(e.word));
+      state.recentWords = updatedRecent.slice(-maxRecent);
+      saveState();
+
+      return puzzle;
+    }
+
+    // ==================== TELA 2: PALAVRAS CRUZADAS PSICANALÍTICAS ====================
     const CW_KEY_ROWS = [
       ['Q','W','E','R','T','Y','U','I','O','P'],
       ['A','S','D','F','G','H','J','K','L'],
@@ -974,7 +1720,9 @@
     ];
 
     let cw = {
-      packIdx: 0,
+      categoryId: 'freud',
+      mode: 'pack', // 'pack' | 'generated'
+      pack: null,
       entries: [],
       solution: {},
       cellMap: {},
@@ -986,15 +1734,31 @@
       won: false
     };
 
-    function cwBuildPack(idx) {
-      cw.packIdx = idx;
-      const pack = CW_PACKS[idx];
+    function cwPersistBoard() {
+      if (!cw.pack) return;
+      state.activeCategoryId = cw.categoryId;
+      state.savedBoard = {
+        mode: cw.mode,
+        categoryId: cw.categoryId,
+        pack: cw.mode === 'generated' ? cw.pack : null,
+        packId: cw.mode === 'pack' ? cw.pack.id : null,
+        userInput: cw.userInput,
+        solved: cw.solved,
+        won: cw.won
+      };
+      saveState();
+    }
+
+    function cwHydratePuzzle(pack, mode, savedData = null) {
+      cw.mode = mode;
+      cw.categoryId = pack.categoryId || state.activeCategoryId || cwBank.categories[0].id;
+      cw.pack = pack;
       cw.solution = {};
       cw.cellMap = {};
-      cw.userInput = {};
-      cw.solved = {};
+      cw.userInput = savedData && savedData.userInput ? { ...savedData.userInput } : {};
+      cw.solved = savedData && savedData.solved ? { ...savedData.solved } : {};
       cw.wrongCells = {};
-      cw.won = false;
+      cw.won = Boolean(savedData && savedData.won);
 
       const starts = [];
       pack.entries.forEach(e => {
@@ -1022,14 +1786,75 @@
         return { ...e, num, idx: eIdx, cells };
       });
 
-      cw.activeEntryIdx = 0;
-      cw.activeCell = { r: cw.entries[0].r, c: cw.entries[0].c };
+      const firstUnsolved = cw.entries.find(e => !cw.solved[e.idx]) || cw.entries[0];
+      cw.activeEntryIdx = firstUnsolved.idx;
+      const firstEmpty = firstUnsolved.cells.find(cell => !cw.userInput[cell.key]) || firstUnsolved.cells[0];
+      cw.activeCell = { r: firstEmpty.r, c: firstEmpty.c };
       document.getElementById('cw-note-banner').classList.add('hidden');
+      cwPersistBoard();
       renderCrossword();
     }
 
+    function cwSelectCategory(categoryId) {
+      state.activeCategoryId = categoryId;
+      const catPacks = cwBank.packs.filter(p => p.categoryId === categoryId);
+      if (catPacks.length > 0) {
+        const nextUncompleted = catPacks.find(p => !state.completedPacks.includes(p.id)) || catPacks[0];
+        cwHydratePuzzle(nextUncompleted, 'pack');
+      } else {
+        cwGenerateNewPuzzle(categoryId);
+      }
+    }
+
+    function cwLoadPackById(packId) {
+      const pack = cwBank.packs.find(p => p.id === packId);
+      if (!pack) return;
+      cwHydratePuzzle(pack, 'pack');
+    }
+
+    function cwGenerateNewPuzzle(targetCategoryId) {
+      const catId = targetCategoryId || cw.categoryId || state.activeCategoryId || cwBank.categories[0].id;
+      const puzzle = cwBuildDynamicPuzzle(catId);
+      if (!puzzle) {
+        const fallback = cwBank.packs.find(p => p.categoryId === catId) || cwBank.packs[0];
+        cwHydratePuzzle(fallback, 'pack');
+        showToast('Não foi possível variar agora; carreguei uma cruzada pronta! 💜');
+        return;
+      }
+      cwHydratePuzzle(puzzle, 'generated');
+      const freshMsg = puzzle.freshCount > 0 ? ` (${puzzle.freshCount} inéditas!)` : '';
+      showToast(`✨ Nova cruzada gerada${freshMsg}`);
+    }
+
+    function cwPlayNext() {
+      const catPacks = cwBank.packs.filter(p => p.categoryId === cw.categoryId);
+      const nextPack = catPacks.find(p => !state.completedPacks.includes(p.id) && (!cw.pack || p.id !== cw.pack.id));
+      if (nextPack) {
+        cwHydratePuzzle(nextPack, 'pack');
+        showToast(`✨ Próxima: ${nextPack.name}`);
+      } else {
+        cwGenerateNewPuzzle(cw.categoryId);
+      }
+    }
+
+    function cwRefreshAfterBankChange() {
+      if (cw.mode === 'pack' && cw.pack) {
+        const updatedPack = cwBank.packs.find(p => p.id === cw.pack.id);
+        if (updatedPack) {
+          cwHydratePuzzle(updatedPack, 'pack', { userInput: cw.userInput, solved: cw.solved, won: cw.won });
+          return;
+        }
+      }
+      if (cw.mode === 'generated' && cw.pack) {
+        renderCrossword();
+        return;
+      }
+      cwSelectCategory(cwBank.categories[0].id);
+    }
+
     function cwResetPuzzle() {
-      cwBuildPack(cw.packIdx);
+      if (!cw.pack) return;
+      cwHydratePuzzle(cw.pack, cw.mode);
       showToast('Cruzada reiniciada!');
     }
 
@@ -1060,6 +1885,7 @@
 
     function cwCycleWord(delta) {
       const n = cw.entries.length;
+      if (!n) return;
       cwSelectEntry((cw.activeEntryIdx + delta + n) % n);
     }
 
@@ -1070,7 +1896,7 @@
     }
 
     function cwTypeChar(ch) {
-      if (cw.won) return;
+      if (cw.won || !cw.pack) return;
       const entry = cw.entries[cw.activeEntryIdx];
       if (!entry) return;
       const key = `${cw.activeCell.r}-${cw.activeCell.c}`;
@@ -1092,6 +1918,7 @@
             break;
           }
         }
+        cwPersistBoard();
         renderCrossword();
         return;
       }
@@ -1123,43 +1950,62 @@
           cw.activeCell = { r: fe.r, c: fe.c };
         }
       }
+      cwPersistBoard();
       renderCrossword();
     }
 
     function cwCheckCompletedWords() {
-      const pack = CW_PACKS[cw.packIdx];
       let newlySolved = null;
+      let newMasteredCount = 0;
+
       cw.entries.forEach(entry => {
         if (cw.solved[entry.idx]) return;
         const allCorrect = entry.cells.every(cell => cw.userInput[cell.key] === cw.solution[cell.key]);
         if (allCorrect) {
           cw.solved[entry.idx] = true;
           newlySolved = entry;
+          if (!state.masteredWords.includes(entry.word)) {
+            state.masteredWords.push(entry.word);
+            newMasteredCount++;
+          }
         }
       });
 
       if (newlySolved) {
+        const refEl = document.getElementById('cw-note-ref');
+        if (newlySolved.obraRef) {
+          refEl.textContent = newlySolved.obraRef;
+          refEl.classList.remove('hidden');
+        } else {
+          refEl.classList.add('hidden');
+        }
         document.getElementById('cw-note-banner').classList.remove('hidden');
         document.getElementById('cw-note-text').textContent = newlySolved.note;
-        showToast(`✨ ${newlySolved.word} completa!`);
+        showToast(`✨ ${newlySolved.display || newlySolved.word} completa!`);
 
         if (Object.keys(cw.solved).length === cw.entries.length && !cw.won) {
           cw.won = true;
           state.crosswordWins = (state.crosswordWins || 0) + 1;
-          if (!state.completedPacks.includes(pack.id)) state.completedPacks.push(pack.id);
+          if (cw.mode === 'pack' && cw.pack && !state.completedPacks.includes(cw.pack.id)) {
+            state.completedPacks.push(cw.pack.id);
+          }
           saveState();
           renderHome();
+          const masteredLine = newMasteredCount > 0 ? ` (+${newMasteredCount} novo conceito dominado!)` : '';
           openVictoryModal(
             'Cruzada completa, Luisa! ✏️💜',
-            `Você resolveu todas as ${cw.entries.length} palavras de "${pack.name}"!`,
-            () => cwBuildPack((cw.packIdx + 1) % CW_PACKS.length)
+            `Você resolveu todas as ${cw.entries.length} palavras de "${cw.pack.name}"${masteredLine}`,
+            () => cwPlayNext()
           );
+        } else {
+          saveState();
+          renderHome();
         }
       }
     }
 
     function cwRevealLetter() {
-      if (cw.won) return;
+      if (cw.won || !cw.pack) return;
       const key = `${cw.activeCell.r}-${cw.activeCell.c}`;
       if (!cw.solution[key]) return;
       cw.userInput[key] = cw.solution[key];
@@ -1171,6 +2017,7 @@
         const nextEmpty = entry.cells.find(cell => !cw.userInput[cell.key]);
         if (nextEmpty) cw.activeCell = { r: nextEmpty.r, c: nextEmpty.c };
       }
+      cwPersistBoard();
       renderCrossword();
     }
 
@@ -1189,21 +2036,63 @@
     }
 
     function renderCrossword() {
-      const pack = CW_PACKS[cw.packIdx];
-      document.getElementById('cw-pack-tabs').innerHTML = CW_PACKS.map((p, idx) => `
-        <button onclick="cwBuildPack(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
-          idx === cw.packIdx
-            ? 'bg-km-pink text-white shadow-sm'
-            : 'bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border text-purple-700/80 dark:text-km-lav'
-        }">${p.name}${state.completedPacks.includes(p.id) ? ' ✓' : ''}</button>
-      `).join('');
+      if (!cw.pack) return;
+      const pack = cw.pack;
+
+      // Abas de Categorias
+      document.getElementById('cw-category-tabs').innerHTML = cwBank.categories.map(cat => {
+        const active = cat.id === cw.categoryId;
+        return `
+          <button onclick="cwSelectCategory('${escapeHtml(cat.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition flex items-center gap-1 ${
+            active
+              ? 'bg-[#2A1845] dark:bg-km-lav text-white dark:text-[#140E1F] shadow-sm'
+              : 'bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border text-purple-700/80 dark:text-km-lav hover:border-km-pink/60'
+          }"><span>${escapeHtml(cat.emoji)}</span><span>${escapeHtml(cat.shortName)}</span></button>
+        `;
+      }).join('');
+
+      // Resumo da cruzada e do banco
+      document.getElementById('cw-board-label').textContent =
+        `${cw.mode === 'generated' ? '🎲 ' : '📌 '}${pack.name} • ${pack.difficulty}`;
+      document.getElementById('cw-bank-summary').textContent =
+        `v${cwBank.bankVersion} • ${cwBank.words.length} conceitos`;
+
+      // Pacotes prontos da categoria ativa
+      const catPacks = cwBank.packs.filter(p => p.categoryId === cw.categoryId);
+      const packButtons = catPacks.map(p => {
+        const isCurrent = cw.mode === 'pack' && cw.pack.id === p.id;
+        const done = state.completedPacks.includes(p.id);
+        return `
+          <button onclick="cwLoadPackById('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition ${
+            isCurrent
+              ? 'bg-km-pink text-white shadow-sm'
+              : 'bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border text-purple-700/80 dark:text-km-lav'
+          }">${escapeHtml(p.name)}${done ? ' ✓' : ''}</button>
+        `;
+      });
+      if (cw.mode === 'generated') {
+        packButtons.unshift(`
+          <span class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap bg-km-pink text-white shadow-sm">
+            🎲 ${escapeHtml(pack.name)}
+          </span>
+        `);
+      }
+      document.getElementById('cw-pack-tabs').innerHTML = packButtons.join('');
 
       document.getElementById('cw-solved-count').textContent = Object.keys(cw.solved).length;
       document.getElementById('cw-total-count').textContent = cw.entries.length;
+      document.getElementById('cw-mastered-pill').textContent = `${getMasteredInBankCount()}/${cwBank.words.length}`;
 
       const activeEntry = cw.entries[cw.activeEntryIdx] || cw.entries[0];
       document.getElementById('cw-clue-badge').textContent = `${activeEntry.num}${activeEntry.dir}`;
       document.getElementById('cw-clue-len').textContent = `${activeEntry.dir === 'H' ? 'Horizontal' : 'Vertical'} • ${activeEntry.word.length} letras`;
+      const refBadge = document.getElementById('cw-clue-ref');
+      if (activeEntry.obraRef) {
+        refBadge.textContent = activeEntry.obraRef;
+        refBadge.classList.remove('hidden');
+      } else {
+        refBadge.classList.add('hidden');
+      }
       document.getElementById('cw-active-clue').textContent = activeEntry.clue;
 
       const activeWordKeys = new Set(activeEntry.cells.map(c => c.key));
@@ -1231,7 +2120,7 @@
               isActiveCell ? 'cw-cell-active' : ''
             ].join(' ');
             const numHtml = info.num ? `<span class="cw-num">${info.num}</span>` : '';
-            html += `<div onclick="cwSelectCell(${r},${c})" class="${cls}">${numHtml}${cw.userInput[key] || ''}</div>`;
+            html += `<div onclick="cwSelectCell(${r},${c})" class="${cls}">${numHtml}${escapeHtml(cw.userInput[key] || '')}</div>`;
           }
         }
       }
@@ -1257,9 +2146,9 @@
             isCur
               ? 'bg-km-pink/15 border border-km-pink/50 text-km-ink dark:text-white font-semibold'
               : 'hover:bg-km-lightBg dark:hover:bg-km-bg text-purple-800/85 dark:text-purple-100/80'
-          } ${isDone ? 'line-through opacity-55' : ''}">
+          } ${isDone ? 'opacity-60' : ''}">
             <span class="font-bold text-km-pinkDark dark:text-km-pink shrink-0">${e.num}.</span>
-            <span class="leading-snug">${e.clue}</span>
+            <span class="leading-snug flex-1 ${isDone ? 'line-through' : ''}">${escapeHtml(e.clue)} <span class="text-[10px] opacity-65 font-semibold">(${e.word.length})</span></span>
           </button>`;
       };
 
@@ -1267,8 +2156,31 @@
       document.getElementById('cw-clues-v').innerHTML = cw.entries.filter(e => e.dir === 'V').map(renderClueItem).join('');
     }
 
+    function restoreInitialBoard() {
+      const saved = state.savedBoard;
+      try {
+        if (saved && saved.mode === 'generated' && saved.pack && Array.isArray(saved.pack.entries) && saved.pack.entries.length >= 4) {
+          cwHydratePuzzle(saved.pack, 'generated', saved);
+          return;
+        }
+        if (saved && saved.mode === 'pack' && saved.packId) {
+          const found = cwBank.packs.find(p => p.id === saved.packId);
+          if (found) {
+            cwHydratePuzzle(found, 'pack', saved);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Não foi possível restaurar tabuleiro salvo:', e);
+      }
+      const startCat = cwBank.categories.some(c => c.id === state.activeCategoryId)
+        ? state.activeCategoryId
+        : cwBank.categories[0].id;
+      cwSelectCategory(startCat);
+    }
+
     window.addEventListener('keydown', e => {
-      if (currentScreen !== 'crossword') return;
+      if (currentScreen !== 'crossword' || isBankModalOpen()) return;
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (e.key === 'Backspace') {
         e.preventDefault();
@@ -1292,9 +2204,9 @@
       document.getElementById('cw-banner-kuromi').innerHTML = getKuromiSVG('happy');
       document.getElementById('notif-test-kuromi').innerHTML = getKuromiSVG('happy');
       applyTheme();
+      restoreInitialBoard();
       renderHome();
       initAutoReminders();
-      cwBuildPack(0);
       switchScreen('home');
     }
 

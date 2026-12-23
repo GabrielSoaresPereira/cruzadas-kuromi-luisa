@@ -2,6 +2,10 @@
   "name": "cruzadas-kuromi-luisa",
   "version": "1.0.0",
   "private": true,
+  "scripts": {
+    "validate-bank": "node scripts/validate-bank.js",
+    "sync-bank": "node scripts/validate-bank.js --sync"
+  },
   "dependencies": {
     "@capacitor/android": "6.2.0",
     "@capacitor/app": "6.0.2",

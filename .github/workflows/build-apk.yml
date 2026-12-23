@@ -36,6 +36,9 @@ jobs:
           .venv/bin/pip install --quiet pillow
           .venv/bin/python scripts/setup-android.py
 
+      - name: Validar banco de palavras cruzadas
+        run: node scripts/validate-bank.js
+
       - name: Sincronizar código com o Android
         run: npx cap sync android
 

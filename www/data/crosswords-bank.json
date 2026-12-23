@@ -1,0 +1,2328 @@
+{
+  "schemaVersion": 1,
+  "bankVersion": "2.0.0",
+  "updatedAt": "2026-12-23",
+  "sourceLabel": "Banco Oficial — Edição Luisa",
+  "categories": [
+    {
+      "id": "freud",
+      "name": "Freud: Base & Tópicas",
+      "shortName": "Freud",
+      "emoji": "🧠",
+      "description": "Da 1ª tópica (1900) ao narcisismo, virada de 1920, 2ª tópica (Isso / Eu / Supereu) e cultura."
+    },
+    {
+      "id": "estruturas",
+      "name": "Estruturas & Casos",
+      "shortName": "Estruturas",
+      "emoji": "🔍",
+      "description": "Neurose, psicose, perversão, mecanismos fundamentais e os grandes casos clínicos de Freud."
+    },
+    {
+      "id": "tecnica",
+      "name": "Técnica Clínica",
+      "shortName": "Técnica",
+      "emoji": "🛋️",
+      "description": "Setting, associação livre, atenção flutuante, transferência, elaboração e Freud tardio (1937)."
+    },
+    {
+      "id": "pos",
+      "name": "Ferenczi & Winnicott",
+      "shortName": "Pós-Freud",
+      "emoji": "💜",
+      "description": "Trauma real, tato, elasticidade técnica, ambiente facilitador, holding, self e o brincar."
+    },
+    {
+      "id": "misto",
+      "name": "Desafio Misto",
+      "shortName": "Misto",
+      "emoji": "🎀",
+      "description": "Cruzadas sorteadas combinando conceitos de toda a trilha psicanalítica."
+    }
+  ],
+  "packs": [
+    {
+      "id": "freud",
+      "categoryId": "freud",
+      "name": "Freud: Base & Tópicas",
+      "difficulty": "Clássica",
+      "rows": 11,
+      "cols": 11,
+      "entries": [
+        {
+          "word": "RECALQUE",
+          "display": "RECALQUE",
+          "obraRef": "1915 • 1ª Tópica",
+          "dir": "H",
+          "r": 0,
+          "c": 1,
+          "clue": "Mecanismo que afasta representações incompatíveis da consciência (Verdrängung, 1915).",
+          "note": "RECALQUE (Verdrängung) — Mecanismo central das neuroses (Imago: \"repressão\"). O conteúdo recalcado segue ativo no inconsciente."
+        },
+        {
+          "word": "EDIPO",
+          "display": "ÉDIPO",
+          "obraRef": "1923–1925 • 2ª Tópica",
+          "dir": "V",
+          "r": 0,
+          "c": 2,
+          "clue": "Complexo central da constituição subjetiva e origem do Supereu (Superego).",
+          "note": "COMPLEXO DE ÉDIPO (1923–1925) — Encruzilhada do desejo, da lei e da angústia de castração."
+        },
+        {
+          "word": "PULSAO",
+          "display": "PULSÃO",
+          "obraRef": "1915 • 1ª Tópica",
+          "dir": "H",
+          "r": 3,
+          "c": 2,
+          "clue": "Conceito-limite entre o psíquico e o somático (Trieb; na Imago: \"instinto\").",
+          "note": "PULSÃO (Trieb) — Força constante distinta do instinto biológico fixo; tema central dos artigos de 1915."
+        },
+        {
+          "word": "LIBIDO",
+          "display": "LIBIDO",
+          "obraRef": "1905 / 1914",
+          "dir": "V",
+          "r": 3,
+          "c": 4,
+          "clue": "Energia das pulsões sexuais que investe o Eu (Ego) e os objetos.",
+          "note": "LIBIDO — Em Introdução ao Narcisismo (1914), Freud distingue libido do Eu e libido objetal."
+        },
+        {
+          "word": "ISSO",
+          "display": "ISSO",
+          "obraRef": "1923 • 2ª Tópica",
+          "dir": "V",
+          "r": 5,
+          "c": 7,
+          "clue": "Tradução direta de \"Es\" (Id) na 2ª tópica freudiana (1923).",
+          "note": "ISSO / EU / SUPEREU (Id / Ego / Superego) — Instâncias da 2ª tópica em O Eu e o Id (1923)."
+        },
+        {
+          "word": "TOPICA",
+          "display": "TÓPICA",
+          "obraRef": "1900 / 1923",
+          "dir": "V",
+          "r": 5,
+          "c": 9,
+          "clue": "Modelo espacial do aparelho psíquico (Freud formulou a 1ª em 1900 e a 2ª em 1923).",
+          "note": "TÓPICA — 1ª tópica (Cs, Pcs, Ics) e 2ª tópica (Isso / Eu / Supereu — Id / Ego / Superego)."
+        },
+        {
+          "word": "NARCISISMO",
+          "display": "NARCISISMO",
+          "obraRef": "1914 • Transição",
+          "dir": "H",
+          "r": 6,
+          "c": 0,
+          "clue": "Investimento libidinal no próprio Eu, estudado por Freud no texto clássico de 1914.",
+          "note": "NARCISISMO (1914) — Introduz Eu ideal e Ideal do Eu, abrindo ponte para o estudo das psicoses."
+        },
+        {
+          "word": "SONHOS",
+          "display": "SONHOS",
+          "obraRef": "1900 • 1ª Tópica",
+          "dir": "H",
+          "r": 8,
+          "c": 0,
+          "clue": "Obra inaugural de 1900 (\"A Interpretação dos ___\") que traz a 1ª tópica no Cap. VII.",
+          "note": "A INTERPRETAÇÃO DOS SONHOS (1900) — No Cap. VII, Freud formula o 1º modelo do aparelho psíquico."
+        },
+        {
+          "word": "ANGUSTIA",
+          "display": "ANGÚSTIA",
+          "obraRef": "1926 • 2ª Tópica",
+          "dir": "H",
+          "r": 10,
+          "c": 2,
+          "clue": "Em 1926, passa a ser compreendida como sinal de perigo que mobiliza defesas do Eu.",
+          "note": "ANGÚSTIA — Inibição, Sintoma e Angústia (1926): a segunda teoria define a angústia-sinal."
+        }
+      ]
+    },
+    {
+      "id": "estruturas",
+      "categoryId": "estruturas",
+      "name": "Estruturas & Casos",
+      "difficulty": "Clássica",
+      "rows": 11,
+      "cols": 11,
+      "entries": [
+        {
+          "word": "NEUROSE",
+          "display": "NEUROSE",
+          "obraRef": "1924 • 2ª Tópica",
+          "dir": "V",
+          "r": 0,
+          "c": 3,
+          "clue": "Estrutura marcada pelo conflito entre o Eu e o Isso (Id / Ego), sob o recalque.",
+          "note": "NEUROSE (1924) — O Eu preserva a realidade externa em linhas gerais recalcando exigências pulsionais."
+        },
+        {
+          "word": "FETICHE",
+          "display": "FETICHE",
+          "obraRef": "1927 • 2ª Tópica",
+          "dir": "H",
+          "r": 1,
+          "c": 2,
+          "clue": "Objeto substituto que ilustra a recusa da castração no texto de 1927.",
+          "note": "O FETICHISMO (1927) — Paradigma freudiano da recusa/desmentido (Verleugnung) e da cisão do Eu."
+        },
+        {
+          "word": "PERVERSAO",
+          "display": "PERVERSÃO",
+          "obraRef": "1927 / 1938–1940",
+          "dir": "H",
+          "r": 3,
+          "c": 1,
+          "clue": "Estrutura clínica ligada à recusa/desmentido (Verleugnung) da castração e cisão do Eu.",
+          "note": "PERVERSÃO — Coexistem no Eu duas correntes contraditórias: reconhece e recusa a castração."
+        },
+        {
+          "word": "PSICOSE",
+          "display": "PSICOSE",
+          "obraRef": "1924 • 2ª Tópica",
+          "dir": "V",
+          "r": 3,
+          "c": 1,
+          "clue": "Conflito entre o Eu e o mundo externo, com perda e reconstrução delirante da realidade.",
+          "note": "PSICOSE (1924) — Rejeição/foraclusão e perda da realidade seguida de reconstrução delirante."
+        },
+        {
+          "word": "SCHREBER",
+          "display": "SCHREBER",
+          "obraRef": "1911 • 1ª Tópica",
+          "dir": "V",
+          "r": 3,
+          "c": 7,
+          "clue": "Caso clínico de paranoia (1911) em que o delírio é lido como tentativa de cura.",
+          "note": "CASO SCHREBER (1911) — O delírio é tentativa de cura e reconstrução da realidade perdida."
+        },
+        {
+          "word": "HANS",
+          "display": "HANS",
+          "obraRef": "1909 • 1ª Tópica",
+          "dir": "H",
+          "r": 5,
+          "c": 7,
+          "clue": "Menino de 5 anos (caso de 1909) cuja fobia ilustrou Édipo e castração na infância.",
+          "note": "O PEQUENO HANS (1909) — Demonstra a histeria de angústia (fobia) e a angústia de castração."
+        },
+        {
+          "word": "FOBIA",
+          "display": "FOBIA",
+          "obraRef": "1909 • 1ª Tópica",
+          "dir": "H",
+          "r": 8,
+          "c": 5,
+          "clue": "Histeria de angústia observada no caso do Pequeno Hans (1909).",
+          "note": "FOBIA — Subtipo clínico da neurose ilustrado por Freud em O Pequeno Hans (1909)."
+        },
+        {
+          "word": "HISTERIA",
+          "display": "HISTERIA",
+          "obraRef": "1895 / 1905",
+          "dir": "H",
+          "r": 10,
+          "c": 2,
+          "clue": "Subtipo neurótico clássico (Anna O., 1895; Dora, 1905) com sintoma conversivo.",
+          "note": "HISTERIA (1895 / 1905) — Sintoma conversivo e descoberta clínica da transferência."
+        }
+      ]
+    },
+    {
+      "id": "tecnica",
+      "categoryId": "tecnica",
+      "name": "Técnica Clínica",
+      "difficulty": "Clássica",
+      "rows": 10,
+      "cols": 11,
+      "entries": [
+        {
+          "word": "RESISTENCIA",
+          "display": "RESISTÊNCIA",
+          "obraRef": "1912–1914 • Técnica",
+          "dir": "H",
+          "r": 0,
+          "c": 0,
+          "clue": "Força inconsciente que se opõe ao avanço da análise e à recordação.",
+          "note": "RESISTÊNCIA — A transferência atua como motor e obstáculo da análise (1912–1914)."
+        },
+        {
+          "word": "ESCUTA",
+          "display": "ESCUTA",
+          "obraRef": "1912 • Técnica",
+          "dir": "V",
+          "r": 0,
+          "c": 1,
+          "clue": "Postura do analista guiada pela atenção flutuante (Recomendações, 1912).",
+          "note": "ESCUTA ANALÍTICA — Atenção flutuante, neutralidade, abstinência e análise pessoal (1912)."
+        },
+        {
+          "word": "SETTING",
+          "display": "SETTING",
+          "obraRef": "1913 • Técnica",
+          "dir": "V",
+          "r": 0,
+          "c": 4,
+          "clue": "Enquadre clínico (entrevistas preliminares, divã, tempo, honorários) que sustenta a análise.",
+          "note": "SETTING — Sobre o Início do Tratamento (1913): delimita o enquadre seguro do tratamento."
+        },
+        {
+          "word": "ELABORACAO",
+          "display": "ELABORAÇÃO",
+          "obraRef": "1914 • Técnica",
+          "dir": "V",
+          "r": 0,
+          "c": 6,
+          "clue": "Terceiro termo do artigo técnico de 1914 (\"Recordar, Repetir e ___\").",
+          "note": "ELABORAÇÃO (1914) — Trabalho psíquico que articula repetição em ato (acting out) e elaboração."
+        },
+        {
+          "word": "ANALISE",
+          "display": "ANÁLISE",
+          "obraRef": "1912 • Técnica",
+          "dir": "V",
+          "r": 0,
+          "c": 10,
+          "clue": "Experiência pessoal que Freud recomenda ao próprio analista em 1912.",
+          "note": "ANÁLISE PESSOAL — Pilar ético e técnico recomendado já em Recomendações aos Médicos (1912)."
+        },
+        {
+          "word": "ATO",
+          "display": "ATO",
+          "obraRef": "1901 / 1914",
+          "dir": "H",
+          "r": 2,
+          "c": 6,
+          "clue": "Pode ser \"falho\" no cotidiano (1901) ou repetição em ato (acting out) na sessão (1914).",
+          "note": "ATO FALHO / ACTING OUT — Formações do inconsciente e repetição em ato no manejo clínico."
+        },
+        {
+          "word": "DIVA",
+          "display": "DIVÃ",
+          "obraRef": "1913 • Técnica",
+          "dir": "V",
+          "r": 5,
+          "c": 8,
+          "clue": "Recurso clássico do setting abordado em Sobre o Início do Tratamento (1913).",
+          "note": "DIVÃ — Parte do enquadre clínico clássico que favorece a associação livre."
+        },
+        {
+          "word": "ASSOCIACAO",
+          "display": "ASSOCIAÇÃO",
+          "obraRef": "1913 • Técnica",
+          "dir": "H",
+          "r": 8,
+          "c": 0,
+          "clue": "Regra fundamental da psicanálise: \"___ livre\" (1913).",
+          "note": "ASSOCIAÇÃO LIVRE (1913) — Regra fundamental apresentada em Sobre o Início do Tratamento."
+        }
+      ]
+    },
+    {
+      "id": "pos",
+      "categoryId": "pos",
+      "name": "Ferenczi & Winnicott",
+      "difficulty": "Clássica",
+      "rows": 10,
+      "cols": 10,
+      "entries": [
+        {
+          "word": "WINNICOTT",
+          "display": "WINNICOTT",
+          "obraRef": "1958–1988 • Pós-Freud",
+          "dir": "V",
+          "r": 0,
+          "c": 5,
+          "clue": "Pediatra e psicanalista criador dos conceitos de holding e espaço potencial.",
+          "note": "DONALD W. WINNICOTT — Aprofunda o papel do ambiente precoce, da dependência e do brincar."
+        },
+        {
+          "word": "AMBIENTE",
+          "display": "AMBIENTE",
+          "obraRef": "1965 • Winnicott",
+          "dir": "V",
+          "r": 1,
+          "c": 3,
+          "clue": "Na teoria winnicottiana (1965), precisa ser \"facilitador\" para o amadurecimento.",
+          "note": "AMBIENTE FACILITADOR (1965) — Processos de amadurecimento e ambiente facilitador."
+        },
+        {
+          "word": "HOLDING",
+          "display": "HOLDING",
+          "obraRef": "1965 • Winnicott",
+          "dir": "V",
+          "r": 1,
+          "c": 9,
+          "clue": "Sustentação oferecida ao bebê no período de dependência absoluta (Winnicott, 1965).",
+          "note": "HOLDING — Pilar da mãe suficientemente boa na constituição do self e integração psique-soma."
+        },
+        {
+          "word": "DESMENTIDO",
+          "display": "DESMENTIDO",
+          "obraRef": "1933 • Ferenczi",
+          "dir": "H",
+          "r": 2,
+          "c": 0,
+          "clue": "Em Ferenczi (1933), ocorre quando o adulto invalida o trauma real da criança.",
+          "note": "DESMENTIDO (Verleugnung, 1933) — Em Confusão de língua; distinto do uso freudiano na perversão."
+        },
+        {
+          "word": "FERENCZI",
+          "display": "FERENCZI",
+          "obraRef": "1928–1933 • Pós-Freud",
+          "dir": "H",
+          "r": 5,
+          "c": 0,
+          "clue": "Psicanalista húngaro que propôs a elasticidade da técnica e criticou a rigidez clássica.",
+          "note": "SÁNDOR FERENCZI — Tensionou a neutralidade/abstinência clássica diante de traumas graves."
+        },
+        {
+          "word": "FALSO",
+          "display": "FALSO",
+          "obraRef": "1965 • Winnicott",
+          "dir": "V",
+          "r": 5,
+          "c": 0,
+          "clue": "Tipo de \"self\" contrastado ao verdadeiro self em Winnicott (1965).",
+          "note": "VERDADEIRO E FALSO SELF (1965) — Organização ligada às falhas ou sustentações do ambiente."
+        },
+        {
+          "word": "TATO",
+          "display": "TATO",
+          "obraRef": "1928 • Ferenczi",
+          "dir": "H",
+          "r": 7,
+          "c": 3,
+          "clue": "Noção proposta junto à empatia em Elasticidade da técnica psicanalítica (1928).",
+          "note": "TATO (Ferenczi, 1928) — Crítica à rigidez técnica em favor da elasticidade na clínica."
+        }
+      ]
+    },
+    {
+      "id": "freud-virada",
+      "categoryId": "freud",
+      "name": "Freud: 1920 & 2ª Tópica",
+      "difficulty": "Desafio",
+      "rows": 11,
+      "cols": 11,
+      "entries": [
+        {
+          "word": "CONSCIENTE",
+          "display": "CONSCIENTE",
+          "obraRef": "1900 • 1ª Tópica",
+          "dir": "H",
+          "r": 5,
+          "c": 0,
+          "clue": "Instância da 1ª tópica (1900) ao lado de Pré-consciente e Inconsciente.",
+          "note": "CONSCIENTE (Cs) — Compõe a 1ª tópica formulada em A Interpretação dos Sonhos (1900)."
+        },
+        {
+          "word": "SECUNDARIO",
+          "display": "SECUNDÁRIO",
+          "obraRef": "1900 / 1914",
+          "dir": "V",
+          "r": 1,
+          "c": 7,
+          "clue": "Processo psíquico contraposto ao primário no Capítulo VII de 1900.",
+          "note": "PROCESSO SECUNDÁRIO (1900) — Caracteriza o funcionamento psíquico articulado ao Pré-consciente/Consciente."
+        },
+        {
+          "word": "MELANCOLIA",
+          "display": "MELANCOLIA",
+          "obraRef": "1917 • Transição",
+          "dir": "H",
+          "r": 10,
+          "c": 1,
+          "clue": "Sofrimento articulado à identificação e à perda de objeto no texto de 1917.",
+          "note": "LUTO E MELANCOLIA (1917 — Transição) — Fundamental para pensar perda de objeto e identificação."
+        },
+        {
+          "word": "CASTRACAO",
+          "display": "CASTRAÇÃO",
+          "obraRef": "1924 • 2ª Tópica",
+          "dir": "H",
+          "r": 7,
+          "c": 0,
+          "clue": "Complexo articulado ao Édipo (1924) e recusado via Verleugnung na perversão (1927).",
+          "note": "COMPLEXO DE CASTRAÇÃO — Central no ciclo de 1924 e no mecanismo de recusa (Verleugnung, 1927)."
+        },
+        {
+          "word": "LAPLANCHE",
+          "display": "LAPLANCHE",
+          "obraRef": "1967 • Apoio",
+          "dir": "H",
+          "r": 3,
+          "c": 1,
+          "clue": "Coautor (com Pontalis) do clássico Vocabulário da Psicanálise (1967).",
+          "note": "LAPLANCHE & PONTALIS (1967) — Vocabulário da Psicanálise (Martins Fontes), apoio essencial da trilha."
+        },
+        {
+          "word": "SUPEREU",
+          "display": "SUPEREU",
+          "obraRef": "1923 • 2ª Tópica",
+          "dir": "V",
+          "r": 0,
+          "c": 9,
+          "clue": "Equivalente de \"Superego\" (Über-Ich), tematizado em O Eu e o Id (1923).",
+          "note": "SUPEREU (Superego / Über-Ich) — Formado na articulação com o Complexo de Édipo (1923 — 2ª Tópica)."
+        },
+        {
+          "word": "FALICA",
+          "display": "FÁLICA",
+          "obraRef": "1924 • 2ª Tópica",
+          "dir": "V",
+          "r": 2,
+          "c": 5,
+          "clue": "Fase psicossexual destacada no ciclo do Édipo e da castração (1924).",
+          "note": "FASE FÁLICA (1924) — Trabalhada em A Organização Genital Infantil e A Dissolução do Complexo de Édipo."
+        },
+        {
+          "word": "FALHO",
+          "display": "FALHO",
+          "obraRef": "1901 • 1ª Tópica",
+          "dir": "V",
+          "r": 1,
+          "c": 1,
+          "clue": "Tipo de \"ato\" cotidiano analisado por Freud em 1901 e nas Conferências de 1917.",
+          "note": "ATO FALHO (1901) — Mostra as formações do inconsciente fora do campo estrito da patologia."
+        },
+        {
+          "word": "VIDA",
+          "display": "VIDA",
+          "obraRef": "1920 • Virada de 1920",
+          "dir": "V",
+          "r": 7,
+          "c": 10,
+          "clue": "No dualismo de 1920, faz par com a pulsão de morte (\"pulsão de ___\").",
+          "note": "PULSÃO DE VIDA (1920) — Parte do segundo dualismo pulsional da metapsicologia freudiana."
+        }
+      ]
+    },
+    {
+      "id": "estruturas-casos",
+      "categoryId": "estruturas",
+      "name": "Casos & Mecanismos",
+      "difficulty": "Desafio",
+      "rows": 11,
+      "cols": 10,
+      "entries": [
+        {
+          "word": "FORACLUSAO",
+          "display": "FORACLUSÃO",
+          "obraRef": "Apoio Estrutural",
+          "dir": "H",
+          "r": 5,
+          "c": 0,
+          "clue": "Mecanismo estrutural associado à rejeição na psicose (articulado no apoio com Joël Dor).",
+          "note": "REJEIÇÃO / FORACLUSÃO — Diferencia estruturalmente a psicose da neurose e da perversão."
+        },
+        {
+          "word": "RENEGACAO",
+          "display": "RENEGAÇÃO",
+          "obraRef": "Nota de tradução • Imago",
+          "dir": "V",
+          "r": 0,
+          "c": 3,
+          "clue": "Tradução da Imago para Verleugnung (no padrão acadêmico: recusa / desmentido).",
+          "note": "VERLEUGNUNG — Padrão acadêmico: recusa / desmentido. \"Renegação\" apenas como nota de tradução (Imago)."
+        },
+        {
+          "word": "REPRESSAO",
+          "display": "REPRESSÃO",
+          "obraRef": "Nota de tradução • Imago",
+          "dir": "H",
+          "r": 0,
+          "c": 0,
+          "clue": "Equivalência usada pela Imago para Verdrängung (termo principal: recalque).",
+          "note": "VERDRÄNGUNG — Termo principal adotado: recalque. \"Repressão\" apenas como equivalência de tradução."
+        },
+        {
+          "word": "REALIDADE",
+          "display": "REALIDADE",
+          "obraRef": "1924 • 2ª Tópica",
+          "dir": "V",
+          "r": 2,
+          "c": 5,
+          "clue": "Em 1924, Freud compara a perda da ___ na neurose e na psicose.",
+          "note": "A PERDA DA REALIDADE NA NEUROSE E NA PSICOSE (1924) — Texto-chave da distinção estrutural."
+        },
+        {
+          "word": "CONVERSAO",
+          "display": "CONVERSÃO",
+          "obraRef": "1895 / 1905",
+          "dir": "H",
+          "r": 10,
+          "c": 1,
+          "clue": "Caráter do sintoma histérico clássico (Anna O. e Dora), expresso no corpo.",
+          "note": "SINTOMA CONVERSIVO — Destaque clínico dos casos Anna O. (1895) e Dora (1905)."
+        },
+        {
+          "word": "REJEICAO",
+          "display": "REJEIÇÃO",
+          "obraRef": "Psicose",
+          "dir": "H",
+          "r": 3,
+          "c": 2,
+          "clue": "Termo associado à foraclusão como mecanismo fundamental da psicose.",
+          "note": "REJEIÇÃO / FORACLUSÃO — Mecanismo fundamental relacionado à perda e reconstrução da realidade."
+        },
+        {
+          "word": "CISAO",
+          "display": "CISÃO",
+          "obraRef": "1938/1940 • Freud",
+          "dir": "V",
+          "r": 3,
+          "c": 7,
+          "clue": "Divisão do Eu no processo de defesa (1938/1940), mantendo duas posições contraditórias.",
+          "note": "CISÃO DO EU (1938/1940) — Acompanha a recusa (Verleugnung) na lógica da perversão."
+        },
+        {
+          "word": "LOBOS",
+          "display": "LOBOS",
+          "obraRef": "1918 • Transição",
+          "dir": "V",
+          "r": 2,
+          "c": 9,
+          "clue": "Em \"O Homem dos ___\" (1918), Freud examina trauma infantil, cena primária e limites.",
+          "note": "O HOMEM DOS LOBOS (1918) — Explora limites diagnósticos, cena primária e trauma infantil."
+        },
+        {
+          "word": "DORA",
+          "display": "DORA",
+          "obraRef": "1905 • 1ª Tópica",
+          "dir": "H",
+          "r": 8,
+          "c": 2,
+          "clue": "Famoso caso de histeria publicado por Freud em 1905, ligado à transferência.",
+          "note": "CASO DORA (1905) — Fundamental para compreender o sintoma conversivo e a transferência."
+        }
+      ]
+    },
+    {
+      "id": "tecnica-transferencia",
+      "categoryId": "tecnica",
+      "name": "Transferência & 1937",
+      "difficulty": "Desafio",
+      "rows": 11,
+      "cols": 11,
+      "entries": [
+        {
+          "word": "AMOR",
+          "display": "AMOR",
+          "obraRef": "1915 • Técnica",
+          "dir": "V",
+          "r": 3,
+          "c": 5,
+          "clue": "Em \"Observações sobre o ___ Transferencial\" (1915), exige abstinência e ética clínica.",
+          "note": "AMOR TRANSFERENCIAL (1915) — Exige manejo ético sustentado pela abstinência."
+        },
+        {
+          "word": "RECORDAR",
+          "display": "RECORDAR",
+          "obraRef": "1914 • Técnica",
+          "dir": "H",
+          "r": 5,
+          "c": 2,
+          "clue": "Primeiro termo do famoso texto técnico freudiano de 1914 (\"___, Repetir e Elaborar\").",
+          "note": "RECORDAR, REPETIR E ELABORAR (1914) — Articula memória, resistência e neurose de transferência."
+        },
+        {
+          "word": "CONTRATO",
+          "display": "CONTRATO",
+          "obraRef": "1986 • Etchegoyen",
+          "dir": "H",
+          "r": 3,
+          "c": 0,
+          "clue": "Acordo do enquadre clínico estudado junto ao setting em Etchegoyen (1986).",
+          "note": "CONTRATO E SETTING — Temas enciclopédicos de Fundamentos da Técnica Psicanalítica (Etchegoyen, 1986)."
+        },
+        {
+          "word": "CONSTRUCAO",
+          "display": "CONSTRUÇÃO",
+          "obraRef": "1937 • Freud tardio",
+          "dir": "V",
+          "r": 0,
+          "c": 9,
+          "clue": "Recurso técnico do Freud tardio (1937) que aponta os limites da interpretação clássica.",
+          "note": "CONSTRUÇÕES EM ANÁLISE (1937) — Marca a revisão madura de Freud sobre os alcances da interpretação."
+        },
+        {
+          "word": "HONORARIOS",
+          "display": "HONORÁRIOS",
+          "obraRef": "1913 • Técnica",
+          "dir": "V",
+          "r": 1,
+          "c": 2,
+          "clue": "Elemento do manejo do setting (junto a tempo e divã) tratado por Freud em 1913.",
+          "note": "HONORÁRIOS (1913) — Parte integrante do enquadre analítico discutida desde Freud."
+        },
+        {
+          "word": "OBSTACULO",
+          "display": "OBSTÁCULO",
+          "obraRef": "1912 • Técnica",
+          "dir": "H",
+          "r": 10,
+          "c": 0,
+          "clue": "Na dinâmica da transferência (1912), par dialético de \"motor do tratamento\".",
+          "note": "TRANSFERÊNCIA (1912) — Paradoxo clássico: simultaneamente motor e obstáculo da análise."
+        },
+        {
+          "word": "MOTOR",
+          "display": "MOTOR",
+          "obraRef": "1912 • Técnica",
+          "dir": "H",
+          "r": 1,
+          "c": 6,
+          "clue": "Segundo A Dinâmica da Transferência (1912), a transferência é resistência e ___ do tratamento.",
+          "note": "MOTOR DO TRATAMENTO (1912) — Sem transferência não há análise, mas ela também atua como resistência."
+        },
+        {
+          "word": "ETICA",
+          "display": "ÉTICA",
+          "obraRef": "1912 / 1915",
+          "dir": "H",
+          "r": 8,
+          "c": 0,
+          "clue": "Dimensão clínica sustentada por abstinência e neutralidade no amor transferencial (1915).",
+          "note": "ÉTICA CLÍNICA (1912 / 1915) — Guia o manejo da transferência e do lugar do analista."
+        },
+        {
+          "word": "MANEJO",
+          "display": "MANEJO",
+          "obraRef": "1915 / Winnicott",
+          "dir": "V",
+          "r": 5,
+          "c": 0,
+          "clue": "Condução clínica da transferência (1915) e da regressão à dependência em Winnicott.",
+          "note": "MANEJO CLÍNICO — Central no amor transferencial (1915) e na clínica winnicottiana."
+        }
+      ]
+    },
+    {
+      "id": "pos-brincar-trauma",
+      "categoryId": "pos",
+      "name": "Brincar, Trauma & Self",
+      "difficulty": "Desafio",
+      "rows": 10,
+      "cols": 10,
+      "entries": [
+        {
+          "word": "CUIDADO",
+          "display": "CUIDADO",
+          "obraRef": "2019 • Kupermann",
+          "dir": "V",
+          "r": 1,
+          "c": 5,
+          "clue": "Tema de \"Estilos do ___\" (Daniel Kupermann, 2019), comentador de Ferenczi.",
+          "note": "DANIEL KUPERMANN (2019) — Introdução didática ao pensamento clínico e ao cuidado em Ferenczi."
+        },
+        {
+          "word": "CONFUSAO",
+          "display": "CONFUSÃO",
+          "obraRef": "1933 • Ferenczi",
+          "dir": "H",
+          "r": 2,
+          "c": 1,
+          "clue": "Primeiro termo de \"___ de língua entre os adultos e a criança\" (1933).",
+          "note": "CONFUSÃO DE LÍNGUA (1933) — Obra central da teoria ferencziana do trauma."
+        },
+        {
+          "word": "BRINCAR",
+          "display": "BRINCAR",
+          "obraRef": "1971 • Winnicott",
+          "dir": "H",
+          "r": 5,
+          "c": 0,
+          "clue": "Em \"O ___ e a realidade\" (1971), define o próprio espaço da psicoterapia.",
+          "note": "O BRINCAR E A REALIDADE (1971) — A clínica como espaço de brincar e transicionalidade."
+        },
+        {
+          "word": "ACOLHIDA",
+          "display": "ACOLHIDA",
+          "obraRef": "1929 • Ferenczi",
+          "dir": "V",
+          "r": 0,
+          "c": 2,
+          "clue": "Em \"A criança mal ___ e sua pulsão de morte\" (1929), aponta falhas precoces.",
+          "note": "A CRIANÇA MAL ACOLHIDA (1929) — Ferenczi lê a pulsão de morte em relação ao ambiente precoce."
+        },
+        {
+          "word": "ABSOLUTA",
+          "display": "ABSOLUTA",
+          "obraRef": "1965 • Winnicott",
+          "dir": "H",
+          "r": 7,
+          "c": 2,
+          "clue": "Qualifica a dependência inicial do bebê (antes da relativa) em Winnicott (1965).",
+          "note": "DEPENDÊNCIA ABSOLUTA (1965) — Primeira etapa antes da dependência relativa em Winnicott."
+        },
+        {
+          "word": "MAE",
+          "display": "MÃE",
+          "obraRef": "1965 • Winnicott",
+          "dir": "V",
+          "r": 1,
+          "c": 7,
+          "clue": "Figura da expressão winnicottiana \"___ suficientemente boa\" (1965).",
+          "note": "MÃE SUFICIENTEMENTE BOA (1965) — Pilar do ambiente facilitador em Winnicott."
+        },
+        {
+          "word": "CASA",
+          "display": "CASA",
+          "obraRef": "1965 • Winnicott",
+          "dir": "H",
+          "r": 0,
+          "c": 1,
+          "clue": "Em \"Tudo começa em ___\" (1965), porta de entrada acessível a Winnicott.",
+          "note": "TUDO COMEÇA EM CASA (1965) — Porta de entrada acessível ao pensamento winnicottiano."
+        },
+        {
+          "word": "HUMANA",
+          "display": "HUMANA",
+          "obraRef": "1988 • Winnicott",
+          "dir": "V",
+          "r": 4,
+          "c": 9,
+          "clue": "Em \"Natureza ___\" (1988), Winnicott apresenta síntese geral de sua teoria.",
+          "note": "NATUREZA HUMANA (1988) — Sistematização geral da teoria winnicottiana (psique-soma)."
+        },
+        {
+          "word": "CRIANCA",
+          "display": "CRIANÇA",
+          "obraRef": "1929 / 1933 • Ferenczi",
+          "dir": "H",
+          "r": 9,
+          "c": 3,
+          "clue": "Figura central de \"A ___ mal acolhida\" (1929) e de \"Confusão de língua\" (1933).",
+          "note": "FERENCZI (1929 / 1933) — Enfatiza o acolhimento precoce e o trauma real na infância."
+        }
+      ]
+    },
+    {
+      "id": "misto-trilha",
+      "categoryId": "misto",
+      "name": "Revisão Geral da Trilha",
+      "difficulty": "Desafio",
+      "rows": 11,
+      "cols": 10,
+      "entries": [
+        {
+          "word": "ELABORACAO",
+          "display": "ELABORAÇÃO",
+          "obraRef": "1914 • Técnica",
+          "dir": "H",
+          "r": 5,
+          "c": 0,
+          "clue": "Trabalho psíquico necessário para ultrapassar a repetição em ato (acting out).",
+          "note": "ELABORAÇÃO (1914) — Em Recordar, Repetir e Elaborar, articula-se à neurose de transferência."
+        },
+        {
+          "word": "DESMENTIDO",
+          "display": "DESMENTIDO",
+          "obraRef": "1933 • Ferenczi",
+          "dir": "V",
+          "r": 1,
+          "c": 0,
+          "clue": "Sentido ferencziano de Verleugnung (distinto do uso freudiano na perversão).",
+          "note": "DESMENTIDO (Verleugnung, 1933) — Conceito central de Confusão de língua entre os adultos e a criança."
+        },
+        {
+          "word": "FLUTUANTE",
+          "display": "FLUTUANTE",
+          "obraRef": "1912 • Técnica",
+          "dir": "V",
+          "r": 0,
+          "c": 6,
+          "clue": "Escuta sem privilegiar previamente nenhum elemento do discurso do paciente.",
+          "note": "ATENÇÃO FLUTUANTE (1912) — Postura ética descrita em Recomendações aos Médicos."
+        },
+        {
+          "word": "CASTRACAO",
+          "display": "CASTRAÇÃO",
+          "obraRef": "1924 • 2ª Tópica",
+          "dir": "V",
+          "r": 0,
+          "c": 8,
+          "clue": "Angústia observada no caso do Pequeno Hans (1909) e no ciclo de 1924.",
+          "note": "COMPLEXO DE CASTRAÇÃO — Central no ciclo de 1924 e no mecanismo de recusa (Verleugnung, 1927)."
+        },
+        {
+          "word": "RECALQUE",
+          "display": "RECALQUE",
+          "obraRef": "1915 • 1ª Tópica",
+          "dir": "V",
+          "r": 2,
+          "c": 2,
+          "clue": "Um dos três pilares da metapsicologia de 1915; na Imago aparece como \"repressão\".",
+          "note": "RECALQUE (Verdrängung, 1915) — Termo padrão (Cia. das Letras / Autêntica). \"Repressão\" apenas como nota de tradução (Imago)."
+        },
+        {
+          "word": "HOLDING",
+          "display": "HOLDING",
+          "obraRef": "1965 • Winnicott",
+          "dir": "V",
+          "r": 4,
+          "c": 4,
+          "clue": "Conceito winnicottiano essencial à integração psique-soma e à proteção do self.",
+          "note": "HOLDING (1965) — Sustenta o bebê e inspira o manejo clínico winnicottiano."
+        },
+        {
+          "word": "PULSAO",
+          "display": "PULSÃO",
+          "obraRef": "1915 • 1ª Tópica",
+          "dir": "H",
+          "r": 1,
+          "c": 4,
+          "clue": "Tradução acadêmica de Trieb, distinta de instinto biológico fixo.",
+          "note": "PULSÃO (Trieb) — Padrão acadêmico (Cia. das Letras / Autêntica). Nunca \"instinto\", exceto ao explicar a Imago."
+        },
+        {
+          "word": "TATO",
+          "display": "TATO",
+          "obraRef": "1928 • Ferenczi",
+          "dir": "H",
+          "r": 3,
+          "c": 6,
+          "clue": "Conceito de Ferenczi (1928) que critica a aplicação rígida da técnica clássica.",
+          "note": "TATO (1928) — Um dos conceitos-chave com que Ferenczi tensiona a rigidez técnica freudiana."
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "fr-recalque",
+      "categoryId": "freud",
+      "word": "RECALQUE",
+      "display": "RECALQUE",
+      "obraRef": "1915 • 1ª Tópica",
+      "clue": "Mecanismo que afasta representações incompatíveis da consciência (Verdrängung, 1915).",
+      "altClues": [
+        "Um dos três pilares da metapsicologia de 1915; na Imago aparece como \"repressão\".",
+        "Mecanismo de defesa central das neuroses no modelo freudiano."
+      ],
+      "note": "RECALQUE (Verdrängung, 1915) — Termo padrão (Cia. das Letras / Autêntica). \"Repressão\" apenas como nota de tradução (Imago)."
+    },
+    {
+      "id": "fr-edipo",
+      "categoryId": "freud",
+      "word": "EDIPO",
+      "display": "ÉDIPO",
+      "obraRef": "1923–1925 • 2ª Tópica",
+      "clue": "Complexo cuja dissolução (1924) se articula à formação do Supereu (Superego).",
+      "altClues": [
+        "Ciclo conceitual de 1924 ligado à fase fálica e ao complexo de castração.",
+        "Trama infantil central trabalhada por Freud em O Eu e o Id (1923) e no Pequeno Hans (1909)."
+      ],
+      "note": "COMPLEXO DE ÉDIPO (1923–1924) — Articula castração, constituição subjetiva e formação do Supereu (Superego)."
+    },
+    {
+      "id": "fr-pulsao",
+      "categoryId": "freud",
+      "word": "PULSAO",
+      "display": "PULSÃO",
+      "obraRef": "1915 • 1ª Tópica",
+      "clue": "Conceito-limite entre o psíquico e o somático (Trieb; na Imago: \"instinto\").",
+      "altClues": [
+        "Tradução acadêmica de Trieb, distinta de instinto biológico fixo.",
+        "Em 1920 ganha um segundo dualismo: de vida e de morte."
+      ],
+      "note": "PULSÃO (Trieb) — Padrão acadêmico (Cia. das Letras / Autêntica). Nunca \"instinto\", exceto ao explicar a Imago."
+    },
+    {
+      "id": "fr-libido",
+      "categoryId": "freud",
+      "word": "LIBIDO",
+      "display": "LIBIDO",
+      "obraRef": "1905 / 1914",
+      "clue": "Energia sexual abordada nos Três Ensaios (1905) e dividida em do Eu e objetal em 1914.",
+      "altClues": [
+        "Investimento energético reformulado por Freud em Introdução ao Narcisismo (1914)."
+      ],
+      "note": "LIBIDO — Em 1914, a distinção libido do Eu vs. libido objetal abre ponte para as psicoses."
+    },
+    {
+      "id": "fr-isso",
+      "categoryId": "freud",
+      "word": "ISSO",
+      "display": "ISSO",
+      "obraRef": "1923 • 2ª Tópica",
+      "clue": "Equivalente acadêmico de \"Id\" (Es) na 2ª tópica freudiana (1923).",
+      "altClues": [
+        "Instância pulsional da 2ª tópica que entra em conflito com o Eu na neurose (1924)."
+      ],
+      "note": "ISSO / EU / SUPEREU (Id / Ego / Superego) — Instâncias de O Eu e o Id (1923 — 2ª Tópica)."
+    },
+    {
+      "id": "fr-supereu",
+      "categoryId": "freud",
+      "word": "SUPEREU",
+      "display": "SUPEREU",
+      "obraRef": "1923 • 2ª Tópica",
+      "clue": "Equivalente de \"Superego\" (Über-Ich), tematizado em O Eu e o Id (1923).",
+      "altClues": [
+        "Terceira instância da 2ª tópica, articulada ao Complexo de Édipo em 1923."
+      ],
+      "note": "SUPEREU (Superego / Über-Ich) — Formado na articulação com o Complexo de Édipo (1923 — 2ª Tópica)."
+    },
+    {
+      "id": "fr-topica",
+      "categoryId": "freud",
+      "word": "TOPICA",
+      "display": "TÓPICA",
+      "obraRef": "1900 / 1923",
+      "clue": "Nome dado aos dois modelos do aparelho psíquico (1ª em 1900 e 2ª em 1923).",
+      "altClues": [
+        "Na 1ª: Cs, Pcs e Ics; na 2ª: Isso / Eu / Supereu (Id / Ego / Superego)."
+      ],
+      "note": "TÓPICA — A passagem da 1ª para a 2ª tópica reorganiza conceitos como Eu, pulsão e angústia."
+    },
+    {
+      "id": "fr-narcisismo",
+      "categoryId": "freud",
+      "word": "NARCISISMO",
+      "display": "NARCISISMO",
+      "obraRef": "1914 • Transição",
+      "clue": "Tema do texto de 1914 que introduz Eu ideal, Ideal do Eu e formas primária e secundária.",
+      "altClues": [
+        "Obra de transição (1914) que reformula a teoria da libido e cria ponte com as psicoses."
+      ],
+      "note": "INTRODUÇÃO AO NARCISISMO (1914) — Divide o conceito em primário e secundário e prepara o estudo das psicoses."
+    },
+    {
+      "id": "fr-sonhos",
+      "categoryId": "freud",
+      "word": "SONHOS",
+      "display": "SONHOS",
+      "obraRef": "1900 • 1ª Tópica",
+      "clue": "Tema da obra de 1900 cujo Capítulo VII apresenta a 1ª tópica do aparelho psíquico.",
+      "altClues": [
+        "Assunto de um dos eixos das Conferências Introdutórias (1917), junto a atos falhos e neuroses."
+      ],
+      "note": "A INTERPRETAÇÃO DOS SONHOS (1900) — Inaugura o primeiro modelo (Cs, Pcs, Ics) e processos primário e secundário."
+    },
+    {
+      "id": "fr-angustia",
+      "categoryId": "freud",
+      "word": "ANGUSTIA",
+      "display": "ANGÚSTIA",
+      "obraRef": "1926 • 2ª Tópica",
+      "clue": "Em 1926, ganha segunda teoria como sinal do Eu que mobiliza mecanismos de defesa.",
+      "altClues": [
+        "Terceiro termo da obra freudiana de 1926 ao lado de Inibição e Sintoma."
+      ],
+      "note": "INIBIÇÃO, SINTOMA E ANGÚSTIA (1926) — Formula a angústia-sinal, mudando a leitura da 1ª tópica."
+    },
+    {
+      "id": "fr-castracao",
+      "categoryId": "freud",
+      "word": "CASTRACAO",
+      "display": "CASTRAÇÃO",
+      "obraRef": "1924 • 2ª Tópica",
+      "clue": "Complexo articulado ao Édipo (1924) e recusado via Verleugnung na perversão (1927).",
+      "altClues": [
+        "Angústia observada no caso do Pequeno Hans (1909) e no ciclo de 1924."
+      ],
+      "note": "COMPLEXO DE CASTRAÇÃO — Central no ciclo de 1924 e no mecanismo de recusa (Verleugnung, 1927)."
+    },
+    {
+      "id": "fr-trauma",
+      "categoryId": "freud",
+      "word": "TRAUMA",
+      "display": "TRAUMA",
+      "obraRef": "1920 • Virada de 1920",
+      "clue": "Ao lado da compulsão à repetição, impulsiona a virada de Além do Princípio do Prazer (1920).",
+      "altClues": [
+        "Na obra de Ferenczi (1933), é estudado em sua dimensão real seguida de desmentido."
+      ],
+      "note": "TRAUMA — Em Freud (1920) desafia o princípio do prazer; em Ferenczi (1933) ganha ênfase no trauma real."
+    },
+    {
+      "id": "fr-morte",
+      "categoryId": "freud",
+      "word": "MORTE",
+      "display": "MORTE",
+      "obraRef": "1920 • Virada de 1920",
+      "clue": "No 2º dualismo pulsional (1920), contrapõe-se à pulsão de vida (\"pulsão de ___\").",
+      "altClues": [
+        "Reaparece em O Mal-Estar na Civilização (1930) e em Ferenczi (1929, criança mal acolhida)."
+      ],
+      "note": "PULSÃO DE MORTE (1920) — Segundo dualismo pulsional de Além do Princípio do Prazer (Trieb)."
+    },
+    {
+      "id": "fr-vida",
+      "categoryId": "freud",
+      "word": "VIDA",
+      "display": "VIDA",
+      "obraRef": "1920 • Virada de 1920",
+      "clue": "No dualismo de 1920, faz par com a pulsão de morte (\"pulsão de ___\").",
+      "altClues": [
+        "Junto à pulsão de morte, compõe a virada de Além do Princípio do Prazer (1920)."
+      ],
+      "note": "PULSÃO DE VIDA (1920) — Parte do segundo dualismo pulsional da metapsicologia freudiana."
+    },
+    {
+      "id": "fr-prazer",
+      "categoryId": "freud",
+      "word": "PRAZER",
+      "display": "PRAZER",
+      "obraRef": "1920 • Virada de 1920",
+      "clue": "Princípio cuja soberania é revista em \"Além do Princípio do ___\" (1920).",
+      "altClues": [
+        "Conceito do título da grande virada teórica de Freud em 1920."
+      ],
+      "note": "ALÉM DO PRINCÍPIO DO PRAZER (1920) — Introduz compulsão à repetição e dualismo pulsional."
+    },
+    {
+      "id": "fr-luto",
+      "categoryId": "freud",
+      "word": "LUTO",
+      "display": "LUTO",
+      "obraRef": "1917 • Transição",
+      "clue": "Trabalho psíquico frente à perda de objeto, comparado à melancolia em 1917.",
+      "altClues": [
+        "Primeiro termo do ensaio de transição de 1917 sobre perda de objeto e identificação."
+      ],
+      "note": "LUTO E MELANCOLIA (1917) — Diferencia a elaboração da perda de objeto no luto e na melancolia."
+    },
+    {
+      "id": "fr-melancolia",
+      "categoryId": "freud",
+      "word": "MELANCOLIA",
+      "display": "MELANCOLIA",
+      "obraRef": "1917 • Transição",
+      "clue": "Sofrimento articulado à identificação e à perda de objeto no texto de 1917.",
+      "altClues": [
+        "Segundo termo do título de Freud (1917) que ilumina a dinâmica da identificação."
+      ],
+      "note": "LUTO E MELANCOLIA (1917 — Transição) — Fundamental para pensar perda de objeto e identificação."
+    },
+    {
+      "id": "fr-cultura",
+      "categoryId": "freud",
+      "word": "CULTURA",
+      "display": "CULTURA",
+      "obraRef": "1930 • 2ª Tópica",
+      "clue": "Em O Mal-Estar na Civilização (1930), entra em conflito direto com a pulsão.",
+      "altClues": [
+        "Articulada à culpa e à pulsão de morte na leitura freudiana do laço social (1930)."
+      ],
+      "note": "O MAL-ESTAR NA CIVILIZAÇÃO (1930) — Integra a teoria pulsional à leitura da cultura e da culpa."
+    },
+    {
+      "id": "fr-culpa",
+      "categoryId": "freud",
+      "word": "CULPA",
+      "display": "CULPA",
+      "obraRef": "1909 / 1930",
+      "clue": "Sentimento analisado em O Mal-Estar na Civilização (1930) e na neurose obsessiva (1909).",
+      "altClues": [
+        "Presente no laço social em 1930 e na lógica do caso Homem dos Ratos (1909)."
+      ],
+      "note": "CULPA — Central na 2ª tópica (1930) e na clínica da neurose obsessiva (Homem dos Ratos, 1909)."
+    },
+    {
+      "id": "fr-lapso",
+      "categoryId": "freud",
+      "word": "LAPSO",
+      "display": "LAPSO",
+      "obraRef": "1901 • 1ª Tópica",
+      "clue": "Formação cotidiana do inconsciente estudada em 1901 junto aos esquecimentos.",
+      "altClues": [
+        "Manifestação abordada em Sobre a Psicopatologia da Vida Cotidiana (1901)."
+      ],
+      "note": "PSICOPATOLOGIA DA VIDA COTIDIANA (1901) — Lapsos, esquecimentos e atos falhos no dia a dia."
+    },
+    {
+      "id": "fr-falho",
+      "categoryId": "freud",
+      "word": "FALHO",
+      "display": "FALHO",
+      "obraRef": "1901 • 1ª Tópica",
+      "clue": "Tipo de \"ato\" cotidiano analisado por Freud em 1901 e nas Conferências de 1917.",
+      "altClues": [
+        "Ao lado de lapsos e esquecimentos, evidencia o inconsciente no cotidiano (1901)."
+      ],
+      "note": "ATO FALHO (1901) — Mostra as formações do inconsciente fora do campo estrito da patologia."
+    },
+    {
+      "id": "fr-primario",
+      "categoryId": "freud",
+      "word": "PRIMARIO",
+      "display": "PRIMÁRIO",
+      "obraRef": "1900 • 1ª Tópica",
+      "clue": "Processo de funcionamento psíquico descrito no Cap. VII de A Interpretação dos Sonhos (1900).",
+      "altClues": [
+        "Também nomeia o primeiro tipo de narcisismo (1914) e a preocupação materna (Winnicott, 1956)."
+      ],
+      "note": "PROCESSO PRIMÁRIO (1900) — Compõe o 1º modelo do aparelho psíquico ao lado do processo secundário."
+    },
+    {
+      "id": "fr-secundario",
+      "categoryId": "freud",
+      "word": "SECUNDARIO",
+      "display": "SECUNDÁRIO",
+      "obraRef": "1900 / 1914",
+      "clue": "Processo psíquico contraposto ao primário no Capítulo VII de 1900.",
+      "altClues": [
+        "Em 1914, qualifica o narcisismo que se distingue do narcisismo primário."
+      ],
+      "note": "PROCESSO SECUNDÁRIO (1900) — Caracteriza o funcionamento psíquico articulado ao Pré-consciente/Consciente."
+    },
+    {
+      "id": "fr-infantil",
+      "categoryId": "freud",
+      "word": "INFANTIL",
+      "display": "INFANTIL",
+      "obraRef": "1905 • 1ª Tópica",
+      "clue": "Qualifica a sexualidade ampliada por Freud nos Três Ensaios (1905).",
+      "altClues": [
+        "Também qualifica a organização genital (1924) e a neurose do Homem dos Lobos (1918)."
+      ],
+      "note": "SEXUALIDADE INFANTIL (1905) — Eixo central de Três Ensaios sobre a Teoria da Sexualidade."
+    },
+    {
+      "id": "fr-polimorfa",
+      "categoryId": "freud",
+      "word": "POLIMORFA",
+      "display": "POLIMORFA",
+      "obraRef": "1905 • 1ª Tópica",
+      "clue": "Na expressão \"perversão ___\", descreve a sexualidade infantil nos Três Ensaios (1905).",
+      "altClues": [
+        "Conceito de 1905 que expressa a multiplicidade de zonas erógenas antes da organização adulta."
+      ],
+      "note": "PERVERSÃO POLIMORFA (1905) — Conceito-chave de Três Ensaios sobre a Teoria da Sexualidade."
+    },
+    {
+      "id": "fr-falica",
+      "categoryId": "freud",
+      "word": "FALICA",
+      "display": "FÁLICA",
+      "obraRef": "1924 • 2ª Tópica",
+      "clue": "Fase psicossexual destacada no ciclo do Édipo e da castração (1924).",
+      "altClues": [
+        "Etapa articulada à organização genital infantil nos textos de 1924."
+      ],
+      "note": "FASE FÁLICA (1924) — Trabalhada em A Organização Genital Infantil e A Dissolução do Complexo de Édipo."
+    },
+    {
+      "id": "fr-ideal",
+      "categoryId": "freud",
+      "word": "IDEAL",
+      "display": "IDEAL",
+      "obraRef": "1914 • Transição",
+      "clue": "Em Introdução ao Narcisismo (1914), forma os pares \"Eu ___\" e \"___ do Eu\".",
+      "altClues": [
+        "Conceito que surge em 1914 na reformulação freudiana do narcisismo e do Eu (Ego)."
+      ],
+      "note": "EU IDEAL / IDEAL DO EU (1914) — Introduzidos em Introdução ao Narcisismo (Transição)."
+    },
+    {
+      "id": "fr-repeticao",
+      "categoryId": "freud",
+      "word": "REPETICAO",
+      "display": "REPETIÇÃO",
+      "obraRef": "1920 • Virada de 1920",
+      "clue": "Na expressão \"compulsão à ___\", leva Freud ao segundo dualismo pulsional em 1920.",
+      "altClues": [
+        "Conceito central da virada teórica de Além do Princípio do Prazer (1920)."
+      ],
+      "note": "COMPULSÃO À REPETIÇÃO (1920) — Desafia o domínio exclusivo do princípio do prazer."
+    },
+    {
+      "id": "fr-sintoma",
+      "categoryId": "freud",
+      "word": "SINTOMA",
+      "display": "SINTOMA",
+      "obraRef": "1926 • 2ª Tópica",
+      "clue": "Termo do título \"Inibição, ___ e Angústia\" (1926) e formação de compromisso na neurose.",
+      "altClues": [
+        "Na histeria (1895 / 1905), destaca-se por sua expressão conversiva."
+      ],
+      "note": "SINTOMA (1926) — Formação de compromisso articulada ao recalque e à angústia-sinal."
+    },
+    {
+      "id": "fr-inibicao",
+      "categoryId": "freud",
+      "word": "INIBICAO",
+      "display": "INIBIÇÃO",
+      "obraRef": "1926 • 2ª Tópica",
+      "clue": "Primeiro conceito do título freudiano de 1926 sobre a segunda teoria da angústia.",
+      "altClues": [
+        "Acompanha Sintoma e Angústia na revisão de 1926 (2ª Tópica)."
+      ],
+      "note": "INIBIÇÃO, SINTOMA E ANGÚSTIA (1926) — Marca a revisão da angústia como sinal do Eu."
+    },
+    {
+      "id": "fr-defesa",
+      "categoryId": "freud",
+      "word": "DEFESA",
+      "display": "DEFESA",
+      "obraRef": "1894 / 1926",
+      "clue": "Presente em \"As Neuropsicoses de ___\" (1894) e nos mecanismos acionados em 1926.",
+      "altClues": [
+        "Também integra o título de 1938/1940 sobre a cisão do Eu no processo de ___."
+      ],
+      "note": "DEFESA — Conceito presente desde 1894 até a revisão da angústia-sinal (1926) e cisão do Eu (1938/1940)."
+    },
+    {
+      "id": "fr-consciente",
+      "categoryId": "freud",
+      "word": "CONSCIENTE",
+      "display": "CONSCIENTE",
+      "obraRef": "1900 • 1ª Tópica",
+      "clue": "Instância da 1ª tópica (1900) ao lado de Pré-consciente e Inconsciente.",
+      "altClues": [
+        "Um dos três sistemas do primeiro modelo do aparelho psíquico no Cap. VII (1900)."
+      ],
+      "note": "CONSCIENTE (Cs) — Compõe a 1ª tópica formulada em A Interpretação dos Sonhos (1900)."
+    },
+    {
+      "id": "fr-trieb",
+      "categoryId": "freud",
+      "word": "TRIEB",
+      "display": "TRIEB",
+      "obraRef": "Glossário Alemão",
+      "clue": "Termo alemão traduzido por \"pulsão\" (Cia. das Letras / Autêntica) e \"instinto\" (Imago).",
+      "altClues": [
+        "Vocábulo original de Freud para o conceito-limite entre o psíquico e o somático."
+      ],
+      "note": "TRIEB → PULSÃO — Nunca usar \"instinto\", exceto ao explicar a equivalência de tradução da Imago."
+    },
+    {
+      "id": "fr-aparelho",
+      "categoryId": "freud",
+      "word": "APARELHO",
+      "display": "APARELHO",
+      "obraRef": "1900 • 1ª Tópica",
+      "clue": "Na expressão \"___ psíquico\", designa o modelo construído no Cap. VII (1900).",
+      "altClues": [
+        "Descrito por tópicas: 1ª em 1900 (Cs/Pcs/Ics) e 2ª em 1923 (Isso/Eu/Supereu)."
+      ],
+      "note": "APARELHO PSÍQUICO (1900 / 1923) — Sua evolução atravessa toda a metapsicologia freudiana."
+    },
+    {
+      "id": "fr-sinal",
+      "categoryId": "freud",
+      "word": "SINAL",
+      "display": "SINAL",
+      "obraRef": "1926 • 2ª Tópica",
+      "clue": "Em \"angústia-___\" (1926), designa a função defensiva que alerta o Eu (Ego).",
+      "altClues": [
+        "Palavra-chave da segunda teoria da angústia em Inibição, Sintoma e Angústia (1926)."
+      ],
+      "note": "ANGÚSTIA-SINAL (1926) — Mobiliza os mecanismos de defesa do Eu diante do perigo."
+    },
+    {
+      "id": "fr-laplanche",
+      "categoryId": "freud",
+      "word": "LAPLANCHE",
+      "display": "LAPLANCHE",
+      "obraRef": "1967 • Apoio",
+      "clue": "Coautor (com Pontalis) do clássico Vocabulário da Psicanálise (1967).",
+      "altClues": [
+        "Referência de consulta paralela contínua do Módulo 0 para verbetes conceituais."
+      ],
+      "note": "LAPLANCHE & PONTALIS (1967) — Vocabulário da Psicanálise (Martins Fontes), apoio essencial da trilha."
+    },
+    {
+      "id": "es-neurose",
+      "categoryId": "estruturas",
+      "word": "NEUROSE",
+      "display": "NEUROSE",
+      "obraRef": "1924 • 2ª Tópica",
+      "clue": "Estrutura marcada pelo conflito entre o Eu e o Isso (Id / Ego), sob o recalque.",
+      "altClues": [
+        "Inclui histeria, fobia (histeria de angústia) e obsessiva como subtipos clássicos."
+      ],
+      "note": "NEUROSE (1924) — Mecanismo fundamental: recalque (Verdrängung); realidade preservada em linhas gerais."
+    },
+    {
+      "id": "es-psicose",
+      "categoryId": "estruturas",
+      "word": "PSICOSE",
+      "display": "PSICOSE",
+      "obraRef": "1924 • 2ª Tópica",
+      "clue": "Conflito entre o Eu e o mundo externo, com perda e reconstrução delirante da realidade.",
+      "altClues": [
+        "Estrutura associada à rejeição/foraclusão e ilustrada pelo Caso Schreber (1911)."
+      ],
+      "note": "PSICOSE (1924) — Perda da realidade seguida de tentativa de reconstrução delirante."
+    },
+    {
+      "id": "es-perversao",
+      "categoryId": "estruturas",
+      "word": "PERVERSAO",
+      "display": "PERVERSÃO",
+      "obraRef": "1927 / 1938–1940",
+      "clue": "Estrutura ligada à recusa/desmentido (Verleugnung) da castração e cisão do Eu.",
+      "altClues": [
+        "Estudada teoricamente em O Fetichismo (1927) e A Cisão do Eu no Processo de Defesa."
+      ],
+      "note": "PERVERSÃO — Mecanismo central: recusa/desmentido (Verleugnung; Imago: \"renegação\")."
+    },
+    {
+      "id": "es-fetiche",
+      "categoryId": "estruturas",
+      "word": "FETICHE",
+      "display": "FETICHE",
+      "obraRef": "1927 • 2ª Tópica",
+      "clue": "Objeto paradigma do texto de 1927 sobre a recusa (Verleugnung) da castração.",
+      "altClues": [
+        "Tema de O Fetichismo (1927), articulado à cisão do Eu no processo de defesa."
+      ],
+      "note": "O FETICHISMO (1927) — Mostra a coexistência de duas posições contraditórias no Eu (Ego)."
+    },
+    {
+      "id": "es-schreber",
+      "categoryId": "estruturas",
+      "word": "SCHREBER",
+      "display": "SCHREBER",
+      "obraRef": "1911 • 1ª Tópica",
+      "clue": "Caso de paranoia (1911) em que Freud lê o delírio como tentativa de cura.",
+      "altClues": [
+        "Grande caso clínico freudiano focado na estrutura da psicose e no narcisismo (1911)."
+      ],
+      "note": "CASO SCHREBER (1911) — O delírio não é só patologia, mas tentativa de reconstruir a realidade."
+    },
+    {
+      "id": "es-hans",
+      "categoryId": "estruturas",
+      "word": "HANS",
+      "display": "HANS",
+      "obraRef": "1909 • 1ª Tópica",
+      "clue": "Menino de cinco anos (1909) cuja fobia ilustrou o Édipo e a angústia de castração.",
+      "altClues": [
+        "Caso clássico de histeria de angústia (fobia) publicado por Freud em 1909."
+      ],
+      "note": "O PEQUENO HANS (1909) — Fobia infantil articulada ao Complexo de Édipo e à castração."
+    },
+    {
+      "id": "es-fobia",
+      "categoryId": "estruturas",
+      "word": "FOBIA",
+      "display": "FOBIA",
+      "obraRef": "1909 • 1ª Tópica",
+      "clue": "Histeria de angústia investigada no caso do Pequeno Hans (1909).",
+      "altClues": [
+        "Subtipo neurótico focado na angústia de castração e no Complexo de Édipo na infância."
+      ],
+      "note": "FOBIA / HISTERIA DE ANGÚSTIA — Estudada no caso do Pequeno Hans (1909)."
+    },
+    {
+      "id": "es-histeria",
+      "categoryId": "estruturas",
+      "word": "HISTERIA",
+      "display": "HISTERIA",
+      "obraRef": "1895 / 1905",
+      "clue": "Subtipo neurótico clássico (Anna O., 1895; Dora, 1905) com sintoma conversivo.",
+      "altClues": [
+        "Quadro central em Cinco Lições de Psicanálise (1910) e na descoberta da transferência."
+      ],
+      "note": "HISTERIA (1895 / 1905) — Berço clínico da psicanálise e da transferência."
+    },
+    {
+      "id": "es-dora",
+      "categoryId": "estruturas",
+      "word": "DORA",
+      "display": "DORA",
+      "obraRef": "1905 • 1ª Tópica",
+      "clue": "Famoso caso de histeria publicado por Freud em 1905, ligado à transferência.",
+      "altClues": [
+        "Caso clínico estudado ao lado de Anna O. (1895) no eixo das neuroses histéricas."
+      ],
+      "note": "CASO DORA (1905) — Fundamental para compreender o sintoma conversivo e a transferência."
+    },
+    {
+      "id": "es-anna",
+      "categoryId": "estruturas",
+      "word": "ANNA",
+      "display": "ANNA",
+      "obraRef": "1895 • Breuer & Freud",
+      "clue": "Nome do caso inaugural \"___ O.\" em Estudos sobre a Histeria (1895).",
+      "altClues": [
+        "Paciente histórica de Breuer citada em Estudos sobre a Histeria (1895)."
+      ],
+      "note": "ANNA O. (1895) — Caso emblemático de Estudos sobre a Histeria (Freud & Breuer)."
+    },
+    {
+      "id": "es-ratos",
+      "categoryId": "estruturas",
+      "word": "RATOS",
+      "display": "RATOS",
+      "obraRef": "1909 • 1ª Tópica",
+      "clue": "Em \"O Homem dos ___\" (1909), Freud analisa a lógica da neurose obsessiva.",
+      "altClues": [
+        "Caso de 1909 marcado por ambivalência, pensamento mágico e culpa."
+      ],
+      "note": "O HOMEM DOS RATOS (1909) — Caso clássico da neurose obsessiva (ambivalência e culpa)."
+    },
+    {
+      "id": "es-lobos",
+      "categoryId": "estruturas",
+      "word": "LOBOS",
+      "display": "LOBOS",
+      "obraRef": "1918 • Transição",
+      "clue": "Em \"O Homem dos ___\" (1918), Freud examina trauma infantil, cena primária e limites.",
+      "altClues": [
+        "Caso fronteiriço de 1918 importante para pensar questões-limite e trauma precoce."
+      ],
+      "note": "O HOMEM DOS LOBOS (1918) — Explora limites diagnósticos, cena primária e trauma infantil."
+    },
+    {
+      "id": "es-paranoia",
+      "categoryId": "estruturas",
+      "word": "PARANOIA",
+      "display": "PARANOIA",
+      "obraRef": "1911 • 1ª Tópica",
+      "clue": "Quadro psicótico examinado no Caso Schreber (1911).",
+      "altClues": [
+        "Tema de \"Observações Psicanalíticas sobre um Caso de ___\" (1911)."
+      ],
+      "note": "PARANOIA (1911) — Articulada por Freud ao narcisismo e ao delírio como tentativa de cura."
+    },
+    {
+      "id": "es-delirio",
+      "categoryId": "estruturas",
+      "word": "DELIRIO",
+      "display": "DELÍRIO",
+      "obraRef": "1911 / 1924",
+      "clue": "Na paranoia (Schreber, 1911), é compreendido por Freud como tentativa de cura.",
+      "altClues": [
+        "Produção que busca reconstruir a realidade perdida na psicose (1924)."
+      ],
+      "note": "DELÍRIO (1911 / 1924) — Tentativa de reconstrução e cura diante da perda da realidade."
+    },
+    {
+      "id": "es-recusa",
+      "categoryId": "estruturas",
+      "word": "RECUSA",
+      "display": "RECUSA",
+      "obraRef": "1927 • Verleugnung",
+      "clue": "Tradução acadêmica de Verleugnung frente à castração na perversão (Imago: \"renegação\").",
+      "altClues": [
+        "Mecanismo central de O Fetichismo (1927), acompanhado de cisão do Eu."
+      ],
+      "note": "RECUSA / DESMENTIDO (Verleugnung) — Em Freud liga-se à perversão; em Ferenczi, ao trauma real."
+    },
+    {
+      "id": "es-cisao",
+      "categoryId": "estruturas",
+      "word": "CISAO",
+      "display": "CISÃO",
+      "obraRef": "1938/1940 • Freud",
+      "clue": "Divisão do Eu no processo de defesa (1938/1940), mantendo duas posições contraditórias.",
+      "altClues": [
+        "No fetichismo, uma parte do Eu reconhece a castração e outra a recusa."
+      ],
+      "note": "CISÃO DO EU (1938/1940) — Acompanha a recusa (Verleugnung) na lógica da perversão."
+    },
+    {
+      "id": "es-foraclusao",
+      "categoryId": "estruturas",
+      "word": "FORACLUSAO",
+      "display": "FORACLUSÃO",
+      "obraRef": "Apoio Estrutural",
+      "clue": "Mecanismo estrutural associado à rejeição na psicose (articulado no apoio com Joël Dor).",
+      "altClues": [
+        "Contrapõe-se ao recalque (neurose) e à recusa/desmentido (perversão)."
+      ],
+      "note": "REJEIÇÃO / FORACLUSÃO — Diferencia estruturalmente a psicose da neurose e da perversão."
+    },
+    {
+      "id": "es-rejeicao",
+      "categoryId": "estruturas",
+      "word": "REJEICAO",
+      "display": "REJEIÇÃO",
+      "obraRef": "Psicose",
+      "clue": "Termo associado à foraclusão como mecanismo fundamental da psicose.",
+      "altClues": [
+        "Operação distinta do recalque neurótico e da recusa perversa."
+      ],
+      "note": "REJEIÇÃO / FORACLUSÃO — Mecanismo fundamental relacionado à perda e reconstrução da realidade."
+    },
+    {
+      "id": "es-obsessiva",
+      "categoryId": "estruturas",
+      "word": "OBSESSIVA",
+      "display": "OBSESSIVA",
+      "obraRef": "1909 • 1ª Tópica",
+      "clue": "Subtipo de neurose ilustrado pelo Homem dos Ratos (1909): ambivalência, pensamento mágico e culpa.",
+      "altClues": [
+        "Já aparece nas primeiras distinções clínicas de As Neuropsicoses de Defesa (1894)."
+      ],
+      "note": "NEUROSE OBSESSIVA (1894 / 1909) — Subtipo neurótico clássico sob o mecanismo do recalque."
+    },
+    {
+      "id": "es-realidade",
+      "categoryId": "estruturas",
+      "word": "REALIDADE",
+      "display": "REALIDADE",
+      "obraRef": "1924 • 2ª Tópica",
+      "clue": "Em 1924, Freud compara a perda da ___ na neurose e na psicose.",
+      "altClues": [
+        "Na psicose é perdida e reconstruída delirantemente; em 1971, compõe \"O brincar e a ___\"."
+      ],
+      "note": "A PERDA DA REALIDADE NA NEUROSE E NA PSICOSE (1924) — Texto-chave da distinção estrutural."
+    },
+    {
+      "id": "es-conversao",
+      "categoryId": "estruturas",
+      "word": "CONVERSAO",
+      "display": "CONVERSÃO",
+      "obraRef": "1895 / 1905",
+      "clue": "Caráter do sintoma histérico clássico (Anna O. e Dora), expresso no corpo.",
+      "altClues": [
+        "Mecanismo simbólico corporal típico da clínica clássica da histeria."
+      ],
+      "note": "SINTOMA CONVERSIVO — Destaque clínico dos casos Anna O. (1895) e Dora (1905)."
+    },
+    {
+      "id": "es-cura",
+      "categoryId": "estruturas",
+      "word": "CURA",
+      "display": "CURA",
+      "obraRef": "1911 • Schreber",
+      "clue": "No Caso Schreber (1911), o delírio é interpretado como tentativa de ___.",
+      "altClues": [
+        "Reconstrução psíquica empreendida pelo psicótico diante da perda da realidade."
+      ],
+      "note": "TENTATIVA DE CURA (1911) — Formulação decisiva de Freud sobre a função do delírio na paranoia."
+    },
+    {
+      "id": "es-primaria",
+      "categoryId": "estruturas",
+      "word": "PRIMARIA",
+      "display": "PRIMÁRIA",
+      "obraRef": "1918 / 1956",
+      "clue": "Na expressão \"cena ___\", remete ao caso O Homem dos Lobos (1918).",
+      "altClues": [
+        "Também integra \"preocupação materna ___\" em Winnicott (1956)."
+      ],
+      "note": "CENA PRIMÁRIA (1918) — Conceito problematizado no caso O Homem dos Lobos junto ao trauma infantil."
+    },
+    {
+      "id": "es-estrutura",
+      "categoryId": "estruturas",
+      "word": "ESTRUTURA",
+      "display": "ESTRUTURA",
+      "obraRef": "1991 • Joël Dor",
+      "clue": "Organização clínica fundamental (neurose, psicose ou perversão) sistematizada por Joël Dor.",
+      "altClues": [
+        "Permite pensar a lógica diagnóstica além da mera lista de sintomas."
+      ],
+      "note": "ESTRUTURAS E CLÍNICA PSICANALÍTICA (Joël Dor, 1991) — Apoio didático transversal com ponte para Lacan."
+    },
+    {
+      "id": "es-limite",
+      "categoryId": "estruturas",
+      "word": "LIMITE",
+      "display": "LIMITE",
+      "obraRef": "1918 / 1937",
+      "clue": "Em \"casos-___\", aponta questões fronteiriças além da tríade clássica (ex.: Homem dos Lobos).",
+      "altClues": [
+        "Em Freud tardio (1937), também se discutem os alcances e ___ da análise."
+      ],
+      "note": "CASOS-LIMITE / FRONTEIRIÇOS — Explorados no estudo do Homem dos Lobos (1918) e no trauma precoce."
+    },
+    {
+      "id": "es-renegacao",
+      "categoryId": "estruturas",
+      "word": "RENEGACAO",
+      "display": "RENEGAÇÃO",
+      "obraRef": "Nota de tradução • Imago",
+      "clue": "Tradução da Imago para Verleugnung (no padrão acadêmico: recusa / desmentido).",
+      "altClues": [
+        "Equivalência da Imago para o mecanismo central da perversão em Freud (1927)."
+      ],
+      "note": "VERLEUGNUNG — Padrão acadêmico: recusa / desmentido. \"Renegação\" apenas como nota de tradução (Imago)."
+    },
+    {
+      "id": "es-repressao",
+      "categoryId": "estruturas",
+      "word": "REPRESSAO",
+      "display": "REPRESSÃO",
+      "obraRef": "Nota de tradução • Imago",
+      "clue": "Equivalência usada pela Imago para Verdrängung (termo principal: recalque).",
+      "altClues": [
+        "Nota de tradução de Verdrängung encontrada também em edições como Cia. das Letras Vol. 12."
+      ],
+      "note": "VERDRÄNGUNG — Termo principal adotado: recalque. \"Repressão\" apenas como equivalência de tradução."
+    },
+    {
+      "id": "tc-resistencia",
+      "categoryId": "tecnica",
+      "word": "RESISTENCIA",
+      "display": "RESISTÊNCIA",
+      "obraRef": "1912–1914 • Técnica",
+      "clue": "Força que atua como obstáculo ao trabalho analítico, ligada à transferência (1912–1914).",
+      "altClues": [
+        "Conceito trabalhado em A Dinâmica da Transferência (1912) e Recordar, Repetir e Elaborar (1914)."
+      ],
+      "note": "RESISTÊNCIA (1912–1914) — A transferência é simultaneamente motor e resistência/obstáculo do tratamento."
+    },
+    {
+      "id": "tc-escuta",
+      "categoryId": "tecnica",
+      "word": "ESCUTA",
+      "display": "ESCUTA",
+      "obraRef": "1912 • Técnica",
+      "clue": "Postura clínica do analista guiada pela atenção flutuante (1912).",
+      "altClues": [
+        "Acompanha neutralidade, abstinência e análise pessoal nas Recomendações aos Médicos (1912)."
+      ],
+      "note": "ESCUTA ANALÍTICA (1912) — Sustentada pela atenção flutuante e pela ética do enquadre."
+    },
+    {
+      "id": "tc-setting",
+      "categoryId": "tecnica",
+      "word": "SETTING",
+      "display": "SETTING",
+      "obraRef": "1913 • Técnica",
+      "clue": "Enquadre clínico (contrato, tempo, honorários, divã) que sustenta a análise.",
+      "altClues": [
+        "Pilar técnico abordado em Sobre o Início do Tratamento (1913) e por Etchegoyen (1986)."
+      ],
+      "note": "SETTING — Conjunto de condições constantes que delimitam e protegem o processo analítico."
+    },
+    {
+      "id": "tc-elaboracao",
+      "categoryId": "tecnica",
+      "word": "ELABORACAO",
+      "display": "ELABORAÇÃO",
+      "obraRef": "1914 • Técnica",
+      "clue": "Terceiro termo do artigo técnico de 1914 (\"Recordar, Repetir e ___\").",
+      "altClues": [
+        "Trabalho psíquico necessário para ultrapassar a repetição em ato (acting out)."
+      ],
+      "note": "ELABORAÇÃO (1914) — Em Recordar, Repetir e Elaborar, articula-se à neurose de transferência."
+    },
+    {
+      "id": "tc-analise",
+      "categoryId": "tecnica",
+      "word": "ANALISE",
+      "display": "ANÁLISE",
+      "obraRef": "1912 • Técnica",
+      "clue": "Em \"___ pessoal\", é exigida do próprio analista em Recomendações aos Médicos (1912).",
+      "altClues": [
+        "Em 1937, Freud discute sua dimensão \"terminável e interminável\" e construções em ___."
+      ],
+      "note": "ANÁLISE PESSOAL (1912) — Mantida como central tanto em Freud quanto em Ferenczi."
+    },
+    {
+      "id": "tc-ato",
+      "categoryId": "tecnica",
+      "word": "ATO",
+      "display": "ATO",
+      "obraRef": "1901 / 1914",
+      "clue": "Pode ser \"falho\" no cotidiano (1901) ou repetição em ___ (acting out, 1914).",
+      "altClues": [
+        "Substitui a recordação em palavras quando a resistência prevalece (1914)."
+      ],
+      "note": "ACTING OUT / ATO FALHO — O que resiste à simbolização retorna em ato."
+    },
+    {
+      "id": "tc-diva",
+      "categoryId": "tecnica",
+      "word": "DIVA",
+      "display": "DIVÃ",
+      "obraRef": "1913 • Técnica",
+      "clue": "Recurso clássico do consultório citado em Sobre o Início do Tratamento (1913).",
+      "altClues": [
+        "Integra o manejo do setting junto ao tempo, aos honorários e às entrevistas preliminares."
+      ],
+      "note": "DIVÃ (1913) — Parte do enquadre clássico que favorece a regra fundamental (associação livre)."
+    },
+    {
+      "id": "tc-associacao",
+      "categoryId": "tecnica",
+      "word": "ASSOCIACAO",
+      "display": "ASSOCIAÇÃO",
+      "obraRef": "1913 • Técnica",
+      "clue": "Regra fundamental da psicanálise: \"___ livre\" (Sobre o Início do Tratamento, 1913).",
+      "altClues": [
+        "Convite ao paciente para falar livremente sem censura prévia durante a sessão."
+      ],
+      "note": "ASSOCIAÇÃO LIVRE (1913) — Contraparte da atenção flutuante do analista."
+    },
+    {
+      "id": "tc-flutuante",
+      "categoryId": "tecnica",
+      "word": "FLUTUANTE",
+      "display": "FLUTUANTE",
+      "obraRef": "1912 • Técnica",
+      "clue": "Tipo de \"atenção\" recomendada ao analista em 1912.",
+      "altClues": [
+        "Escuta sem privilegiar previamente nenhum elemento do discurso do paciente."
+      ],
+      "note": "ATENÇÃO FLUTUANTE (1912) — Postura ética descrita em Recomendações aos Médicos."
+    },
+    {
+      "id": "tc-abstinencia",
+      "categoryId": "tecnica",
+      "word": "ABSTINENCIA",
+      "display": "ABSTINÊNCIA",
+      "obraRef": "1912 / 1915",
+      "clue": "Princípio técnico clássico (1912 / 1915) depois revisado por Ferenczi no relaxamento (1930).",
+      "altClues": [
+        "Orienta o manejo ético do amor transferencial (1915) ao lado da neutralidade."
+      ],
+      "note": "ABSTINÊNCIA (1912 / 1915) — Ferenczi (1930) tensiona sua rigidez diante de pacientes traumatizados."
+    },
+    {
+      "id": "tc-construcao",
+      "categoryId": "tecnica",
+      "word": "CONSTRUCAO",
+      "display": "CONSTRUÇÃO",
+      "obraRef": "1937 • Freud tardio",
+      "clue": "Recurso técnico do Freud tardio (1937) que aponta os limites da interpretação clássica.",
+      "altClues": [
+        "Conceito singular do texto \"Construções em Análise\" (1937)."
+      ],
+      "note": "CONSTRUÇÕES EM ANÁLISE (1937) — Marca a revisão madura de Freud sobre os alcances da interpretação."
+    },
+    {
+      "id": "tc-recordar",
+      "categoryId": "tecnica",
+      "word": "RECORDAR",
+      "display": "RECORDAR",
+      "obraRef": "1914 • Técnica",
+      "clue": "Primeiro termo do famoso texto técnico freudiano de 1914 (\"___, Repetir e Elaborar\").",
+      "altClues": [
+        "Movimento que se opõe à mera repetição em ato (acting out) durante a análise."
+      ],
+      "note": "RECORDAR, REPETIR E ELABORAR (1914) — Articula memória, resistência e neurose de transferência."
+    },
+    {
+      "id": "tc-repetir",
+      "categoryId": "tecnica",
+      "word": "REPETIR",
+      "display": "REPETIR",
+      "obraRef": "1914 • Técnica",
+      "clue": "Segundo verbo do título técnico de 1914, associado ao acting out na transferência.",
+      "altClues": [
+        "Situa-se entre Recordar e Elaborar no artigo de 1914."
+      ],
+      "note": "REPETIR (1914) — Na transferência, o que não é recordado retorna em ato."
+    },
+    {
+      "id": "tc-contrato",
+      "categoryId": "tecnica",
+      "word": "CONTRATO",
+      "display": "CONTRATO",
+      "obraRef": "1986 • Etchegoyen",
+      "clue": "Acordo do enquadre clínico estudado junto ao setting em Etchegoyen (1986).",
+      "altClues": [
+        "Define combinações iniciais de tempo, faltas e honorários no tratamento."
+      ],
+      "note": "CONTRATO E SETTING — Temas enciclopédicos de Fundamentos da Técnica Psicanalítica (Etchegoyen, 1986)."
+    },
+    {
+      "id": "tc-honorarios",
+      "categoryId": "tecnica",
+      "word": "HONORARIOS",
+      "display": "HONORÁRIOS",
+      "obraRef": "1913 • Técnica",
+      "clue": "Elemento do manejo do setting (junto a tempo e divã) tratado por Freud em 1913.",
+      "altClues": [
+        "Questão prática e simbólica abordada em Sobre o Início do Tratamento (1913)."
+      ],
+      "note": "HONORÁRIOS (1913) — Parte integrante do enquadre analítico discutida desde Freud."
+    },
+    {
+      "id": "tc-tempo",
+      "categoryId": "tecnica",
+      "word": "TEMPO",
+      "display": "TEMPO",
+      "obraRef": "1913 • Técnica",
+      "clue": "Dimensão do manejo do setting (ao lado de honorários e divã) em 1913.",
+      "altClues": [
+        "Variável estruturante do contrato e da constância do tratamento analítico."
+      ],
+      "note": "TEMPO (1913) — Discutido em Sobre o Início do Tratamento como parte do enquadre."
+    },
+    {
+      "id": "tc-motor",
+      "categoryId": "tecnica",
+      "word": "MOTOR",
+      "display": "MOTOR",
+      "obraRef": "1912 • Técnica",
+      "clue": "Segundo A Dinâmica da Transferência (1912), a transferência é resistência e ___ do tratamento.",
+      "altClues": [
+        "Papel paradoxal atribuído à transferência em 1912: obstáculo e ___."
+      ],
+      "note": "MOTOR DO TRATAMENTO (1912) — Sem transferência não há análise, mas ela também atua como resistência."
+    },
+    {
+      "id": "tc-obstaculo",
+      "categoryId": "tecnica",
+      "word": "OBSTACULO",
+      "display": "OBSTÁCULO",
+      "obraRef": "1912 • Técnica",
+      "clue": "Na dinâmica da transferência (1912), par dialético de \"motor do tratamento\".",
+      "altClues": [
+        "Face resistente da transferência destacada por Freud em 1912."
+      ],
+      "note": "TRANSFERÊNCIA (1912) — Paradoxo clássico: simultaneamente motor e obstáculo da análise."
+    },
+    {
+      "id": "tc-manejo",
+      "categoryId": "tecnica",
+      "word": "MANEJO",
+      "display": "MANEJO",
+      "obraRef": "1915 / Winnicott",
+      "clue": "Condução clínica da transferência (1915) e da regressão à dependência em Winnicott.",
+      "altClues": [
+        "Em Winnicott (1958), complementa ou antecede a interpretação verbal clássica."
+      ],
+      "note": "MANEJO CLÍNICO — Central no amor transferencial (1915) e na clínica winnicottiana."
+    },
+    {
+      "id": "tc-amor",
+      "categoryId": "tecnica",
+      "word": "AMOR",
+      "display": "AMOR",
+      "obraRef": "1915 • Técnica",
+      "clue": "Em \"Observações sobre o ___ Transferencial\" (1915), exige abstinência e ética clínica.",
+      "altClues": [
+        "Afeto dirigido ao analista cujo manejo técnico é examinado em 1915."
+      ],
+      "note": "AMOR TRANSFERENCIAL (1915) — Exige manejo ético sustentado pela abstinência."
+    },
+    {
+      "id": "tc-terminavel",
+      "categoryId": "tecnica",
+      "word": "TERMINAVEL",
+      "display": "TERMINÁVEL",
+      "obraRef": "1937 • Freud tardio",
+      "clue": "Em \"Análise ___ e Interminável\" (1937), Freud revê os limites do tratamento.",
+      "altClues": [
+        "Primeiro adjetivo do famoso texto técnico tardio de 1937."
+      ],
+      "note": "ANÁLISE TERMINÁVEL E INTERMINÁVEL (1937) — Balanço maduro sobre os limites da análise."
+    },
+    {
+      "id": "tc-enquadre",
+      "categoryId": "tecnica",
+      "word": "ENQUADRE",
+      "display": "ENQUADRE",
+      "obraRef": "1913 / 1930",
+      "clue": "Sinônimo em português de setting, flexibilizado por Ferenczi (1930) diante do trauma.",
+      "altClues": [
+        "Estabelecido em Sobre o Início do Tratamento (1913) para sustentar a clínica."
+      ],
+      "note": "ENQUADRE (SETTING) — Delimita a sessão; Ferenczi (1930) discute sua flexibilização para traumatizados."
+    },
+    {
+      "id": "tc-preliminar",
+      "categoryId": "tecnica",
+      "word": "PRELIMINAR",
+      "display": "PRELIMINAR",
+      "obraRef": "1913 • Técnica",
+      "clue": "Tipo de entrevista anterior ao início do tratamento formal no setting (1913).",
+      "altClues": [
+        "Qualifica o tempo inicial de avaliação antes do uso regular do divã."
+      ],
+      "note": "ENTREVISTAS PRELIMINARES (1913) — Etapa inicial trabalhada em Sobre o Início do Tratamento."
+    },
+    {
+      "id": "tc-etica",
+      "categoryId": "tecnica",
+      "word": "ETICA",
+      "display": "ÉTICA",
+      "obraRef": "1912 / 1915",
+      "clue": "Dimensão clínica sustentada por abstinência e neutralidade no amor transferencial (1915).",
+      "altClues": [
+        "Eixo inseparável da postura técnica recomendada aos médicos/analistas em 1912."
+      ],
+      "note": "ÉTICA CLÍNICA (1912 / 1915) — Guia o manejo da transferência e do lugar do analista."
+    },
+    {
+      "id": "pf-winnicott",
+      "categoryId": "pos",
+      "word": "WINNICOTT",
+      "display": "WINNICOTT",
+      "obraRef": "1958–1988 • Pós-Freud",
+      "clue": "Pediatra e psicanalista autor da teoria do amadurecimento e do espaço potencial.",
+      "altClues": [
+        "Propôs holding, mãe suficientemente boa e a psicoterapia como espaço de brincar."
+      ],
+      "note": "DONALD W. WINNICOTT — Desloca o foco exclusivo na interpretação para o manejo e o ambiente."
+    },
+    {
+      "id": "pf-ferenczi",
+      "categoryId": "pos",
+      "word": "FERENCZI",
+      "display": "FERENCZI",
+      "obraRef": "1928–1933 • Pós-Freud",
+      "clue": "Psicanalista húngaro que propôs tato, empatia e elasticidade da técnica (1928).",
+      "altClues": [
+        "Autor de Confusão de língua (1933) e do Diário Clínico (1932)."
+      ],
+      "note": "SÁNDOR FERENCZI — Tensiona a rigidez técnica clássica diante do trauma real e da clínica difícil."
+    },
+    {
+      "id": "pf-ambiente",
+      "categoryId": "pos",
+      "word": "AMBIENTE",
+      "display": "AMBIENTE",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Em Winnicott (1965), precisa ser \"facilitador\" para sustentar o amadurecimento pessoal.",
+      "altClues": [
+        "Na falta de acolhimento (Ferenczi, 1929), suas falhas também ganham peso clínico."
+      ],
+      "note": "AMBIENTE FACILITADOR (1965) — Pilar de Processos de amadurecimento e ambiente facilitador."
+    },
+    {
+      "id": "pf-holding",
+      "categoryId": "pos",
+      "word": "HOLDING",
+      "display": "HOLDING",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Sustentação oferecida no cuidado precoce e na dependência absoluta (Winnicott, 1965).",
+      "altClues": [
+        "Conceito winnicottiano essencial à integração psique-soma e à proteção do self."
+      ],
+      "note": "HOLDING (1965) — Sustenta o bebê e inspira o manejo clínico winnicottiano."
+    },
+    {
+      "id": "pf-desmentido",
+      "categoryId": "pos",
+      "word": "DESMENTIDO",
+      "display": "DESMENTIDO",
+      "obraRef": "1933 • Ferenczi",
+      "clue": "Em Ferenczi (1933), nomeia a invalidação do trauma real da criança pelo adulto.",
+      "altClues": [
+        "Sentido ferencziano de Verleugnung (distinto do uso freudiano na perversão)."
+      ],
+      "note": "DESMENTIDO (Verleugnung, 1933) — Conceito central de Confusão de língua entre os adultos e a criança."
+    },
+    {
+      "id": "pf-tato",
+      "categoryId": "pos",
+      "word": "TATO",
+      "display": "TATO",
+      "obraRef": "1928 • Ferenczi",
+      "clue": "Faculdade clínica ligada à empatia em Elasticidade da técnica psicanalítica (1928).",
+      "altClues": [
+        "Conceito de Ferenczi (1928) que critica a aplicação rígida da técnica clássica."
+      ],
+      "note": "TATO (1928) — Um dos conceitos-chave com que Ferenczi tensiona a rigidez técnica freudiana."
+    },
+    {
+      "id": "pf-empatia",
+      "categoryId": "pos",
+      "word": "EMPATIA",
+      "display": "EMPATIA",
+      "obraRef": "1928 • Ferenczi",
+      "clue": "Caminha junto ao tato e à elasticidade técnica em Ferenczi (1928).",
+      "altClues": [
+        "Sensibilidade clínica destacada em Elasticidade da técnica psicanalítica (1928)."
+      ],
+      "note": "EMPATIA E TATO (1928) — Critérios clínicos propostos por Ferenczi diante de traumas graves."
+    },
+    {
+      "id": "pf-neocatarse",
+      "categoryId": "pos",
+      "word": "NEOCATARSE",
+      "display": "NEOCATARSE",
+      "obraRef": "1930 • Ferenczi",
+      "clue": "Conceito de Ferenczi (1930) unido ao princípio de relaxamento na revisão da abstinência.",
+      "altClues": [
+        "Segundo termo do título de Ferenczi de 1930 sobre flexibilização do enquadre."
+      ],
+      "note": "RELAXAMENTO E NEOCATARSE (1930) — Flexibilização do enquadre clássico para pacientes traumatizados."
+    },
+    {
+      "id": "pf-agressor",
+      "categoryId": "pos",
+      "word": "AGRESSOR",
+      "display": "AGRESSOR",
+      "obraRef": "1933 • Ferenczi",
+      "clue": "Em \"identificação com o ___\" (1933), compõe o tripé traumático de Confusão de língua.",
+      "altClues": [
+        "Conceito ferencziano de 1933 ligado ao trauma real e ao desmentido."
+      ],
+      "note": "IDENTIFICAÇÃO COM O AGRESSOR (1933) — Articulada ao trauma real e ao desmentido em Ferenczi."
+    },
+    {
+      "id": "pf-introjecao",
+      "categoryId": "pos",
+      "word": "INTROJECAO",
+      "display": "INTROJEÇÃO",
+      "obraRef": "1909 • Ferenczi",
+      "clue": "Conceito do texto ferencziano de 1909 \"Transferência e ___\".",
+      "altClues": [
+        "Obra inicial de Ferenczi retomada no aprofundamento de suas experiências clínicas."
+      ],
+      "note": "TRANSFERÊNCIA E INTROJEÇÃO (Ferenczi, 1909) — Um dos textos fundantes da obra ferencziana."
+    },
+    {
+      "id": "pf-diario",
+      "categoryId": "pos",
+      "word": "DIARIO",
+      "display": "DIÁRIO",
+      "obraRef": "1932 • Ferenczi",
+      "clue": "Em \"___ Clínico\" (1932), Ferenczi registra experimentações como a análise mútua.",
+      "altClues": [
+        "Escrito radical de Ferenczi (1932) sobre contratransferência e clínica do trauma."
+      ],
+      "note": "DIÁRIO CLÍNICO (1932) — Documento das experimentações técnicas e da análise mútua em Ferenczi."
+    },
+    {
+      "id": "pf-mutua",
+      "categoryId": "pos",
+      "word": "MUTUA",
+      "display": "MÚTUA",
+      "obraRef": "1932 • Ferenczi",
+      "clue": "Qualifica a \"análise\" experimental registrada no Diário Clínico (1932).",
+      "altClues": [
+        "Experiência radical ferencziana ligada ao exame da contratransferência (1932)."
+      ],
+      "note": "ANÁLISE MÚTUA (1932) — Experimentação clínica radical relatada no Diário Clínico."
+    },
+    {
+      "id": "pf-acolhida",
+      "categoryId": "pos",
+      "word": "ACOLHIDA",
+      "display": "ACOLHIDA",
+      "obraRef": "1929 • Ferenczi",
+      "clue": "Em \"A criança mal ___ e sua pulsão de morte\" (1929), aponta falhas precoces.",
+      "altClues": [
+        "Destaca impactos psíquicos da ausência de acolhimento precoce em Ferenczi (1929)."
+      ],
+      "note": "A CRIANÇA MAL ACOLHIDA (1929) — Ferenczi lê a pulsão de morte em relação ao ambiente precoce."
+    },
+    {
+      "id": "pf-confusao",
+      "categoryId": "pos",
+      "word": "CONFUSAO",
+      "display": "CONFUSÃO",
+      "obraRef": "1933 • Ferenczi",
+      "clue": "Primeiro termo de \"___ de língua entre os adultos e a criança\" (1933).",
+      "altClues": [
+        "Texto célebre de Ferenczi sobre trauma real, desmentido e identificação com o agressor."
+      ],
+      "note": "CONFUSÃO DE LÍNGUA (1933) — Obra central da teoria ferencziana do trauma."
+    },
+    {
+      "id": "pf-lingua",
+      "categoryId": "pos",
+      "word": "LINGUA",
+      "display": "LÍNGUA",
+      "obraRef": "1933 • Ferenczi",
+      "clue": "No título \"Confusão de ___\" (Ferenczi, 1933), separa adultos e criança no trauma.",
+      "altClues": [
+        "Palavra-chave do clássico de 1933 sobre desmentido e trauma real."
+      ],
+      "note": "CONFUSÃO DE LÍNGUA (1933) — Distingue o registro infantil e o do adulto no traumatismo."
+    },
+    {
+      "id": "pf-crianca",
+      "categoryId": "pos",
+      "word": "CRIANCA",
+      "display": "CRIANÇA",
+      "obraRef": "1929 / 1933 • Ferenczi",
+      "clue": "Figura central de \"A ___ mal acolhida\" (1929) e de \"Confusão de língua\" (1933).",
+      "altClues": [
+        "Em Ferenczi, sofre o desmentido do adulto diante do trauma real vivido."
+      ],
+      "note": "FERENCZI (1929 / 1933) — Enfatiza o acolhimento precoce e o trauma real na infância."
+    },
+    {
+      "id": "pf-brincar",
+      "categoryId": "pos",
+      "word": "BRINCAR",
+      "display": "BRINCAR",
+      "obraRef": "1971 • Winnicott",
+      "clue": "Em \"O ___ e a realidade\" (1971), define o próprio espaço da psicoterapia.",
+      "altClues": [
+        "Articula criatividade, espaço potencial e objetos transicionais em Winnicott (1971)."
+      ],
+      "note": "O BRINCAR E A REALIDADE (1971) — A clínica como espaço de brincar e transicionalidade."
+    },
+    {
+      "id": "pf-potencial",
+      "categoryId": "pos",
+      "word": "POTENCIAL",
+      "display": "POTENCIAL",
+      "obraRef": "1971 • Winnicott",
+      "clue": "Em \"espaço ___\" (1971), nomeia a área intermediária ligada ao brincar.",
+      "altClues": [
+        "Conceito winnicottiano unido aos fenômenos e objetos transicionais."
+      ],
+      "note": "ESPAÇO POTENCIAL (1971) — Eixo de O brincar e a realidade (Winnicott)."
+    },
+    {
+      "id": "pf-self",
+      "categoryId": "pos",
+      "word": "SELF",
+      "display": "SELF",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Em Winnicott (1965), aparece como verdadeiro ou falso na relação com o ambiente.",
+      "altClues": [
+        "Núcleo da constituição pessoal na teoria winnicottiana do amadurecimento."
+      ],
+      "note": "VERDADEIRO E FALSO SELF (1965) — Um dos pilares de Processos de amadurecimento e ambiente facilitador."
+    },
+    {
+      "id": "pf-falso",
+      "categoryId": "pos",
+      "word": "FALSO",
+      "display": "FALSO",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Tipo de \"self\" em Winnicott (1965) que se organiza diante de falhas ambientais.",
+      "altClues": [
+        "Contrapõe-se ao verdadeiro self na teoria do amadurecimento pessoal."
+      ],
+      "note": "FALSO SELF (1965) — Conceito-chave de Processos de amadurecimento e ambiente facilitador."
+    },
+    {
+      "id": "pf-verdadeiro",
+      "categoryId": "pos",
+      "word": "VERDADEIRO",
+      "display": "VERDADEIRO",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Tipo de \"self\" que se opõe ao falso self no ambiente facilitador (1965).",
+      "altClues": [
+        "Conceito winnicottiano sustentado pela mãe suficientemente boa e pelo holding."
+      ],
+      "note": "VERDADEIRO SELF (1965) — Desenvolve-se com o cuidado contínuo do ambiente facilitador."
+    },
+    {
+      "id": "pf-materna",
+      "categoryId": "pos",
+      "word": "MATERNA",
+      "display": "MATERNA",
+      "obraRef": "1956 • Winnicott",
+      "clue": "Em \"preocupação ___ primária\" (1956), descreve a sintonia inicial com o bebê.",
+      "altClues": [
+        "Artigo decisivo de 1956 incluído em Da pediatria à psicanálise (1958)."
+      ],
+      "note": "PREOCUPAÇÃO MATERNA PRIMÁRIA (1956) — Destaque de Da pediatria à psicanálise (Winnicott, 1958)."
+    },
+    {
+      "id": "pf-pediatria",
+      "categoryId": "pos",
+      "word": "PEDIATRIA",
+      "display": "PEDIATRIA",
+      "obraRef": "1958 • Winnicott",
+      "clue": "Em \"Da ___ à psicanálise\" (1958), reúne artigos como o de 1947 e o de 1956.",
+      "altClues": [
+        "Formação médica inicial de Winnicott presente no título de sua coletânea de 1958."
+      ],
+      "note": "DA PEDIATRIA À PSICANÁLISE (1958) — Reúne manejo, regressão, ódio na contratransferência (1947) e 1956."
+    },
+    {
+      "id": "pf-odio",
+      "categoryId": "pos",
+      "word": "ODIO",
+      "display": "ÓDIO",
+      "obraRef": "1947 • Winnicott",
+      "clue": "No artigo de 1947 \"O ___ na contratransferência\", discute manejo clínico difícil.",
+      "altClues": [
+        "Afeto trabalhado por Winnicott em artigo decisivo incluído na obra de 1958."
+      ],
+      "note": "O ÓDIO NA CONTRATRANSFERÊNCIA (1947) — Destaque clínico de Da pediatria à psicanálise (1958)."
+    },
+    {
+      "id": "pf-regressao",
+      "categoryId": "pos",
+      "word": "REGRESSAO",
+      "display": "REGRESSÃO",
+      "obraRef": "1958 • Winnicott",
+      "clue": "Movimento à dependência priorizado por Winnicott junto ao manejo em vez da interpretação.",
+      "altClues": [
+        "Tema central dos artigos de manejo reunidos em Da pediatria à psicanálise (1958)."
+      ],
+      "note": "REGRESSÃO À DEPENDÊNCIA — Tensiona o foco exclusivo na interpretação verbal de conflitos edípicos."
+    },
+    {
+      "id": "pf-humana",
+      "categoryId": "pos",
+      "word": "HUMANA",
+      "display": "HUMANA",
+      "obraRef": "1988 • Winnicott",
+      "clue": "Em \"Natureza ___\" (1988), Winnicott apresenta síntese geral de sua teoria.",
+      "altClues": [
+        "Obra póstuma (1988) que sistematiza amadurecimento e integração psique-soma."
+      ],
+      "note": "NATUREZA HUMANA (1988) — Sistematização geral da teoria winnicottiana (psique-soma)."
+    },
+    {
+      "id": "pf-cuidado",
+      "categoryId": "pos",
+      "word": "CUIDADO",
+      "display": "CUIDADO",
+      "obraRef": "2019 • Kupermann",
+      "clue": "Tema de \"Estilos do ___\" (Daniel Kupermann, 2019), comentador de Ferenczi.",
+      "altClues": [
+        "Palavra-chave da clínica ferencziana e da sustentação ambiental winnicottiana."
+      ],
+      "note": "DANIEL KUPERMANN (2019) — Introdução didática ao pensamento clínico e ao cuidado em Ferenczi."
+    },
+    {
+      "id": "pf-psique",
+      "categoryId": "pos",
+      "word": "PSIQUE",
+      "display": "PSIQUE",
+      "obraRef": "1988 • Winnicott",
+      "clue": "Na expressão \"___-soma\" (Natureza humana, 1988), designa uma integração precoce.",
+      "altClues": [
+        "Faz par com \"soma\" na síntese teórica winnicottiana de 1988."
+      ],
+      "note": "PSIQUE-SOMA (1988) — Conceito sistematizado em Natureza humana (Winnicott)."
+    },
+    {
+      "id": "pf-absoluta",
+      "categoryId": "pos",
+      "word": "ABSOLUTA",
+      "display": "ABSOLUTA",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Qualifica a dependência inicial do bebê (antes da relativa) em Winnicott (1965).",
+      "altClues": [
+        "Fase em que o holding e a mãe suficientemente boa são indispensáveis."
+      ],
+      "note": "DEPENDÊNCIA ABSOLUTA (1965) — Primeira etapa antes da dependência relativa em Winnicott."
+    },
+    {
+      "id": "pf-soma",
+      "categoryId": "pos",
+      "word": "SOMA",
+      "display": "SOMA",
+      "obraRef": "1988 • Winnicott",
+      "clue": "Par de \"psique\" na integração estudada em Natureza humana (Winnicott, 1988).",
+      "altClues": [
+        "Dimensão corporal integrada à psique pelo cuidado ambiental inicial."
+      ],
+      "note": "PSIQUE-SOMA (1988) — Integração central da teoria winnicottiana do amadurecimento."
+    },
+    {
+      "id": "pf-casa",
+      "categoryId": "pos",
+      "word": "CASA",
+      "display": "CASA",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Em \"Tudo começa em ___\" (1965), porta de entrada acessível a Winnicott.",
+      "altClues": [
+        "Obra introdutória de Winnicott sobre saúde, criatividade, ambiente e família."
+      ],
+      "note": "TUDO COMEÇA EM CASA (1965) — Porta de entrada acessível ao pensamento winnicottiano."
+    },
+    {
+      "id": "pf-mae",
+      "categoryId": "pos",
+      "word": "MAE",
+      "display": "MÃE",
+      "obraRef": "1965 • Winnicott",
+      "clue": "Figura da expressão winnicottiana \"___ suficientemente boa\" (1965).",
+      "altClues": [
+        "Oferece holding e sustentação ambiental sem precisar ser perfeita."
+      ],
+      "note": "MÃE SUFICIENTEMENTE BOA (1965) — Pilar do ambiente facilitador em Winnicott."
+    }
+  ]
+}
