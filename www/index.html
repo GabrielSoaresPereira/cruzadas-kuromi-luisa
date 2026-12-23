@@ -402,9 +402,9 @@
           </button>
 
           <div class="flex gap-2 pt-1 border-t border-km-lightBorder/80 dark:border-km-border/80">
-            <button onclick="quickNewCrosswordFromHome()" class="flex-1 py-2.5 px-3 rounded-2xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm shadow-km-pink/20 transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+            <button id="home-new-cw-btn" onclick="quickNewCrosswordFromHome()" class="flex-1 py-2.5 px-3 rounded-2xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm shadow-km-pink/20 transition active:scale-[0.98] flex items-center justify-center gap-1.5">
               <span>🎲</span>
-              <span>Gerar e salvar nova</span>
+              <span id="home-new-cw-label">Gerar nova cruzada</span>
             </button>
             <button onclick="openBankModal()" class="py-2.5 px-3.5 rounded-2xl text-xs font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink text-purple-800 dark:text-km-lav transition flex items-center justify-center gap-1.5">
               <span>☁️</span>
@@ -512,7 +512,7 @@
           <p id="puzzles-modal-sub" class="text-[10px] font-semibold text-purple-700/75 dark:text-km-lav/80"></p>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="closePuzzlesModal(); cwGenerateNewPuzzle();" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-pink text-white shadow-sm">🎲 Nova</button>
+          <button id="puzzles-new-btn" onclick="cwGenerateFromPuzzlesModal()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-pink text-white shadow-sm whitespace-nowrap">🎲 Nova</button>
           <button onclick="closePuzzlesModal()" aria-label="Fechar" class="w-8 h-8 rounded-xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-xs font-bold hover:border-km-pink">✕</button>
         </div>
       </div>
@@ -660,9 +660,9 @@
           <span id="bank-modal-sync-icon">🔄</span>
           <span>Atualizar banco online</span>
         </button>
-        <button onclick="closeBankModal(); switchScreen('crossword'); cwGenerateNewPuzzle();" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/30 transition flex items-center justify-center gap-1.5">
+        <button onclick="closeBankModal(); const tCat = (currentScreen === 'home' && state.activeCategoryId) ? state.activeCategoryId : getSelectedCategoryId(); switchScreen('crossword'); cwGenerateNewPuzzle(tCat);" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/30 transition flex items-center justify-center gap-1.5">
           <span>🎲</span>
-          <span>Gerar e salvar nova cruzada agora</span>
+          <span id="bank-new-cw-label">Gerar e salvar nova cruzada agora</span>
         </button>
       </div>
 
@@ -1366,6 +1366,12 @@
       document.getElementById('bank-meta-date').textContent = cwBank.updatedAt || '-';
       document.getElementById('bank-meta-saved').textContent = String(generatedPacks.length);
       document.getElementById('bank-meta-checked').textContent = (state.bankMeta && state.bankMeta.lastCheckedAt) || 'Ainda não verificada';
+      const bankThemeId = (currentScreen === 'home' && state.activeCategoryId && cwBank.categories.some(c => c.id === state.activeCategoryId))
+        ? state.activeCategoryId
+        : getSelectedCategoryId();
+      const activeCat = getCategoryObj(bankThemeId);
+      const bankNewLabel = document.getElementById('bank-new-cw-label');
+      if (bankNewLabel) bankNewLabel.textContent = `Gerar nova (${activeCat.shortName}) agora`;
       const urlInput = document.getElementById('bank-url-input');
       if (urlInput && document.activeElement !== urlInput) {
         urlInput.value = state.bankUrl || DEFAULT_BANK_URL;
@@ -1672,6 +1678,25 @@
       modal.classList.remove('flex');
     }
 
+    function getSelectedCategoryId() {
+      if (cw && cw.categoryId && cwBank.categories.some(c => c.id === cw.categoryId)) return cw.categoryId;
+      if (state.activeCategoryId && cwBank.categories.some(c => c.id === state.activeCategoryId)) return state.activeCategoryId;
+      return cwBank.categories[0].id;
+    }
+
+    function getCategoryObj(catId) {
+      return cwBank.categories.find(c => c.id === catId) || cwBank.categories[0];
+    }
+
+    function selectHomeTheme(catId) {
+      if (!cwBank.categories.some(c => c.id === catId)) return;
+      state.activeCategoryId = catId;
+      saveState();
+      renderHome();
+      const cat = getCategoryObj(catId);
+      showToast(`${cat.emoji} Tema selecionado: ${cat.shortName}`);
+    }
+
     // ==================== TELA 1: INÍCIO & LEMBRETES AUTOMÁTICOS ====================
     function renderHome() {
       const h = new Date().getHours();
@@ -1688,13 +1713,26 @@
       document.getElementById('home-cw-subtitle').textContent =
         `${cwBank.packs.length} prontas + gerador infinito${savedCountText} (${cwBank.words.length} conceitos).`;
 
-      document.getElementById('home-cw-pills').innerHTML = cwBank.categories.map((cat, idx) => `
-        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${
-          idx % 2 === 0
-            ? 'bg-km-lav/15 text-purple-700 dark:text-km-lav'
-            : 'bg-km-pink/15 text-km-pinkDark dark:text-km-pink'
-        }">${escapeHtml(cat.emoji)} ${escapeHtml(cat.name)}</span>
-      `).join('');
+      const selectedCatId = (state.activeCategoryId && cwBank.categories.some(c => c.id === state.activeCategoryId))
+        ? state.activeCategoryId
+        : getSelectedCategoryId();
+      const selectedCat = getCategoryObj(selectedCatId);
+
+      document.getElementById('home-cw-pills').innerHTML = cwBank.categories.map((cat, idx) => {
+        const isSel = cat.id === selectedCatId;
+        return `
+          <button type="button" onclick="event.stopPropagation(); selectHomeTheme('${escapeHtml(cat.id)}')" class="text-[10px] font-bold px-2.5 py-1 rounded-full transition ${
+            isSel
+              ? 'bg-km-pink text-white ring-2 ring-km-pink/35 shadow-sm'
+              : idx % 2 === 0
+              ? 'bg-km-lav/15 text-purple-700 dark:text-km-lav hover:bg-km-lav/30'
+              : 'bg-km-pink/15 text-km-pinkDark dark:text-km-pink hover:bg-km-pink/25'
+          }">${escapeHtml(cat.emoji)} ${escapeHtml(cat.name)}</button>
+        `;
+      }).join('');
+
+      const homeNewLabel = document.getElementById('home-new-cw-label');
+      if (homeNewLabel) homeNewLabel.textContent = `Gerar nova (${selectedCat.shortName})`;
 
       const resumeBtn = document.getElementById('home-resume-btn');
       if (cw.pack && !cw.won) {
@@ -1726,7 +1764,10 @@
     }
 
     function quickNewCrosswordFromHome() {
-      cwGenerateNewPuzzle();
+      const catId = (state.activeCategoryId && cwBank.categories.some(c => c.id === state.activeCategoryId))
+        ? state.activeCategoryId
+        : getSelectedCategoryId();
+      cwGenerateNewPuzzle(catId);
       switchScreen('crossword');
     }
 
@@ -2301,7 +2342,10 @@
     }
 
     function cwGenerateNewPuzzle(targetCategoryId) {
-      const catId = targetCategoryId || cw.categoryId || state.activeCategoryId || cwBank.categories[0].id;
+      const validTarget = targetCategoryId && targetCategoryId !== 'all' && cwBank.categories.some(c => c.id === targetCategoryId)
+        ? targetCategoryId
+        : null;
+      const catId = validTarget || getSelectedCategoryId();
       const puzzle = cwBuildDynamicPuzzle(catId);
       if (!puzzle) {
         const fallback = cwBank.packs.find(p => p.categoryId === catId) || cwBank.packs[0];
@@ -2310,8 +2354,17 @@
         return;
       }
       cwHydratePuzzle(puzzle, 'generated', null);
-      const freshMsg = puzzle.freshCount > 0 ? ` (${puzzle.freshCount} inéditas!)` : '';
-      showToast(`💾 Salva! Nova cruzada criada${freshMsg}`);
+      const cat = getCategoryObj(catId);
+      const freshMsg = puzzle.freshCount > 0 ? ` • ${puzzle.freshCount} inéditas` : '';
+      showToast(`💾 ${cat.shortName}: nova cruzada salva${freshMsg}!`);
+    }
+
+    function cwGenerateFromPuzzlesModal() {
+      const catId = (puzzlesModalCatId && puzzlesModalCatId !== 'all' && cwBank.categories.some(c => c.id === puzzlesModalCatId))
+        ? puzzlesModalCatId
+        : getSelectedCategoryId();
+      closePuzzlesModal();
+      cwGenerateNewPuzzle(catId);
     }
 
     function cwPlayNext() {
@@ -2672,8 +2725,11 @@
       const pack = cw.pack;
 
       // Cabeçalho compacto da cruzada ativa
+      const curCat = getCategoryObj(cw.categoryId);
       document.getElementById('cw-board-icon').textContent = cw.mode === 'generated' ? '🎲' : '📌';
       document.getElementById('cw-board-label').textContent = pack.name;
+      const cwNewBtn = document.getElementById('cw-new-btn');
+      if (cwNewBtn) cwNewBtn.title = `Gerar e salvar nova cruzada no tema ${curCat.name}`;
       const savedBadge = document.getElementById('cw-saved-count-badge');
       if (generatedPacks.length > 0) {
         savedBadge.textContent = `💾 ${generatedPacks.length}`;
@@ -2763,6 +2819,16 @@
 
     // ==================== GAVETAS (MINHAS CRUZADAS & TODAS AS DICAS) ====================
     function renderPuzzlesModal() {
+      const targetCatId = (puzzlesModalCatId && puzzlesModalCatId !== 'all' && cwBank.categories.some(c => c.id === puzzlesModalCatId))
+        ? puzzlesModalCatId
+        : getSelectedCategoryId();
+      const targetCat = getCategoryObj(targetCatId);
+      const puzzlesNewBtn = document.getElementById('puzzles-new-btn');
+      if (puzzlesNewBtn) {
+        puzzlesNewBtn.textContent = `🎲 Nova (${targetCat.shortName})`;
+        puzzlesNewBtn.title = `Gerar e salvar nova cruzada em ${targetCat.name}`;
+      }
+
       document.getElementById('puzzles-modal-sub').textContent =
         `Banco v${cwBank.bankVersion} • ${cwBank.words.length} conceitos • ${generatedPacks.length} gerada(s) salva(s)`;
 
