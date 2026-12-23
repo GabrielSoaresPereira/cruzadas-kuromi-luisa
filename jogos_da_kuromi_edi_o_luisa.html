@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jogos da Kuromi — Edição Luisa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fredoka"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            km: {
+              bg: '#140E1F',
+              card: '#211733',
+              border: '#3A2B54',
+              pink: '#FF6EB8',
+              pinkDark: '#E11D74',
+              lav: '#C4A3FF',
+              lightBg: '#FAF6FC',
+              lightCard: '#FFFFFF',
+              lightBorder: '#E9DDF5',
+              ink: '#231633',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ==================== ANIMAÇÕES KUROMI & CELEBRAÇÃO ==================== */
+    @keyframes kuroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes kuroPop {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.09) translateY(-8px); }
+      70% { transform: scale(0.97); }
+    }
+    @keyframes kuroBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(-20px) translateX(0) rotate(0deg) scale(0.85); }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(105vh) translateX(var(--drift)) rotate(var(--spin)) scale(1.1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-float { animation: kuroFloat 3.4s ease-in-out infinite; }
+    .anim-pop { animation: kuroPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .kuro-eye { transform-box: fill-box; transform-origin: center; animation: kuroBlink 4.2s infinite; }
+    .screen-enter { animation: fadeUp 0.22s ease-out; }
+
+    /* ==================== ESTILOS DAS PALAVRAS CRUZADAS ==================== */
+    .cw-grid {
+      display: grid;
+      gap: 2.5px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cw-cell {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: clamp(11px, 3.1vw, 16px);
+      text-transform: uppercase;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cw-cell-black {
+      background: rgba(58, 43, 84, 0.22);
+      pointer-events: none;
+    }
+    .dark .cw-cell-black {
+      background: rgba(14, 9, 24, 0.72);
+    }
+    .cw-cell-open {
+      background: #FAF6FC;
+      border: 1.5px solid #DFD0EE;
+      color: #231633;
+      cursor: pointer;
+    }
+    .dark .cw-cell-open {
+      background: #271B3D;
+      border-color: #463466;
+      color: #F5ECFF;
+    }
+    .cw-cell-word {
+      background: rgba(196, 163, 255, 0.28) !important;
+      border-color: #C4A3FF !important;
+    }
+    .cw-cell-active {
+      background: #FF6EB8 !important;
+      border-color: #FF6EB8 !important;
+      color: #FFFFFF !important;
+      transform: scale(1.05);
+      z-index: 5;
+    }
+    .cw-cell-solved {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: rgba(16, 185, 129, 0.6) !important;
+      color: #065F46 !important;
+    }
+    .dark .cw-cell-solved {
+      color: #6EE7B7 !important;
+    }
+    .cw-cell-active.cw-cell-solved {
+      background: #FF6EB8 !important;
+      color: #FFFFFF !important;
+    }
+    .cw-cell-wrong {
+      background: rgba(244, 63, 94, 0.28) !important;
+      border-color: #F43F5E !important;
+    }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 2.5px;
+      font-size: clamp(7px, 1.7vw, 9px);
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .cw-key {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .cw-key:active { transform: scale(0.93); }
+  </style>
+</head>
+<body class="bg-km-lightBg text-km-ink dark:bg-km-bg dark:text-purple-50 font-sans min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Camada de Confete Kuromi -->
+  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[80] overflow-hidden"></div>
+
+  <!-- Banner Simulado de Teste de Notificação da Kuromi -->
+  <div id="notif-test-banner" onclick="hideNotifTestBanner()" class="fixed top-3 left-1/2 -translate-x-1/2 -translate-y-40 opacity-0 pointer-events-none z-[90] w-[92%] max-w-sm bg-[#211733] text-white border-2 border-km-pink rounded-2xl p-3 shadow-2xl flex items-center gap-3 cursor-pointer transition-all duration-300">
+    <div id="notif-test-kuromi" class="w-11 h-11 shrink-0 rounded-xl bg-km-bg border border-km-pink/50 p-0.5"></div>
+    <div class="min-w-0 flex-1 leading-snug">
+      <div class="flex items-center justify-between gap-2">
+        <p id="notif-test-title" class="text-xs font-bold text-km-pink truncate"></p>
+        <span class="text-[10px] text-purple-300/70 shrink-0">agora</span>
+      </div>
+      <p id="notif-test-body" class="text-[11px] text-purple-100/90 mt-0.5"></p>
+    </div>
+  </div>
+
+  <!-- ==================== CABEÇALHO COMPACTO ==================== -->
+  <header class="sticky top-0 z-40 bg-km-lightBg/95 dark:bg-km-bg/95 backdrop-blur border-b border-km-lightBorder dark:border-km-border">
+    <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchScreen('home')">
+        <div id="header-kuromi" class="w-9 h-9 shrink-0 rounded-xl bg-km-card border border-km-pink/50 flex items-center justify-center overflow-hidden shadow-sm"></div>
+        <div class="leading-tight truncate">
+          <h1 class="font-display text-base font-bold tracking-tight text-km-ink dark:text-white truncate">Cruzadas da Kuromi</h1>
+          <p class="text-[10px] font-semibold text-km-pinkDark dark:text-km-pink">Edição Luisa 🖤</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Botãozinho com o símbolo da notificação (Ativar / Silenciar) -->
+        <button id="notif-mute-btn" onclick="toggleMuteNotifications()" title="Lembretes automáticos (9h, 11h, 13h, 15h e 17h)" class="relative w-9 h-9 rounded-xl text-sm bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/60 transition flex items-center justify-center shadow-sm">
+          <span id="notif-mute-icon">🔔</span>
+          <span id="notif-active-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-km-pink"></span>
+        </button>
+
+        <!-- Botão para testar a notificação -->
+        <button id="notif-test-btn" onclick="testStudyNotification()" title="Testar notificação da Kuromi agora" class="px-2.5 h-9 rounded-xl text-xs font-bold bg-km-pink/15 text-km-pinkDark dark:text-km-pink border border-km-pink/40 hover:bg-km-pink hover:text-white transition flex items-center gap-1 shadow-sm">
+          <span>🧪</span>
+          <span>Testar</span>
+        </button>
+
+        <!-- Alternar Tema -->
+        <button id="theme-toggle" title="Alternar Kuromi Midnight / Lavanda Suave" class="px-2.5 h-9 rounded-xl text-xs font-semibold bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/60 transition flex items-center gap-1.5 shadow-sm">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Midnight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-3 sm:px-4 pt-4 pb-24">
+
+    <!-- ==================== TELA 1: INÍCIO & LEMBRETE DA LUISA ==================== -->
+    <section id="screen-home" class="app-screen space-y-5">
+      <!-- Saudação + Kuromi Animada -->
+      <div class="rounded-3xl bg-gradient-to-br from-[#2A1845] via-[#211733] to-[#3A1642] text-white p-5 shadow-lg border border-km-pink/35 relative overflow-hidden">
+        <div class="flex items-center gap-4">
+          <button id="home-kuromi-btn" onclick="pokeHomeKuromi()" title="Clique na Kuromi!" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 anim-float focus:outline-none cursor-pointer">
+            <div id="home-kuromi-svg" class="w-full h-full drop-shadow-md"></div>
+          </button>
+          <div class="space-y-1.5 min-w-0">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-km-pink/25 text-pink-200 border border-km-pink/40">Cantinho da Luisa</span>
+            <h2 id="home-greeting" class="font-display text-xl sm:text-2xl font-bold leading-tight">Olá, Luisa 🖤</h2>
+            <p id="home-kuromi-quote" class="text-xs sm:text-sm text-purple-100/90 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="mt-3 flex justify-end">
+          <button onclick="pokeHomeKuromi()" class="text-[11px] font-semibold text-km-pink hover:text-pink-300 transition">
+            ✨ Outra frase da Kuromi
+          </button>
+        </div>
+      </div>
+
+      <!-- Card: Lembrete de Estudo da Luisa -->
+      <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-3xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📖</span>
+            <h3 class="font-display text-base font-bold">Lembrete de Estudo da Luisa</h3>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-km-lav/20 text-purple-700 dark:text-km-lav">
+            🔥 <span id="study-count">0</span> dias
+          </span>
+        </div>
+
+        <!-- Meta Editável com 1 Toque -->
+        <div id="goal-view-box" onclick="startEditGoal()" class="cursor-pointer group p-3.5 rounded-2xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink/60 transition flex items-start justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink">Leitura / Meta Atual (toque para editar)</p>
+            <p id="study-goal-text" class="text-sm font-semibold leading-snug"></p>
+          </div>
+          <span class="text-xs text-purple-400 group-hover:text-km-pink shrink-0 mt-1">✏️</span>
+        </div>
+
+        <form id="goal-edit-form" class="hidden space-y-2.5">
+          <input id="study-goal-input" type="text" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-km-lightBg dark:bg-km-bg border border-km-pink focus:outline-none" />
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="cancelEditGoal()" class="px-3 py-1.5 rounded-xl text-xs font-medium text-purple-500">Cancelar</button>
+            <button type="submit" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-km-pink text-white">Salvar meta</button>
+          </div>
+        </form>
+
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <p id="study-today-status" class="text-xs text-purple-600/80 dark:text-km-lav/80"></p>
+          <button id="btn-studied-today" onclick="markStudiedToday()" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-md shadow-km-pink/25 transition active:scale-95">
+            ✨ Já estudei hoje!
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Principal: Palavras Cruzadas Psicanalíticas -->
+      <div class="space-y-3">
+        <h3 class="font-display text-base font-bold px-1">Estudo passivo brincando</h3>
+        <button onclick="switchScreen('crossword')" class="w-full text-left group bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/70 rounded-3xl p-5 shadow-sm transition active:scale-[0.99] space-y-3.5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-km-pink/15 text-2xl flex items-center justify-center shrink-0">✏️</div>
+              <div>
+                <h4 class="font-display text-lg font-bold group-hover:text-km-pink transition">Palavras Cruzadas de Psicanálise</h4>
+                <p class="text-xs text-purple-700/70 dark:text-km-lav/80 mt-0.5 leading-relaxed">4 cruzadas temáticas com notas da Kuromi a cada conceito resolvido.</p>
+              </div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-purple-700 dark:text-km-lav">
+              🏆 <span id="home-cw-wins">0</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-lav/15 text-purple-700 dark:text-km-lav">Freud: Base &amp; Tópicas</span>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-pink/15 text-km-pinkDark dark:text-km-pink">Estruturas &amp; Casos</span>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-lav/15 text-purple-700 dark:text-km-lav">Técnica Clínica</span>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-km-pink/15 text-km-pinkDark dark:text-km-pink">Ferenczi &amp; Winnicott</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 2: PALAVRAS CRUZADAS PSICANALÍTICAS ==================== -->
+    <section id="screen-crossword" class="app-screen hidden space-y-3.5">
+      <!-- Seletor de Pacotes Temáticos -->
+      <div class="flex gap-2 overflow-x-auto pb-1" id="cw-pack-tabs"></div>
+
+      <!-- Barra de Progresso e Ações -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl px-3.5 py-2.5 shadow-sm">
+        <span class="text-xs font-bold text-km-pinkDark dark:text-km-pink">
+          Resolvidas: <span id="cw-solved-count">0</span>/<span id="cw-total-count">0</span>
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="cwRevealLetter()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/30 transition">💡 Letra</button>
+          <button onclick="cwCheckBoard()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-pink/15 text-km-pinkDark dark:text-km-pink hover:bg-km-pink/25 transition">✓ Conferir</button>
+          <button onclick="cwResetPuzzle()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition">🔄 Limpar</button>
+        </div>
+      </div>
+
+      <!-- Banner da Dica Ativa -->
+      <div class="rounded-2xl bg-gradient-to-r from-[#2A1845] to-[#361B4A] text-white border border-km-pink/45 p-3 shadow-sm flex items-center gap-2">
+        <button onclick="cwCycleWord(-1)" aria-label="Dica anterior" class="w-8 h-8 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm flex items-center justify-center transition">‹</button>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span id="cw-clue-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-km-pink text-white">1H</span>
+            <span id="cw-clue-len" class="text-[10px] text-purple-200/80 font-semibold"></span>
+          </div>
+          <p id="cw-active-clue" class="text-xs sm:text-sm font-medium leading-snug"></p>
+        </div>
+        <button onclick="cwCycleWord(1)" aria-label="Próxima dica" class="w-8 h-8 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm flex items-center justify-center transition">›</button>
+      </div>
+
+      <!-- Mini-Nota de Estudo Passivo da Kuromi (ao acertar palavra) -->
+      <div id="cw-note-banner" class="hidden rounded-2xl bg-emerald-500/15 dark:bg-emerald-500/15 border border-emerald-500/40 p-3 shadow-sm flex items-center gap-3">
+        <div id="cw-banner-kuromi" class="w-11 h-11 shrink-0"></div>
+        <p id="cw-note-text" class="text-xs leading-relaxed text-emerald-950 dark:text-emerald-100 font-medium"></p>
+      </div>
+
+      <!-- Grade das Palavras Cruzadas -->
+      <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-2 sm:p-3 shadow-sm">
+        <div id="cw-grid" class="cw-grid mx-auto max-w-[440px]"></div>
+      </div>
+
+      <!-- Teclado Compacto Mobile -->
+      <div id="cw-keyboard" class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-2 shadow-sm space-y-1.5"></div>
+
+      <!-- Lista Completa de Dicas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-3.5 shadow-sm space-y-2">
+          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink">→ Horizontais</h4>
+          <div id="cw-clues-h" class="space-y-1.5 text-xs"></div>
+        </div>
+        <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-3.5 shadow-sm space-y-2">
+          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-km-lav">↓ Verticais</h4>
+          <div id="cw-clues-v" class="space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BARRA DE NAVEGAÇÃO INFERIOR FIXA ==================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-km-card/95 backdrop-blur border-t border-km-lightBorder dark:border-km-border">
+    <div class="max-w-xl mx-auto grid grid-cols-2 h-16 px-2">
+      <button data-screen="home" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition">
+        <span class="text-lg">🏠</span>
+        <span>Início</span>
+      </button>
+      <button data-screen="crossword" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition">
+        <span class="text-lg">✏️</span>
+        <span>Cruzadas</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL COMEMORATIVO DE VITÓRIA ==================== -->
+  <div id="modal-victory" class="fixed inset-0 z-[70] hidden items-center justify-center bg-km-bg/80 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-km-card border-2 border-km-pink rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+      <div id="vic-kuromi" class="w-24 h-24 mx-auto anim-float"></div>
+      <div class="space-y-1">
+        <h3 id="vic-title" class="font-display text-2xl font-bold text-km-pinkDark dark:text-km-pink">Parabéns, Luisa! 🖤</h3>
+        <p id="vic-subtitle" class="text-xs sm:text-sm text-purple-700/80 dark:text-km-lav/90"></p>
+      </div>
+      <!-- Lembrete Carinhoso de Estudo -->
+      <div class="p-3.5 rounded-2xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-left space-y-1">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink">📖 Lembrete da Kuromi</p>
+        <p class="text-xs text-purple-800/85 dark:text-purple-100/90">Agora que você relaxou, que tal dar uma espiadinha na sua meta?</p>
+        <p id="vic-study-goal" class="text-xs font-bold text-km-ink dark:text-white pt-0.5"></p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeVictoryModal(); switchScreen('home');" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border">Ir pro Início</button>
+        <button id="vic-play-again" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm">Jogar de novo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-[75] flex flex-col gap-2 w-[90%] max-w-xs pointer-events-none"></div>
+
+  <script>
+    // ==================== SVGs ANIMADOS DA KUROMI (4 EXPRESSÕES) ====================
+    function getKuromiSVG(mood = 'normal') {
+      const eyes = mood === 'happy'
+        ? `<path d="M40 62 Q45 55 50 62" fill="none" stroke="#1E152A" stroke-width="3" stroke-linecap="round"/>
+           <path d="M70 62 Q75 55 80 62" fill="none" stroke="#1E152A" stroke-width="3" stroke-linecap="round"/>
+           <ellipse cx="37" cy="68" rx="5.5" ry="3" fill="#FF6EB8" opacity="0.7"/>
+           <ellipse cx="83" cy="68" rx="5.5" ry="3" fill="#FF6EB8" opacity="0.7"/>`
+        : mood === 'celebrate'
+        ? `<path d="M39 61 Q45 53 51 61" fill="none" stroke="#1E152A" stroke-width="3.2" stroke-linecap="round"/>
+           <path d="M69 61 Q75 53 81 61" fill="none" stroke="#1E152A" stroke-width="3.2" stroke-linecap="round"/>
+           <ellipse cx="36" cy="68" rx="6" ry="3.2" fill="#FF6EB8" opacity="0.8"/>
+           <ellipse cx="84" cy="68" rx="6" ry="3.2" fill="#FF6EB8" opacity="0.8"/>`
+        : mood === 'thinking'
+        ? `<ellipse class="kuro-eye" cx="45" cy="61" rx="4.2" ry="5.4" fill="#1E152A"/>
+           <circle cx="46.5" cy="59" r="1.4" fill="#FFF"/>
+           <ellipse class="kuro-eye" cx="75" cy="61" rx="4.2" ry="5.4" fill="#1E152A"/>
+           <circle cx="76.5" cy="59" r="1.4" fill="#FFF"/>
+           <path d="M38 54 L50 56" stroke="#1E152A" stroke-width="2" stroke-linecap="round"/>
+           <path d="M69 55 Q75 51 81 55" fill="none" stroke="#1E152A" stroke-width="2" stroke-linecap="round"/>`
+        : `<ellipse class="kuro-eye" cx="45" cy="62" rx="4.4" ry="5.6" fill="#1E152A"/>
+           <circle cx="46.4" cy="60" r="1.5" fill="#FFF"/>
+           <ellipse class="kuro-eye" cx="75" cy="62" rx="4.4" ry="5.6" fill="#1E152A"/>
+           <circle cx="76.4" cy="60" r="1.5" fill="#FFF"/>
+           <path d="M38 56 L49 58.5" stroke="#1E152A" stroke-width="2.2" stroke-linecap="round"/>
+           <path d="M82 56 L71 58.5" stroke="#1E152A" stroke-width="2.2" stroke-linecap="round"/>`;
+
+      const mouth = mood === 'celebrate'
+        ? `<path d="M52 70 Q60 80 68 70 Z" fill="#FF6EB8" stroke="#1E152A" stroke-width="2"/>`
+        : mood === 'thinking'
+        ? `<circle cx="60" cy="73" r="2.6" fill="#1E152A"/>`
+        : mood === 'happy'
+        ? `<path d="M54 71 Q60 77 66 71" fill="none" stroke="#1E152A" stroke-width="2.5" stroke-linecap="round"/>`
+        : `<path d="M55 72 Q60 76 65 71" fill="none" stroke="#1E152A" stroke-width="2.3" stroke-linecap="round"/>`;
+
+      const sparkles = mood === 'celebrate'
+        ? `<path d="M14 34 L17 27 L20 34 L27 37 L20 40 L17 47 L14 40 L7 37 Z" fill="#FF6EB8"/>
+           <path d="M102 28 L104 22 L106 28 L112 30 L106 32 L104 38 L102 32 L96 30 Z" fill="#C4A3FF"/>
+           <text x="8" y="88" font-size="14">✨</text><text x="98" y="88" font-size="14">🎀</text>`
+        : mood === 'thinking'
+        ? `<text x="96" y="34" font-size="22" font-weight="bold" fill="#FF6EB8">?</text>`
+        : '';
+
+      return `
+        <svg viewBox="0 0 120 112" class="w-full h-full" aria-label="Kuromi ${mood}">
+          <path d="M36 42 Q22 14 14 20 Q12 34 26 52 Z" fill="#1A1226"/>
+          <circle cx="14" cy="20" r="6.5" fill="#FF6EB8" stroke="#1A1226" stroke-width="1.5"/>
+          <path d="M84 42 Q98 14 106 20 Q108 34 94 52 Z" fill="#1A1226"/>
+          <circle cx="106" cy="20" r="6.5" fill="#FF6EB8" stroke="#1A1226" stroke-width="1.5"/>
+          <ellipse cx="60" cy="60" rx="37" ry="31" fill="#1A1226"/>
+          <path d="M31 85 L41 98 L51 87 L60 99 L69 87 L79 98 L89 85 Z" fill="#C4A3FF" stroke="#1A1226" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="41" cy="98" r="3.2" fill="#FF6EB8"/>
+          <circle cx="60" cy="99" r="3.2" fill="#FF6EB8"/>
+          <circle cx="79" cy="98" r="3.2" fill="#FF6EB8"/>
+          <ellipse cx="60" cy="65" rx="28" ry="22" fill="#FFFFFF"/>
+          <g transform="translate(60, 40)">
+            <ellipse cx="0" cy="-1" rx="7.5" ry="6" fill="#FF6EB8"/>
+            <rect x="-4.5" y="3" width="9" height="4" rx="1.5" fill="#FF6EB8"/>
+            <circle cx="-2.8" cy="-1" r="1.6" fill="#1A1226"/>
+            <circle cx="2.8" cy="-1" r="1.6" fill="#1A1226"/>
+          </g>
+          ${eyes}
+          <ellipse cx="60" cy="66.5" rx="2.6" ry="1.8" fill="#FF6EB8"/>
+          ${mouth}
+          ${sparkles}
+        </svg>
+      `;
+    }
+
+    // ==================== ESTADO GLOBAL & LOCALSTORAGE ====================
+    const STORE_KEY = 'jogos_kuromi_luisa_v1';
+    const ANDROID_CHANNEL_ID = 'kuromi_luisa';
+
+    const KUROMI_QUOTES = [
+      'Ei, Luisa! Resolve umas Palavras Cruzadas pra relaxar, mas não vai recalcar Freud hoje, hein? 🖤',
+      'Winnicott mandou dizer, Luisa: brincar faz parte — depois bora ler umas pagininhas! 💜',
+      'Só mais uma Palavra Cruzada e depois 10 minutinhos de leitura, combinado, Luisa? 🎀',
+      'Ferenczi aprova essa pausa gentil! Cada palavra resolvida revisa um conceito sem esforço ☕',
+      'Luisa, descansar também é cuidar do aparelho psíquico! Mas sem esquecer sua meta de hoje 💀✨',
+      'Que tal resolver umas Palavras Cruzadas de Psicanálise pra aquecer a mente antes de ler? ✏️💜'
+    ];
+
+    const AUTO_REMINDER_SLOTS = [
+      { id: 901, hour: 9, title: 'Bom dia, Luisa! 🖤', body: 'A Kuromi passou às 9h pra lembrar da sua leitura de Psicanálise hoje!' },
+      { id: 902, hour: 11, title: 'Oi, Luisa! Pausinha das 11h ☕', body: 'Que tal 10 minutinhos de Freud ou Winnicott antes do almoço?' },
+      { id: 903, hour: 13, title: 'Chamada das 13h da Kuromi 🎀', body: 'Luisa, não vai recalcar sua meta de estudo hoje, né? Um pouquinho já conta!' },
+      { id: 904, hour: 15, title: 'Café das 15h com a Kuromi 💜', body: 'Ambiente facilitador ativado, Luisa: bora avançar umas pagininhas no Zotero?' },
+      { id: 905, hour: 17, title: 'Reta final das 17h, Luisa! ✨', body: 'Último lembrete carinhoso do dia pra fechar sua meta de Psicanálise!' }
+    ];
+
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function defaultState() {
+      return {
+        theme: 'dark',
+        studyGoal: 'Ler 10 páginas no Zotero hoje',
+        studyDays: [],
+        crosswordWins: 0,
+        notificationsMuted: false,
+        firedReminders: {},
+        completedPacks: []
+      };
+    }
+
+    let state = loadState();
+    let currentScreen = 'home';
+    let homeQuoteIdx = 0;
+    let reminderIntervalId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return { ...defaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        console.error('Erro ao carregar dados:', e);
+      }
+      return defaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Erro ao salvar dados:', e);
+      }
+    }
+
+    // ==================== TEMA, NAVEGAÇÃO, TOAST & CONFETE ====================
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').textContent = isDark ? '🌙' : '🌸';
+      document.getElementById('theme-label').textContent = isDark ? 'Midnight' : 'Lavanda';
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    function switchScreen(screenId) {
+      currentScreen = screenId;
+      document.querySelectorAll('.app-screen').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`screen-${screenId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('screen-enter');
+        void target.offsetWidth;
+        target.classList.add('screen-enter');
+      }
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.screen === screenId;
+        btn.classList.toggle('text-km-pinkDark', active);
+        btn.classList.toggle('dark:text-km-pink', active);
+        btn.classList.toggle('text-purple-500/70', !active);
+        btn.classList.toggle('dark:text-purple-300/60', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchScreen(btn.dataset.screen));
+    });
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'bg-[#211733] text-white border border-km-pink/60 px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold text-center screen-enter';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 2800);
+    }
+
+    function fireConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      const items = ['💀', '🖤', '💜', '🎀', '✨', '🌸'];
+      for (let i = 0; i < 24; i++) {
+        const span = document.createElement('span');
+        span.textContent = items[i % items.length];
+        span.className = 'absolute top-0 text-base';
+        span.style.left = `${Math.random() * 96}%`;
+        span.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
+        span.style.setProperty('--spin', `${(Math.random() - 0.5) * 520}deg`);
+        span.style.animation = `confettiFall ${1.8 + Math.random() * 1.2}s ease-in ${Math.random() * 0.35}s forwards`;
+        layer.appendChild(span);
+        setTimeout(() => span.remove(), 3400);
+      }
+    }
+
+    function openVictoryModal(title, subtitle, onPlayAgain) {
+      document.getElementById('vic-kuromi').innerHTML = getKuromiSVG('celebrate');
+      document.getElementById('vic-title').textContent = title;
+      document.getElementById('vic-subtitle').textContent = subtitle;
+      document.getElementById('vic-study-goal').textContent = state.studyGoal;
+      const playBtn = document.getElementById('vic-play-again');
+      playBtn.onclick = () => {
+        closeVictoryModal();
+        if (typeof onPlayAgain === 'function') onPlayAgain();
+      };
+      const modal = document.getElementById('modal-victory');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      fireConfetti();
+    }
+
+    function closeVictoryModal() {
+      const modal = document.getElementById('modal-victory');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== TELA 1: INÍCIO & LEMBRETES AUTOMÁTICOS ====================
+    function renderHome() {
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'Bom dia, Luisa 🖤' : h < 18 ? 'Boa tarde, Luisa 🖤' : 'Boa noite, Luisa 🖤';
+      document.getElementById('home-greeting').textContent = greet;
+      document.getElementById('home-kuromi-quote').textContent = KUROMI_QUOTES[homeQuoteIdx];
+
+      document.getElementById('study-goal-text').textContent = state.studyGoal;
+      document.getElementById('study-count').textContent = state.studyDays.length;
+      document.getElementById('home-cw-wins').textContent = state.crosswordWins || 0;
+
+      const todayDone = state.studyDays.includes(getTodayStr());
+      const btnStudy = document.getElementById('btn-studied-today');
+      const statusEl = document.getElementById('study-today-status');
+      if (todayDone) {
+        statusEl.textContent = '✓ Meta de hoje concluída! Lembretes pausados até amanhã 💜';
+        btnStudy.textContent = '✓ Estudei hoje!';
+        btnStudy.classList.add('opacity-75');
+      } else {
+        statusEl.textContent = 'Ainda dá tempo de avançar um pouquinho hoje!';
+        btnStudy.textContent = '✨ Já estudei hoje!';
+        btnStudy.classList.remove('opacity-75');
+      }
+
+      renderNotifHeaderBtn();
+    }
+
+    function renderNotifHeaderBtn() {
+      const muted = Boolean(state.notificationsMuted);
+      const btn = document.getElementById('notif-mute-btn');
+      const icon = document.getElementById('notif-mute-icon');
+      const dot = document.getElementById('notif-active-dot');
+      if (!btn || !icon || !dot) return;
+      icon.textContent = muted ? '🔕' : '🔔';
+      dot.classList.toggle('hidden', muted);
+      btn.title = muted
+        ? 'Notificações silenciadas (toque para reativar)'
+        : 'Lembretes automáticos ativos (9h, 11h, 13h, 15h e 17h) — toque para silenciar';
+    }
+
+    function pokeHomeKuromi() {
+      const btn = document.getElementById('home-kuromi-btn');
+      btn.classList.remove('anim-pop');
+      void btn.offsetWidth;
+      btn.classList.add('anim-pop');
+      homeQuoteIdx = (homeQuoteIdx + 1) % KUROMI_QUOTES.length;
+      document.getElementById('home-kuromi-quote').textContent = KUROMI_QUOTES[homeQuoteIdx];
+      document.getElementById('home-kuromi-svg').innerHTML = getKuromiSVG('happy');
+      setTimeout(() => {
+        document.getElementById('home-kuromi-svg').innerHTML = getKuromiSVG('normal');
+      }, 1500);
+    }
+
+    function startEditGoal() {
+      document.getElementById('goal-view-box').classList.add('hidden');
+      document.getElementById('goal-edit-form').classList.remove('hidden');
+      const input = document.getElementById('study-goal-input');
+      input.value = state.studyGoal;
+      input.focus();
+    }
+
+    function cancelEditGoal() {
+      document.getElementById('goal-edit-form').classList.add('hidden');
+      document.getElementById('goal-view-box').classList.remove('hidden');
+    }
+
+    document.getElementById('goal-edit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('study-goal-input').value.trim();
+      if (!val) return;
+      state.studyGoal = val;
+      saveState();
+      cancelEditGoal();
+      renderHome();
+      syncNativeAutoReminders(false);
+      showToast('Meta de estudo atualizada! 💜');
+    });
+
+    function markStudiedToday() {
+      const today = getTodayStr();
+      if (state.studyDays.includes(today)) {
+        showToast('Você já marcou o estudo de hoje, Luisa! 🖤');
+        return;
+      }
+      state.studyDays.push(today);
+      saveState();
+      renderHome();
+      syncNativeAutoReminders(false);
+      fireConfetti();
+      document.getElementById('home-kuromi-svg').innerHTML = getKuromiSVG('celebrate');
+      showToast('Arrasou, Luisa! Lembretes pausados pelo resto do dia 💜✨');
+      setTimeout(() => {
+        document.getElementById('home-kuromi-svg').innerHTML = getKuromiSVG('normal');
+      }, 2800);
+    }
+
+    function toggleMuteNotifications() {
+      state.notificationsMuted = !state.notificationsMuted;
+      saveState();
+      renderNotifHeaderBtn();
+      syncNativeAutoReminders(false);
+      showToast(state.notificationsMuted ? 'Notificações silenciadas 🔕' : 'Lembretes automáticos ativos (9h às 17h) 🔔');
+    }
+
+    let testNotifIdx = 0;
+    let testBannerTimer = null;
+
+    function showNotifTestBanner(title, body) {
+      const banner = document.getElementById('notif-test-banner');
+      document.getElementById('notif-test-title').textContent = title;
+      document.getElementById('notif-test-body').textContent = body;
+      banner.classList.remove('-translate-y-40', 'opacity-0', 'pointer-events-none');
+      banner.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      clearTimeout(testBannerTimer);
+      testBannerTimer = setTimeout(hideNotifTestBanner, 4800);
+    }
+
+    function hideNotifTestBanner() {
+      const banner = document.getElementById('notif-test-banner');
+      banner.classList.add('-translate-y-40', 'opacity-0', 'pointer-events-none');
+      banner.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+    }
+
+    function getCapacitorPlugins() {
+      try {
+        const cap = window.Capacitor;
+        if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
+          return {
+            LocalNotifications: cap.Plugins && cap.Plugins.LocalNotifications,
+            App: cap.Plugins && cap.Plugins.App
+          };
+        }
+      } catch (e) {}
+      return { LocalNotifications: null, App: null };
+    }
+
+    async function ensureAndroidChannel(LocalNotifications) {
+      if (!LocalNotifications || !LocalNotifications.createChannel) return;
+      try {
+        await LocalNotifications.createChannel({
+          id: ANDROID_CHANNEL_ID,
+          name: 'Lembretes da Kuromi',
+          description: 'Lembretes carinhosos de Psicanálise para a Luisa',
+          importance: 4,
+          visibility: 1,
+          vibration: true
+        });
+      } catch (e) {}
+    }
+
+    async function testStudyNotification() {
+      const slot = AUTO_REMINDER_SLOTS[testNotifIdx % AUTO_REMINDER_SLOTS.length];
+      testNotifIdx++;
+      const bodyText = `${slot.body} (${state.studyGoal})`;
+
+      showNotifTestBanner(slot.title, bodyText);
+
+      const { LocalNotifications } = getCapacitorPlugins();
+      if (LocalNotifications) {
+        try {
+          await ensureAndroidChannel(LocalNotifications);
+          const perm = await LocalNotifications.requestPermissions();
+          if (perm && perm.display === 'granted') {
+            await LocalNotifications.schedule({
+              notifications: [{
+                id: 9999,
+                title: slot.title,
+                body: bodyText,
+                channelId: ANDROID_CHANNEL_ID,
+                smallIcon: 'ic_stat_kuromi',
+                largeIcon: 'kuromi_avatar',
+                iconColor: '#FF6EB8',
+                schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true }
+              }]
+            });
+            showToast('Notificação enviada para a barra do celular (3s)! 🔔');
+          } else {
+            showToast('Autorize as notificações do Android para receber o alerta!');
+          }
+        } catch (e) {
+          console.warn('Erro no teste nativo:', e);
+        }
+        return;
+      }
+
+      try {
+        if ('Notification' in window) {
+          if (Notification.permission === 'default') {
+            const p = await Notification.requestPermission();
+            if (p === 'granted') new Notification(slot.title, { body: bodyText });
+          } else if (Notification.permission === 'granted') {
+            new Notification(slot.title, { body: bodyText });
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function syncNativeAutoReminders(isAppActive = false) {
+      const { LocalNotifications } = getCapacitorPlugins();
+      if (!LocalNotifications) return;
+      try {
+        await ensureAndroidChannel(LocalNotifications);
+        const ids = AUTO_REMINDER_SLOTS.map(s => ({ id: s.id }));
+        await LocalNotifications.cancel({ notifications: ids });
+        if (state.notificationsMuted || isAppActive) return;
+
+        const perm = await LocalNotifications.requestPermissions();
+        if (perm && perm.display !== 'granted') return;
+
+        const studiedToday = state.studyDays.includes(getTodayStr());
+        const now = new Date();
+        const notifications = [];
+
+        AUTO_REMINDER_SLOTS.forEach(slot => {
+          const target = new Date();
+          target.setHours(slot.hour, 0, 0, 0);
+          if (studiedToday || target <= now) {
+            target.setDate(target.getDate() + 1);
+          }
+          notifications.push({
+            id: slot.id,
+            title: slot.title,
+            body: `${slot.body} Meta: ${state.studyGoal}`,
+            channelId: ANDROID_CHANNEL_ID,
+            smallIcon: 'ic_stat_kuromi',
+            largeIcon: 'kuromi_avatar',
+            iconColor: '#FF6EB8',
+            schedule: { at: target, repeats: true, every: 'day', allowWhileIdle: true }
+          });
+        });
+
+        if (notifications.length) {
+          await LocalNotifications.schedule({ notifications });
+        }
+      } catch (e) {
+        console.warn('Aviso ao agendar notificações nativas:', e);
+      }
+    }
+
+    function checkWebAutoReminders() {
+      if (state.notificationsMuted) return;
+      if (!document.hidden) return;
+      const today = getTodayStr();
+      if (state.studyDays.includes(today)) return;
+
+      const now = new Date();
+      const curHour = now.getHours();
+      const curMin = now.getMinutes();
+
+      AUTO_REMINDER_SLOTS.forEach(slot => {
+        const firedKey = `${today}-${slot.hour}`;
+        if (curHour === slot.hour && curMin <= 10 && !state.firedReminders[firedKey]) {
+          state.firedReminders[firedKey] = true;
+          saveState();
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification(slot.title, {
+                body: `${slot.body} (${state.studyGoal})`
+              });
+            }
+          } catch (e) {}
+        }
+      });
+    }
+
+    function initAutoReminders() {
+      if ('Notification' in window && Notification.permission === 'default' && !state.notificationsMuted) {
+        const askOnce = () => {
+          try { Notification.requestPermission(); } catch (e) {}
+          document.removeEventListener('click', askOnce);
+        };
+        document.addEventListener('click', askOnce, { once: true });
+      }
+
+      clearInterval(reminderIntervalId);
+      reminderIntervalId = setInterval(checkWebAutoReminders, 60000);
+
+      const { App } = getCapacitorPlugins();
+      if (App && App.addListener) {
+        App.addListener('appStateChange', ({ isActive }) => {
+          syncNativeAutoReminders(isActive);
+        });
+      }
+      document.addEventListener('visibilitychange', () => {
+        syncNativeAutoReminders(!document.hidden);
+      });
+      syncNativeAutoReminders(false);
+    }
+
+    // ==================== TELA 2: PALAVRAS CRUZADAS PSICANALÍTICAS ====================
+    const CW_PACKS = [
+      {
+        id: 'freud',
+        name: 'Freud: Base & Tópicas',
+        rows: 11,
+        cols: 11,
+        entries: [
+          { word: 'RECALQUE', dir: 'H', r: 0, c: 1, clue: 'Mecanismo que afasta representações incompatíveis da consciência (Verdrängung, 1915).', note: 'RECALQUE (Verdrängung) — Mecanismo central das neuroses; o conteúdo recalcado segue ativo no inconsciente.' },
+          { word: 'EDIPO', dir: 'V', r: 0, c: 2, clue: 'Complexo central da constituição subjetiva e origem do Supereu.', note: 'COMPLEXO DE ÉDIPO (1923–1925) — Encruzilhada do desejo, da lei e da angústia de castração.' },
+          { word: 'PULSAO', dir: 'H', r: 3, c: 2, clue: 'Conceito-limite entre o psíquico e o somático (Trieb — nunca "instinto").', note: 'PULSÃO (Trieb) — Força constante definida por pressão, meta, objeto e fonte (1915).' },
+          { word: 'LIBIDO', dir: 'V', r: 3, c: 4, clue: 'Energia das pulsões sexuais que investe o Eu e os objetos.', note: 'LIBIDO — Em 1914 (Narcisismo), Freud distingue libido do Eu e libido objetal.' },
+          { word: 'ISSO', dir: 'V', r: 5, c: 7, clue: 'Tradução direta de "Es" (Id) na 2ª tópica freudiana (1923).', note: 'ISSO (Id) — Polo pulsional inconsciente da 2ª tópica apresentada em O Eu e o Id (1923).' },
+          { word: 'TOPICA', dir: 'V', r: 5, c: 9, clue: 'Modelo espacial do aparelho psíquico (Freud formulou a 1ª em 1900 e a 2ª em 1923).', note: 'TÓPICA — 1ª tópica (Cs, Pcs, Ics) e 2ª tópica (Isso, Eu, Supereu).' },
+          { word: 'NARCISISMO', dir: 'H', r: 6, c: 0, clue: 'Investimento libidinal no próprio Eu, estudado por Freud no texto clássico de 1914.', note: 'NARCISISMO (1914) — Introduz Eu ideal e Ideal do Eu, abrindo caminho para o estudo das psicoses.' },
+          { word: 'SONHOS', dir: 'H', r: 8, c: 0, clue: 'Obra inaugural de 1900 chamada por Freud de "via régia" para o inconsciente.', note: 'A INTERPRETAÇÃO DOS SONHOS (1900) — No Cap. VII, Freud formula o 1º modelo do aparelho psíquico.' },
+          { word: 'ANGUSTIA', dir: 'H', r: 10, c: 2, clue: 'Em 1926, deixa de ser libido represada e passa a ser sinal de perigo do Eu.', note: 'ANGÚSTIA — Inibição, Sintoma e Angústia (1926): a angústia-sinal é que dispara o recalque.' }
+        ]
+      },
+      {
+        id: 'estruturas',
+        name: 'Estruturas & Casos',
+        rows: 11,
+        cols: 11,
+        entries: [
+          { word: 'NEUROSE', dir: 'V', r: 0, c: 3, clue: 'Estrutura marcada pelo conflito entre o Eu e o Isso, sob o mecanismo do recalque.', note: 'NEUROSE (1924) — O Eu preserva a realidade externa recalcando parte da exigência pulsional.' },
+          { word: 'FETICHE', dir: 'H', r: 1, c: 2, clue: 'Objeto substituto que ilustra a recusa da castração no texto de 1927.', note: 'O FETICHISMO (1927) — Paradigma freudiano da recusa (Verleugnung) e da cisão do Eu.' },
+          { word: 'PERVERSAO', dir: 'H', r: 3, c: 1, clue: 'Estrutura clínica ligada à recusa (Verleugnung) da castração e cisão do Eu.', note: 'PERVERSÃO — Coexistem no Eu duas correntes opostas: reconhece e recusa a falta ao mesmo tempo.' },
+          { word: 'PSICOSE', dir: 'V', r: 3, c: 1, clue: 'Conflito entre o Eu e o mundo externo, com perda e reconstrução delirante da realidade.', note: 'PSICOSE (1924) — Envolve rejeição radical (Verwerfung) e reconstrução da realidade pelo delírio.' },
+          { word: 'SCHREBER', dir: 'V', r: 3, c: 7, clue: 'Caso clínico de paranoia (1911) em que o delírio é lido como tentativa de cura.', note: 'CASO SCHREBER (1911) — O delírio não é só patologia, mas tentativa de reconstruir laço com o mundo.' },
+          { word: 'HANS', dir: 'H', r: 5, c: 7, clue: 'Menino de 5 anos (caso de 1909) cuja fobia de cavalos ilustrou o Édipo.', note: 'PEQUENO HANS (1909) — Demonstra a histeria de angústia infantil e a angústia de castração.' },
+          { word: 'FOBIA', dir: 'H', r: 8, c: 5, clue: 'Histeria de angústia em que o medo é deslocado para um objeto externo evitável.', note: 'FOBIA — Localizar a angústia em um objeto externo permite ao Eu tentar evitá-la.' },
+          { word: 'HISTERIA', dir: 'H', r: 10, c: 2, clue: 'Quadro neurótico clássico (Anna O., Dora) marcado por sintomas conversivos.', note: 'HISTERIA (1895 / 1905) — Berço da psicanálise e da descoberta clínica da transferência.' }
+        ]
+      },
+      {
+        id: 'tecnica',
+        name: 'Técnica Clínica',
+        rows: 10,
+        cols: 11,
+        entries: [
+          { word: 'RESISTENCIA', dir: 'H', r: 0, c: 0, clue: 'Força inconsciente que se opõe ao avanço da análise e à recordação.', note: 'RESISTÊNCIA — Trabalhá-la na transferência é parte central da clínica (1912–1914).' },
+          { word: 'ESCUTA', dir: 'V', r: 0, c: 1, clue: 'Postura do analista guiada pela atenção uniformemente flutuante (1912).', note: 'ESCUTA ANALÍTICA — Atenção flutuante sem privilegiar previamente nenhum fragmento do discurso.' },
+          { word: 'SETTING', dir: 'V', r: 0, c: 4, clue: 'Enquadre clínico (horário, contrato, constância) que sustenta a análise.', note: 'SETTING — Sobre o Início do Tratamento (1913): delimita o espaço seguro do processo analítico.' },
+          { word: 'ELABORACAO', dir: 'V', r: 0, c: 6, clue: 'Terceiro termo do texto de 1914 ("Recordar, Repetir e ___").', note: 'ELABORAÇÃO (Durcharbeiten, 1914) — Trabalho psíquico que supera a repetição em ato.' },
+          { word: 'ANALISE', dir: 'V', r: 0, c: 10, clue: 'Experiência clínica que Freud recomenda inclusive ao próprio analista (1912).', note: 'ANÁLISE PESSOAL — Pilar do tripé psicanalítico junto ao estudo teórico e à supervisão.' },
+          { word: 'ATO', dir: 'H', r: 2, c: 6, clue: 'Pode ser "falho" no cotidiano (1901) ou atuação (acting out) na sessão.', note: 'ATO FALHO / ACTING OUT — O que não se simboliza pela palavra tende a emergir em ato.' },
+          { word: 'DIVA', dir: 'V', r: 5, c: 8, clue: 'Recurso clássico do consultório (1913) que favorece a associação livre.', note: 'DIVÃ — Retira o olhar direto para facilitar a associação livre e a atenção flutuante.' },
+          { word: 'ASSOCIACAO', dir: 'H', r: 8, c: 0, clue: 'Regra fundamental da psicanálise: "___ livre", falar sem censura prévia.', note: 'ASSOCIAÇÃO LIVRE (1913) — Dizer tudo o que vier à mente, mesmo o que parecer sem sentido.' }
+        ]
+      },
+      {
+        id: 'pos',
+        name: 'Ferenczi & Winnicott',
+        rows: 10,
+        cols: 10,
+        entries: [
+          { word: 'WINNICOTT', dir: 'V', r: 0, c: 5, clue: 'Pediatra e psicanalista criador dos conceitos de holding e espaço potencial.', note: 'DONALD W. WINNICOTT — Desenvolveu a teoria do amadurecimento pessoal e do brincar na clínica.' },
+          { word: 'AMBIENTE', dir: 'V', r: 1, c: 3, clue: 'Na teoria winnicottiana, precisa ser "facilitador" e suficientemente bom.', note: 'AMBIENTE FACILITADOR (1965) — O amadurecimento depende do cuidado contínuo no início da vida.' },
+          { word: 'HOLDING', dir: 'V', r: 1, c: 9, clue: 'Sustentação física e emocional oferecida ao bebê na dependência absoluta.', note: 'HOLDING — Protege o bebê de agonias impensáveis e sustenta a integração do self.' },
+          { word: 'DESMENTIDO', dir: 'H', r: 2, c: 0, clue: 'Em Ferenczi (1933), ocorre quando o adulto invalida o trauma real da criança.', note: 'DESMENTIDO (Verleugnung, 1933) — Segundo tempo do trauma em Confusão de Língua.' },
+          { word: 'FERENCZI', dir: 'H', r: 5, c: 0, clue: 'Psicanalista húngaro que propôs a elasticidade da técnica e o conceito de tato.', note: 'SÁNDOR FERENCZI — Tensionou a rigidez técnica clássica diante de pacientes traumatizados.' },
+          { word: 'FALSO', dir: 'V', r: 5, c: 0, clue: 'Tipo de "Self" defensivo e submisso que protege o verdadeiro self em Winnicott.', note: 'FALSO SELF — Organiza-se quando o ambiente falha e exige adaptação precoce do bebê.' },
+          { word: 'TATO', dir: 'H', r: 7, c: 3, clue: 'Faculdade de "sentir com" o paciente em Elasticidade da Técnica (1928).', note: 'TATO (Ferenczi, 1928) — Saber quando, como e se uma interpretação deve ser comunicada.' }
+        ]
+      }
+    ];
+
+    const CW_KEY_ROWS = [
+      ['Q','W','E','R','T','Y','U','I','O','P'],
+      ['A','S','D','F','G','H','J','K','L'],
+      ['Z','X','C','V','B','N','M','⌫']
+    ];
+
+    let cw = {
+      packIdx: 0,
+      entries: [],
+      solution: {},
+      cellMap: {},
+      userInput: {},
+      solved: {},
+      wrongCells: {},
+      activeEntryIdx: 0,
+      activeCell: { r: 0, c: 0 },
+      won: false
+    };
+
+    function cwBuildPack(idx) {
+      cw.packIdx = idx;
+      const pack = CW_PACKS[idx];
+      cw.solution = {};
+      cw.cellMap = {};
+      cw.userInput = {};
+      cw.solved = {};
+      cw.wrongCells = {};
+      cw.won = false;
+
+      const starts = [];
+      pack.entries.forEach(e => {
+        if (!starts.some(s => s.r === e.r && s.c === e.c)) {
+          starts.push({ r: e.r, c: e.c });
+        }
+      });
+      starts.sort((a, b) => a.r - b.r || a.c - b.c);
+      const startNumMap = {};
+      starts.forEach((s, i) => { startNumMap[`${s.r}-${s.c}`] = i + 1; });
+
+      cw.entries = pack.entries.map((e, eIdx) => {
+        const num = startNumMap[`${e.r}-${e.c}`];
+        const cells = [];
+        for (let k = 0; k < e.word.length; k++) {
+          const rr = e.dir === 'V' ? e.r + k : e.r;
+          const cc = e.dir === 'H' ? e.c + k : e.c;
+          const key = `${rr}-${cc}`;
+          cells.push({ r: rr, c: cc, key });
+          cw.solution[key] = e.word[k];
+          if (!cw.cellMap[key]) cw.cellMap[key] = { num: null, words: [] };
+          if (k === 0) cw.cellMap[key].num = num;
+          cw.cellMap[key].words.push(eIdx);
+        }
+        return { ...e, num, idx: eIdx, cells };
+      });
+
+      cw.activeEntryIdx = 0;
+      cw.activeCell = { r: cw.entries[0].r, c: cw.entries[0].c };
+      document.getElementById('cw-note-banner').classList.add('hidden');
+      renderCrossword();
+    }
+
+    function cwResetPuzzle() {
+      cwBuildPack(cw.packIdx);
+      showToast('Cruzada reiniciada!');
+    }
+
+    function cwSelectCell(r, c) {
+      const key = `${r}-${c}`;
+      const info = cw.cellMap[key];
+      if (!info) return;
+
+      if (cw.activeCell.r === r && cw.activeCell.c === c && info.words.length > 1) {
+        const curPos = info.words.indexOf(cw.activeEntryIdx);
+        cw.activeEntryIdx = info.words[(curPos + 1) % info.words.length];
+      } else if (!info.words.includes(cw.activeEntryIdx)) {
+        cw.activeEntryIdx = info.words[0];
+      }
+      cw.activeCell = { r, c };
+      renderCrossword();
+    }
+
+    function cwSelectEntry(eIdx) {
+      const entry = cw.entries[eIdx];
+      if (!entry) return;
+      cw.activeEntryIdx = eIdx;
+      const firstEmpty = entry.cells.find(cell => !cw.userInput[cell.key]);
+      const target = firstEmpty || entry.cells[0];
+      cw.activeCell = { r: target.r, c: target.c };
+      renderCrossword();
+    }
+
+    function cwCycleWord(delta) {
+      const n = cw.entries.length;
+      cwSelectEntry((cw.activeEntryIdx + delta + n) % n);
+    }
+
+    function cwIsCellLocked(key) {
+      const info = cw.cellMap[key];
+      if (!info) return false;
+      return info.words.some(eIdx => cw.solved[eIdx]);
+    }
+
+    function cwTypeChar(ch) {
+      if (cw.won) return;
+      const entry = cw.entries[cw.activeEntryIdx];
+      if (!entry) return;
+      const key = `${cw.activeCell.r}-${cw.activeCell.c}`;
+      const pos = entry.cells.findIndex(cell => cell.key === key);
+      if (pos === -1) return;
+
+      if (ch === '⌫') {
+        delete cw.wrongCells[key];
+        if (cw.userInput[key] && !cwIsCellLocked(key)) {
+          delete cw.userInput[key];
+        } else {
+          for (let i = pos - 1; i >= 0; i--) {
+            const prev = entry.cells[i];
+            cw.activeCell = { r: prev.r, c: prev.c };
+            if (!cwIsCellLocked(prev.key)) {
+              delete cw.userInput[prev.key];
+              delete cw.wrongCells[prev.key];
+            }
+            break;
+          }
+        }
+        renderCrossword();
+        return;
+      }
+
+      const letter = ch.toUpperCase();
+      if (!/^[A-Z]$/.test(letter)) return;
+
+      if (!cwIsCellLocked(key)) {
+        cw.userInput[key] = letter;
+        delete cw.wrongCells[key];
+      }
+
+      cwCheckCompletedWords();
+
+      let nextCell = null;
+      for (let i = pos + 1; i < entry.cells.length; i++) {
+        if (!cw.userInput[entry.cells[i].key]) { nextCell = entry.cells[i]; break; }
+      }
+      if (!nextCell && pos + 1 < entry.cells.length) {
+        nextCell = entry.cells[pos + 1];
+      }
+      if (nextCell) {
+        cw.activeCell = { r: nextCell.r, c: nextCell.c };
+      } else if (cw.solved[entry.idx] && !cw.won) {
+        const nextUnsolved = cw.entries.find(e => !cw.solved[e.idx]);
+        if (nextUnsolved) {
+          cw.activeEntryIdx = nextUnsolved.idx;
+          const fe = nextUnsolved.cells.find(cell => !cw.userInput[cell.key]) || nextUnsolved.cells[0];
+          cw.activeCell = { r: fe.r, c: fe.c };
+        }
+      }
+      renderCrossword();
+    }
+
+    function cwCheckCompletedWords() {
+      const pack = CW_PACKS[cw.packIdx];
+      let newlySolved = null;
+      cw.entries.forEach(entry => {
+        if (cw.solved[entry.idx]) return;
+        const allCorrect = entry.cells.every(cell => cw.userInput[cell.key] === cw.solution[cell.key]);
+        if (allCorrect) {
+          cw.solved[entry.idx] = true;
+          newlySolved = entry;
+        }
+      });
+
+      if (newlySolved) {
+        document.getElementById('cw-note-banner').classList.remove('hidden');
+        document.getElementById('cw-note-text').textContent = newlySolved.note;
+        showToast(`✨ ${newlySolved.word} completa!`);
+
+        if (Object.keys(cw.solved).length === cw.entries.length && !cw.won) {
+          cw.won = true;
+          state.crosswordWins = (state.crosswordWins || 0) + 1;
+          if (!state.completedPacks.includes(pack.id)) state.completedPacks.push(pack.id);
+          saveState();
+          renderHome();
+          openVictoryModal(
+            'Cruzada completa, Luisa! ✏️💜',
+            `Você resolveu todas as ${cw.entries.length} palavras de "${pack.name}"!`,
+            () => cwBuildPack((cw.packIdx + 1) % CW_PACKS.length)
+          );
+        }
+      }
+    }
+
+    function cwRevealLetter() {
+      if (cw.won) return;
+      const key = `${cw.activeCell.r}-${cw.activeCell.c}`;
+      if (!cw.solution[key]) return;
+      cw.userInput[key] = cw.solution[key];
+      delete cw.wrongCells[key];
+      cwCheckCompletedWords();
+
+      const entry = cw.entries[cw.activeEntryIdx];
+      if (entry) {
+        const nextEmpty = entry.cells.find(cell => !cw.userInput[cell.key]);
+        if (nextEmpty) cw.activeCell = { r: nextEmpty.r, c: nextEmpty.c };
+      }
+      renderCrossword();
+    }
+
+    function cwCheckBoard() {
+      cw.wrongCells = {};
+      let errors = 0;
+      Object.keys(cw.userInput).forEach(key => {
+        if (cw.userInput[key] && cw.userInput[key] !== cw.solution[key]) {
+          cw.wrongCells[key] = true;
+          errors++;
+        }
+      });
+      renderCrossword();
+      if (errors === 0) showToast('Tudo certinho até agora, Luisa! 💜');
+      else showToast(`${errors} letra(s) para revisar (destacadas em rosa)!`);
+    }
+
+    function renderCrossword() {
+      const pack = CW_PACKS[cw.packIdx];
+      document.getElementById('cw-pack-tabs').innerHTML = CW_PACKS.map((p, idx) => `
+        <button onclick="cwBuildPack(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+          idx === cw.packIdx
+            ? 'bg-km-pink text-white shadow-sm'
+            : 'bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border text-purple-700/80 dark:text-km-lav'
+        }">${p.name}${state.completedPacks.includes(p.id) ? ' ✓' : ''}</button>
+      `).join('');
+
+      document.getElementById('cw-solved-count').textContent = Object.keys(cw.solved).length;
+      document.getElementById('cw-total-count').textContent = cw.entries.length;
+
+      const activeEntry = cw.entries[cw.activeEntryIdx] || cw.entries[0];
+      document.getElementById('cw-clue-badge').textContent = `${activeEntry.num}${activeEntry.dir}`;
+      document.getElementById('cw-clue-len').textContent = `${activeEntry.dir === 'H' ? 'Horizontal' : 'Vertical'} • ${activeEntry.word.length} letras`;
+      document.getElementById('cw-active-clue').textContent = activeEntry.clue;
+
+      const activeWordKeys = new Set(activeEntry.cells.map(c => c.key));
+      const activeCellKey = `${cw.activeCell.r}-${cw.activeCell.c}`;
+
+      const gridEl = document.getElementById('cw-grid');
+      gridEl.style.gridTemplateColumns = `repeat(${pack.cols}, minmax(0, 1fr))`;
+      let html = '';
+      for (let r = 0; r < pack.rows; r++) {
+        for (let c = 0; c < pack.cols; c++) {
+          const key = `${r}-${c}`;
+          const info = cw.cellMap[key];
+          if (!info) {
+            html += `<div class="cw-cell cw-cell-black"></div>`;
+          } else {
+            const isSolved = cwIsCellLocked(key);
+            const isActiveCell = key === activeCellKey;
+            const isInWord = activeWordKeys.has(key);
+            const isWrong = Boolean(cw.wrongCells[key]);
+            const cls = [
+              'cw-cell cw-cell-open',
+              isSolved ? 'cw-cell-solved' : '',
+              isInWord ? 'cw-cell-word' : '',
+              isWrong ? 'cw-cell-wrong' : '',
+              isActiveCell ? 'cw-cell-active' : ''
+            ].join(' ');
+            const numHtml = info.num ? `<span class="cw-num">${info.num}</span>` : '';
+            html += `<div onclick="cwSelectCell(${r},${c})" class="${cls}">${numHtml}${cw.userInput[key] || ''}</div>`;
+          }
+        }
+      }
+      gridEl.innerHTML = html;
+
+      document.getElementById('cw-keyboard').innerHTML = CW_KEY_ROWS.map(row => `
+        <div class="flex gap-1 justify-center">
+          ${row.map(k => `
+            <button type="button" onclick="cwTypeChar('${k}')" class="cw-key ${
+              k === '⌫'
+                ? 'flex-[1.5] bg-km-pink/20 text-km-pinkDark dark:text-km-pink border border-km-pink/40'
+                : 'bg-km-lightBg dark:bg-km-bg text-km-ink dark:text-purple-100 border border-km-lightBorder dark:border-km-border hover:border-km-pink/60'
+            }">${k}</button>
+          `).join('')}
+        </div>
+      `).join('');
+
+      const renderClueItem = e => {
+        const isCur = e.idx === cw.activeEntryIdx;
+        const isDone = Boolean(cw.solved[e.idx]);
+        return `
+          <button onclick="cwSelectEntry(${e.idx})" class="w-full text-left p-2 rounded-xl transition flex items-start gap-2 ${
+            isCur
+              ? 'bg-km-pink/15 border border-km-pink/50 text-km-ink dark:text-white font-semibold'
+              : 'hover:bg-km-lightBg dark:hover:bg-km-bg text-purple-800/85 dark:text-purple-100/80'
+          } ${isDone ? 'line-through opacity-55' : ''}">
+            <span class="font-bold text-km-pinkDark dark:text-km-pink shrink-0">${e.num}.</span>
+            <span class="leading-snug">${e.clue}</span>
+          </button>`;
+      };
+
+      document.getElementById('cw-clues-h').innerHTML = cw.entries.filter(e => e.dir === 'H').map(renderClueItem).join('');
+      document.getElementById('cw-clues-v').innerHTML = cw.entries.filter(e => e.dir === 'V').map(renderClueItem).join('');
+    }
+
+    window.addEventListener('keydown', e => {
+      if (currentScreen !== 'crossword') return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        cwTypeChar('⌫');
+      } else if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        cwTypeChar(e.key.toUpperCase());
+      } else if (e.key === 'ArrowRight' || e.key === 'Tab') {
+        e.preventDefault();
+        cwCycleWord(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        cwCycleWord(-1);
+      }
+    });
+
+    // ==================== INICIALIZAÇÃO ====================
+    function init() {
+      document.getElementById('header-kuromi').innerHTML = getKuromiSVG('normal');
+      document.getElementById('home-kuromi-svg').innerHTML = getKuromiSVG('normal');
+      document.getElementById('cw-banner-kuromi').innerHTML = getKuromiSVG('happy');
+      document.getElementById('notif-test-kuromi').innerHTML = getKuromiSVG('happy');
+      applyTheme();
+      renderHome();
+      initAutoReminders();
+      cwBuildPack(0);
+      switchScreen('home');
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>

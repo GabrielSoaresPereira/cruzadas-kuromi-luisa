@@ -1,0 +1,53 @@
+﻿name: Compilar APK — Cruzadas da Kuromi (Luisa)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Configurar Java 17 (JDK)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Instalar Capacitor e plugins de notificação
+        run: npm install
+
+      - name: Criar projeto Android nativo
+        run: npx cap add android
+
+      - name: Gerar ícones da Kuromi e configurar permissões Android
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet pillow
+          .venv/bin/python scripts/setup-android.py
+
+      - name: Sincronizar código com o Android
+        run: npx cap sync android
+
+      - name: Compilar APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Disponibilizar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: cruzadas-da-kuromi-luisa-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
