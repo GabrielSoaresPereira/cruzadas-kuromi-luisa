@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="dark antialiased">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Jogos da Kuromi — Edição Luisa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,6 +46,31 @@
       40% { transform: scale(1.09) translateY(-8px); }
       70% { transform: scale(0.97); }
     }
+    @keyframes kuroBounceIn {
+      0% { opacity: 0; transform: scale(0.72) translateY(24px); }
+      55% { opacity: 1; transform: scale(1.04) translateY(-6px); }
+      80% { transform: scale(0.98) translateY(2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes kuroCheer {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      20% { transform: translateY(-10px) rotate(-6deg) scale(1.06); }
+      45% { transform: translateY(-3px) rotate(6deg) scale(1.03); }
+      70% { transform: translateY(-12px) rotate(-4deg) scale(1.07); }
+      88% { transform: translateY(0) rotate(2deg) scale(1); }
+    }
+    @keyframes kuroWiggle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-9deg) translateY(-3px); }
+      45% { transform: rotate(8deg) translateY(-4px); }
+      70% { transform: rotate(-5deg) translateY(-2px); }
+      85% { transform: rotate(4deg) translateY(0); }
+    }
+    @keyframes sparkleOut {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.15) rotate(var(--sr)); }
+    }
     @keyframes kuroBlink {
       0%, 92%, 100% { transform: scaleY(1); }
       96% { transform: scaleY(0.1); }
@@ -63,12 +88,61 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulseWrong {
+      0%, 100% { transform: scale(1); }
+      25% { transform: translateX(-2px); }
+      55% { transform: translateX(2px); }
+      80% { transform: translateX(-1px); }
+    }
 
     .anim-float { animation: kuroFloat 3.4s ease-in-out infinite; }
     .anim-pop { animation: kuroPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .anim-bounce-in { animation: kuroBounceIn 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-cheer { animation: kuroCheer 1.15s ease-in-out infinite; }
+    .anim-wiggle { animation: kuroWiggle 1.3s ease-in-out infinite; }
     .anim-spin { display: inline-block; animation: kuroSpin 0.85s linear infinite; }
+    .anim-sheet { animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     .kuro-eye { transform-box: fill-box; transform-origin: center; animation: kuroBlink 4.2s infinite; }
-    .screen-enter { animation: fadeUp 0.22s ease-out; }
+    .screen-enter { animation: fadeUp 0.2s ease-out; }
+    .kuro-sparkle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-size: 16px;
+      pointer-events: none;
+      animation: sparkleOut 1.15s ease-out forwards;
+    }
+
+    /* ==================== MODO TELA CHEIA SEM ROLAGEM (CRUZADAS) ==================== */
+    html, body {
+      overscroll-behavior-y: none;
+    }
+    body.cw-lock {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    body.cw-lock main {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding-top: 6px;
+      padding-bottom: 62px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #screen-crossword:not(.hidden) {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
 
     /* ==================== ESTILOS DAS PALAVRAS CRUZADAS ==================== */
     .cw-grid {
@@ -76,19 +150,19 @@
       gap: 2.5px;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
     }
     .cw-cell {
-      aspect-ratio: 1 / 1;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 6px;
+      border-radius: 5px;
       font-weight: 700;
-      font-size: clamp(11px, 3.1vw, 16px);
       text-transform: uppercase;
       transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
       -webkit-tap-highlight-color: transparent;
+      line-height: 1;
     }
     .cw-cell-black {
       background: rgba(58, 43, 84, 0.22);
@@ -132,14 +206,15 @@
       color: #FFFFFF !important;
     }
     .cw-cell-wrong {
-      background: rgba(244, 63, 94, 0.28) !important;
+      background: rgba(244, 63, 94, 0.30) !important;
       border-color: #F43F5E !important;
+      animation: pulseWrong 0.38s ease-in-out;
     }
     .cw-num {
       position: absolute;
       top: 1px;
-      left: 2.5px;
-      font-size: clamp(7px, 1.7vw, 9px);
+      left: 2px;
+      font-size: 8px;
       font-weight: 700;
       line-height: 1;
       opacity: 0.78;
@@ -148,10 +223,10 @@
     .cw-key {
       flex: 1;
       min-width: 0;
-      height: 38px;
+      height: clamp(32px, 4.9dvh, 40px);
       border-radius: 9px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: clamp(12px, 3.4vw, 14px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -160,18 +235,24 @@
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.08s ease, background-color 0.12s ease;
     }
-    .cw-key:active { transform: scale(0.93); }
+    .cw-key:active { transform: scale(0.92); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body class="bg-km-lightBg text-km-ink dark:bg-km-bg dark:text-purple-50 font-sans min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- Camada de Confete Kuromi -->
-  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[80] overflow-hidden"></div>
+  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-[95] overflow-hidden"></div>
 
   <!-- Banner Simulado de Teste de Notificação da Kuromi -->
-  <div id="notif-test-banner" onclick="hideNotifTestBanner()" class="fixed top-3 left-1/2 -translate-x-1/2 -translate-y-40 opacity-0 pointer-events-none z-[90] w-[92%] max-w-sm bg-[#211733] text-white border-2 border-km-pink rounded-2xl p-3 shadow-2xl flex items-center gap-3 cursor-pointer transition-all duration-300">
+  <div id="notif-test-banner" onclick="hideNotifTestBanner()" class="fixed top-3 left-1/2 -translate-x-1/2 -translate-y-40 opacity-0 pointer-events-none z-[96] w-[92%] max-w-sm bg-[#211733] text-white border-2 border-km-pink rounded-2xl p-3 shadow-2xl flex items-center gap-3 cursor-pointer transition-all duration-300">
     <div id="notif-test-kuromi" class="w-11 h-11 shrink-0 rounded-xl bg-km-bg border border-km-pink/50 p-0.5"></div>
     <div class="min-w-0 flex-1 leading-snug">
       <div class="flex items-center justify-between gap-2">
@@ -182,32 +263,45 @@
     </div>
   </div>
 
+  <!-- Popup Flutuante da Kuromi ao Acertar Palavra (SEM empurrar a grade!) -->
+  <div id="cw-word-popup" onclick="hideWordPopup()" class="fixed top-14 left-1/2 -translate-x-1/2 z-[65] hidden w-[92%] max-w-md rounded-2xl bg-[#1F2D2B] dark:bg-[#192926] border-2 border-emerald-400/80 text-white p-2.5 shadow-2xl cursor-pointer items-center gap-2.5">
+    <div id="cw-banner-kuromi" class="w-11 h-11 shrink-0 anim-cheer"></div>
+    <div class="min-w-0 flex-1 space-y-0.5">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span id="cw-word-popup-title" class="text-xs font-bold text-emerald-300"></span>
+        <span id="cw-note-ref" class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 hidden"></span>
+      </div>
+      <p id="cw-note-text" class="text-[11px] leading-snug text-emerald-50/95 line-clamp-2"></p>
+    </div>
+    <span class="text-xs opacity-70 shrink-0 pr-0.5">✕</span>
+  </div>
+
   <!-- ==================== CABEÇALHO COMPACTO ==================== -->
-  <header class="sticky top-0 z-40 bg-km-lightBg/95 dark:bg-km-bg/95 backdrop-blur border-b border-km-lightBorder dark:border-km-border">
-    <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchScreen('home')">
-        <div id="header-kuromi" class="w-9 h-9 shrink-0 rounded-xl bg-km-card border border-km-pink/50 flex items-center justify-center overflow-hidden shadow-sm"></div>
+  <header class="sticky top-0 z-40 shrink-0 bg-km-lightBg/95 dark:bg-km-bg/95 backdrop-blur border-b border-km-lightBorder dark:border-km-border">
+    <div class="max-w-xl mx-auto px-3 h-12 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="switchScreen('home')">
+        <div id="header-kuromi" class="w-8 h-8 shrink-0 rounded-xl bg-km-card border border-km-pink/50 flex items-center justify-center overflow-hidden shadow-sm"></div>
         <div class="leading-tight truncate">
-          <h1 class="font-display text-base font-bold tracking-tight text-km-ink dark:text-white truncate">Cruzadas da Kuromi</h1>
+          <h1 class="font-display text-[15px] font-bold tracking-tight text-km-ink dark:text-white truncate">Cruzadas da Kuromi</h1>
           <p class="text-[10px] font-semibold text-km-pinkDark dark:text-km-pink">Edição Luisa 🖤</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <!-- Botãozinho com o símbolo da notificação (Ativar / Silenciar) -->
-        <button id="notif-mute-btn" onclick="toggleMuteNotifications()" title="Lembretes automáticos (9h, 11h, 13h, 15h e 17h)" class="relative w-9 h-9 rounded-xl text-sm bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/60 transition flex items-center justify-center shadow-sm">
+        <button id="notif-mute-btn" onclick="toggleMuteNotifications()" title="Lembretes automáticos (9h, 11h, 13h, 15h e 17h)" class="relative w-8 h-8 rounded-xl text-sm bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/60 transition flex items-center justify-center shadow-sm">
           <span id="notif-mute-icon">🔔</span>
-          <span id="notif-active-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-km-pink"></span>
+          <span id="notif-active-dot" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-km-pink"></span>
         </button>
 
         <!-- Botão para testar a notificação -->
-        <button id="notif-test-btn" onclick="testStudyNotification()" title="Testar notificação da Kuromi agora" class="px-2.5 h-9 rounded-xl text-xs font-bold bg-km-pink/15 text-km-pinkDark dark:text-km-pink border border-km-pink/40 hover:bg-km-pink hover:text-white transition flex items-center gap-1 shadow-sm">
+        <button id="notif-test-btn" onclick="testStudyNotification()" title="Testar notificação da Kuromi agora" class="px-2 h-8 rounded-xl text-[11px] font-bold bg-km-pink/15 text-km-pinkDark dark:text-km-pink border border-km-pink/40 hover:bg-km-pink hover:text-white transition flex items-center gap-1 shadow-sm">
           <span>🧪</span>
           <span>Testar</span>
         </button>
 
         <!-- Alternar Tema -->
-        <button id="theme-toggle" title="Alternar Kuromi Midnight / Lavanda Suave" class="px-2.5 h-9 rounded-xl text-xs font-semibold bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/60 transition flex items-center gap-1.5 shadow-sm">
+        <button id="theme-toggle" title="Alternar Kuromi Midnight / Lavanda Suave" class="px-2 h-8 rounded-xl text-xs font-semibold bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink/60 transition flex items-center gap-1 shadow-sm">
           <span id="theme-icon">🌙</span>
           <span id="theme-label" class="hidden sm:inline">Midnight</span>
         </button>
@@ -216,7 +310,7 @@
   </header>
 
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
-  <main class="flex-1 max-w-xl w-full mx-auto px-3 sm:px-4 pt-4 pb-24">
+  <main class="flex-1 max-w-xl w-full mx-auto px-2.5 sm:px-4 pt-3 pb-20">
 
     <!-- ==================== TELA 1: INÍCIO & LEMBRETE DA LUISA ==================== -->
     <section id="screen-home" class="app-screen space-y-5">
@@ -301,10 +395,16 @@
             <div id="home-cw-pills" class="flex flex-wrap gap-1.5"></div>
           </button>
 
+          <!-- Botão rápido para continuar última cruzada salva -->
+          <button id="home-resume-btn" onclick="switchScreen('crossword')" class="hidden w-full py-2 px-3.5 rounded-2xl text-xs font-bold bg-km-lav/20 text-purple-900 dark:text-km-lav border border-km-lav/40 hover:border-km-pink transition items-center justify-between gap-2">
+            <span id="home-resume-text" class="truncate"></span>
+            <span class="shrink-0">▶</span>
+          </button>
+
           <div class="flex gap-2 pt-1 border-t border-km-lightBorder/80 dark:border-km-border/80">
             <button onclick="quickNewCrosswordFromHome()" class="flex-1 py-2.5 px-3 rounded-2xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm shadow-km-pink/20 transition active:scale-[0.98] flex items-center justify-center gap-1.5">
               <span>🎲</span>
-              <span>Gerar nova cruzada</span>
+              <span>Gerar e salvar nova</span>
             </button>
             <button onclick="openBankModal()" class="py-2.5 px-3.5 rounded-2xl text-xs font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink text-purple-800 dark:text-km-lav transition flex items-center justify-center gap-1.5">
               <span>☁️</span>
@@ -315,115 +415,195 @@
       </div>
     </section>
 
-    <!-- ==================== TELA 2: PALAVRAS CRUZADAS PSICANALÍTICAS ==================== -->
-    <section id="screen-crossword" class="app-screen hidden space-y-3">
-      <!-- Seletor de Categorias Temáticas -->
-      <div class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" id="cw-category-tabs"></div>
+    <!-- ==================== TELA 2: PALAVRAS CRUZADAS (SEM ROLAGEM!) ==================== -->
+    <section id="screen-crossword" class="app-screen hidden">
+      <!-- Linha 1: Seletor de Cruzada Salva/Pronta + Ações Rápidas -->
+      <div class="shrink-0 flex items-center gap-1.5">
+        <button onclick="openPuzzlesModal()" class="flex-1 min-w-0 h-9 px-2.5 rounded-xl bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink transition flex items-center justify-between gap-1.5 shadow-sm">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="cw-board-icon" class="text-xs shrink-0">📌</span>
+            <span id="cw-board-label" class="text-xs font-bold text-km-ink dark:text-white truncate"></span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span id="cw-saved-count-badge" class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-km-lav/25 text-purple-800 dark:text-km-lav"></span>
+            <span class="text-[10px] text-purple-500 dark:text-km-lav">▾</span>
+          </div>
+        </button>
 
-      <!-- Barra do Banco de Cruzadas + Botões de Atualização -->
-      <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-3 shadow-sm space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <p id="cw-board-label" class="text-xs font-bold text-km-ink dark:text-white truncate"></p>
-          <p id="cw-bank-summary" class="text-[10px] font-semibold text-purple-600/80 dark:text-km-lav/80 whitespace-nowrap shrink-0"></p>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button id="cw-new-btn" onclick="cwGenerateNewPuzzle()" title="Gerar uma cruzada inédita agora usando o banco de conceitos" class="flex-1 py-2 px-3 rounded-xl text-[11px] font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm shadow-km-pink/25 transition active:scale-95 flex items-center justify-center gap-1">
-            <span>🎲</span>
-            <span>Nova cruzada</span>
-          </button>
-          <button id="cw-sync-btn" onclick="checkRemoteBankUpdate({ showToastOnSuccess: true })" title="Atualizar banco de cruzadas" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/35 transition flex items-center justify-center gap-1 whitespace-nowrap">
-            <span id="cw-sync-icon">🔄</span>
-            <span>Atualizar</span>
-          </button>
-          <button onclick="openBankModal()" title="Gerenciar banco, versão e importação .json" class="w-9 self-stretch rounded-xl text-xs font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition flex items-center justify-center shrink-0">
-            <span>⚙️</span>
-          </button>
-        </div>
+        <button id="cw-new-btn" onclick="cwGenerateNewPuzzle()" title="Gerar e salvar uma nova cruzada" class="h-9 px-2.5 rounded-xl text-[11px] font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm shadow-km-pink/25 transition active:scale-95 flex items-center gap-1 shrink-0 whitespace-nowrap">
+          <span>🎲</span>
+          <span>Nova</span>
+        </button>
+
+        <button id="cw-sync-btn" onclick="checkRemoteBankUpdate({ showToastOnSuccess: true })" title="Atualizar banco online" class="w-9 h-9 rounded-xl text-xs font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/35 transition flex items-center justify-center shrink-0">
+          <span id="cw-sync-icon">🔄</span>
+        </button>
+
+        <button onclick="openBankModal()" title="Banco, versão e importação .json" class="w-9 h-9 rounded-xl text-xs font-bold bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-km-pink transition flex items-center justify-center shrink-0 shadow-sm">
+          <span>⚙️</span>
+        </button>
       </div>
 
-      <!-- Seletor de Cruzadas Prontas da Categoria -->
-      <div class="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" id="cw-pack-tabs"></div>
+      <!-- Linha 2: Dica Ativa (toque no centro para ver todas as dicas!) -->
+      <div class="shrink-0 rounded-2xl bg-gradient-to-r from-[#2A1845] to-[#361B4A] text-white border border-km-pink/45 px-2 py-2 shadow-sm flex items-center gap-1.5">
+        <button onclick="cwCycleWord(-1)" aria-label="Dica anterior" class="w-7 h-10 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-base flex items-center justify-center transition">‹</button>
+        <button onclick="openCluesModal()" title="Toque para ver todas as dicas" class="flex-1 min-w-0 text-left focus:outline-none">
+          <div class="flex items-center justify-between gap-1 mb-0.5">
+            <div class="flex items-center gap-1 min-w-0 overflow-hidden">
+              <span id="cw-clue-badge" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-km-pink text-white shrink-0">1H</span>
+              <span id="cw-clue-len" class="text-[10px] text-purple-200/90 font-semibold shrink-0"></span>
+              <span id="cw-clue-ref" class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-pink-200 font-semibold truncate hidden"></span>
+            </div>
+            <span class="text-[9px] font-bold text-km-pink shrink-0">📜 ver todas</span>
+          </div>
+          <p id="cw-active-clue" class="text-[11.5px] sm:text-xs font-medium leading-snug line-clamp-2"></p>
+        </button>
+        <button onclick="cwCycleWord(1)" aria-label="Próxima dica" class="w-7 h-10 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-base flex items-center justify-center transition">›</button>
+      </div>
 
-      <!-- Barra de Progresso e Ações -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl px-3.5 py-2.5 shadow-sm">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-km-pinkDark dark:text-km-pink">
-            Resolvidas: <span id="cw-solved-count">0</span>/<span id="cw-total-count">0</span>
+      <!-- Linha 3: Palco Central da Grade (auto-dimensionada pra caber sem rolar!) -->
+      <div id="cw-grid-stage" class="flex-1 min-h-0 bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-1.5 shadow-sm flex items-center justify-center overflow-hidden">
+        <div id="cw-grid" class="cw-grid"></div>
+      </div>
+
+      <!-- Linha 4: Progresso & Ações (Conferir com animação da Kuromi!) -->
+      <div class="shrink-0 flex items-center justify-between gap-1.5 bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-xl px-2 py-1.5 shadow-sm">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-[11px] font-bold text-km-pinkDark dark:text-km-pink whitespace-nowrap">
+            <span id="cw-solved-count">0</span>/<span id="cw-total-count">0</span>
           </span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-purple-700 dark:text-km-lav">
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-purple-700 dark:text-km-lav whitespace-nowrap">
             🧠 <span id="cw-mastered-pill">0/0</span>
           </span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button onclick="cwRevealLetter()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/30 transition">💡 Letra</button>
-          <button onclick="cwCheckBoard()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-pink/15 text-km-pinkDark dark:text-km-pink hover:bg-km-pink/25 transition">✓ Conferir</button>
-          <button onclick="cwResetPuzzle()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition">↺ Limpar</button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="cwRevealLetter()" title="Revelar a letra selecionada" class="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/35 transition whitespace-nowrap">💡 Letra</button>
+          <button onclick="cwCheckBoard()" title="Conferir respostas com a Kuromi" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-km-pink/20 text-km-pinkDark dark:text-km-pink border border-km-pink/40 hover:bg-km-pink hover:text-white transition whitespace-nowrap">✓ Conferir</button>
+          <button onclick="cwResetPuzzle()" title="Limpar letras desta cruzada" class="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink transition">↺</button>
         </div>
       </div>
 
-      <!-- Banner da Dica Ativa -->
-      <div class="rounded-2xl bg-gradient-to-r from-[#2A1845] to-[#361B4A] text-white border border-km-pink/45 p-3 shadow-sm flex items-center gap-2">
-        <button onclick="cwCycleWord(-1)" aria-label="Dica anterior" class="w-8 h-8 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm flex items-center justify-center transition">‹</button>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-            <span id="cw-clue-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-km-pink text-white">1H</span>
-            <span id="cw-clue-len" class="text-[10px] text-purple-200/85 font-semibold"></span>
-            <span id="cw-clue-ref" class="text-[10px] px-1.5 py-0.2 rounded bg-white/10 text-pink-200 font-semibold hidden"></span>
-          </div>
-          <p id="cw-active-clue" class="text-xs sm:text-sm font-medium leading-snug"></p>
-        </div>
-        <button onclick="cwCycleWord(1)" aria-label="Próxima dica" class="w-8 h-8 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm flex items-center justify-center transition">›</button>
-      </div>
-
-      <!-- Mini-Nota de Estudo Passivo da Kuromi (ao acertar palavra) -->
-      <div id="cw-note-banner" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/40 p-3 shadow-sm flex items-center gap-3">
-        <div id="cw-banner-kuromi" class="w-11 h-11 shrink-0"></div>
-        <div class="min-w-0 flex-1 space-y-0.5">
-          <p id="cw-note-ref" class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 hidden"></p>
-          <p id="cw-note-text" class="text-xs leading-relaxed text-emerald-950 dark:text-emerald-100 font-medium"></p>
-        </div>
-      </div>
-
-      <!-- Grade das Palavras Cruzadas -->
-      <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-2 sm:p-3 shadow-sm">
-        <div id="cw-grid" class="cw-grid mx-auto max-w-[440px]"></div>
-      </div>
-
-      <!-- Teclado Compacto Mobile -->
-      <div id="cw-keyboard" class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-2 shadow-sm space-y-1.5"></div>
-
-      <!-- Lista Completa de Dicas -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-3.5 shadow-sm space-y-2">
-          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink">→ Horizontais</h4>
-          <div id="cw-clues-h" class="space-y-1.5 text-xs"></div>
-        </div>
-        <div class="bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-3.5 shadow-sm space-y-2">
-          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-km-lav">↓ Verticais</h4>
-          <div id="cw-clues-v" class="space-y-1.5 text-xs"></div>
-        </div>
-      </div>
+      <!-- Linha 5: Teclado Mobile Compacto -->
+      <div id="cw-keyboard" class="shrink-0 bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border rounded-2xl p-1.5 shadow-sm space-y-1"></div>
     </section>
 
   </main>
 
   <!-- ==================== BARRA DE NAVEGAÇÃO INFERIOR FIXA ==================== -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-km-card/95 backdrop-blur border-t border-km-lightBorder dark:border-km-border">
-    <div class="max-w-xl mx-auto grid grid-cols-2 h-16 px-2">
-      <button data-screen="home" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition">
-        <span class="text-lg">🏠</span>
+    <div class="max-w-xl mx-auto grid grid-cols-2 h-14 px-2">
+      <button data-screen="home" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition">
+        <span class="text-base leading-none">🏠</span>
         <span>Início</span>
       </button>
-      <button data-screen="crossword" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition">
-        <span class="text-lg">✏️</span>
+      <button data-screen="crossword" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition">
+        <span class="text-base leading-none">✏️</span>
         <span>Cruzadas</span>
       </button>
     </div>
   </nav>
 
+  <!-- ==================== BOTTOM SHEET: MINHAS CRUZADAS (SALVAS, GERADAS & PRONTAS) ==================== -->
+  <div id="modal-puzzles" class="fixed inset-0 z-[72] hidden items-end justify-center bg-km-bg/75 backdrop-blur-sm" onclick="if (event.target === this) closePuzzlesModal()">
+    <div class="anim-sheet bg-white dark:bg-km-card border-t-2 border-km-pink/70 rounded-t-3xl max-w-xl w-full max-h-[82dvh] flex flex-col shadow-2xl">
+      <div class="px-4 pt-3 pb-2.5 border-b border-km-lightBorder dark:border-km-border flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h3 class="font-display text-base font-bold text-km-pinkDark dark:text-km-pink">📚 Minhas Cruzadas</h3>
+          <p id="puzzles-modal-sub" class="text-[10px] font-semibold text-purple-700/75 dark:text-km-lav/80"></p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="closePuzzlesModal(); cwGenerateNewPuzzle();" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-km-pink text-white shadow-sm">🎲 Nova</button>
+          <button onclick="closePuzzlesModal()" aria-label="Fechar" class="w-8 h-8 rounded-xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-xs font-bold hover:border-km-pink">✕</button>
+        </div>
+      </div>
+
+      <!-- Abas de categoria dentro do seletor -->
+      <div id="puzzles-cat-tabs" class="flex gap-1.5 overflow-x-auto px-4 py-2 border-b border-km-lightBorder/70 dark:border-km-border/70 no-scrollbar shrink-0"></div>
+
+      <!-- Conteúdo rolável apenas dentro da gaveta -->
+      <div class="flex-1 overflow-y-auto px-4 py-3 space-y-4">
+        <div id="puzzles-saved-section" class="space-y-2 hidden">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display text-xs font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink">🎲 Geradas e salvas</h4>
+            <span id="puzzles-saved-count" class="text-[10px] font-semibold text-purple-600/80 dark:text-km-lav/75"></span>
+          </div>
+          <div id="puzzles-saved-list" class="space-y-1.5"></div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-km-lav">📌 Cruzadas prontas</h4>
+          <div id="puzzles-ready-list" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM SHEET: TODAS AS DICAS ==================== -->
+  <div id="modal-clues" class="fixed inset-0 z-[72] hidden items-end justify-center bg-km-bg/75 backdrop-blur-sm" onclick="if (event.target === this) closeCluesModal()">
+    <div class="anim-sheet bg-white dark:bg-km-card border-t-2 border-km-pink/70 rounded-t-3xl max-w-xl w-full max-h-[78dvh] flex flex-col shadow-2xl">
+      <div class="px-4 pt-3 pb-2.5 border-b border-km-lightBorder dark:border-km-border flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h3 class="font-display text-base font-bold text-km-pinkDark dark:text-km-pink">📜 Todas as Dicas</h3>
+          <p id="clues-modal-sub" class="text-[10px] font-semibold text-purple-700/75 dark:text-km-lav/80"></p>
+        </div>
+        <button onclick="closeCluesModal()" aria-label="Fechar" class="w-8 h-8 rounded-xl bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-xs font-bold hover:border-km-pink">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-4 py-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink">→ Horizontais</h4>
+          <div id="cw-clues-h" class="space-y-1.5 text-xs"></div>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-display text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-km-lav">↓ Verticais</h4>
+          <div id="cw-clues-v" class="space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY ANIMADO DA KUROMI (CONFERIR / DICA EXTRA!) ==================== -->
+  <div id="modal-feedback" class="fixed inset-0 z-[82] hidden items-center justify-center bg-km-bg/65 backdrop-blur-[3px] p-4" onclick="if (event.target === this) closeFeedbackOverlay()">
+    <div id="fb-card" class="anim-bounce-in relative bg-white dark:bg-km-card border-2 border-km-pink rounded-3xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3 overflow-visible">
+      <div id="fb-sparkles" class="pointer-events-none absolute inset-x-0 top-10 h-16"></div>
+
+      <div id="fb-kuromi-wrap" class="relative z-10 w-24 h-24 mx-auto">
+        <div id="fb-kuromi" class="w-full h-full drop-shadow-lg"></div>
+      </div>
+
+      <div class="relative z-10 space-y-1">
+        <span id="fb-badge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"></span>
+        <h3 id="fb-title" class="font-display text-xl font-bold leading-tight"></h3>
+        <p id="fb-message" class="text-xs leading-relaxed text-purple-800/85 dark:text-purple-100/90"></p>
+      </div>
+
+      <!-- Barra de progresso (quando tudo certo até agora) -->
+      <div id="fb-progress-wrap" class="hidden relative z-10 space-y-1">
+        <div class="w-full h-2 rounded-full bg-km-lightBg dark:bg-km-bg overflow-hidden">
+          <div id="fb-progress-bar" class="h-full rounded-full bg-gradient-to-r from-km-pink to-emerald-400 transition-all duration-500"></div>
+        </div>
+        <p id="fb-progress-text" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300"></p>
+      </div>
+
+      <!-- Card da Dica Extra da Kuromi (quando houver erro para corrigir) -->
+      <div id="fb-hint-box" class="hidden relative z-10 p-3 rounded-2xl bg-km-lightBg dark:bg-km-bg border border-km-pink/40 text-left space-y-1">
+        <div class="flex items-center justify-between gap-1.5">
+          <span id="fb-hint-word-label" class="text-[10px] font-bold uppercase tracking-wider text-km-pinkDark dark:text-km-pink"></span>
+          <span id="fb-hint-step" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-km-lav/25 text-purple-800 dark:text-km-lav"></span>
+        </div>
+        <p id="fb-hint-text" class="text-xs font-medium leading-snug text-km-ink dark:text-purple-50"></p>
+      </div>
+
+      <!-- Ações -->
+      <div id="fb-actions" class="relative z-10 flex gap-2 pt-0.5">
+        <button id="fb-secondary-btn" class="hidden flex-1 py-2.5 rounded-xl text-[11px] font-bold bg-km-lav/20 text-purple-900 dark:text-km-lav hover:bg-km-lav/35 transition"></button>
+        <button id="fb-primary-btn" onclick="closeFeedbackOverlay()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-km-pink hover:bg-pink-500 text-white shadow-sm transition">Continuar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: BANCO DE PALAVRAS CRUZADAS ==================== -->
-  <div id="modal-bank" class="fixed inset-0 z-[72] hidden items-center justify-center bg-km-bg/80 backdrop-blur-sm p-4" onclick="if (event.target === this) closeBankModal()">
-    <div class="bg-white dark:bg-km-card border-2 border-km-pink/70 rounded-3xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+  <div id="modal-bank" class="fixed inset-0 z-[74] hidden items-center justify-center bg-km-bg/80 backdrop-blur-sm p-4" onclick="if (event.target === this) closeBankModal()">
+    <div class="bg-white dark:bg-km-card border-2 border-km-pink/70 rounded-3xl max-w-md w-full max-h-[88dvh] overflow-y-auto p-5 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div id="bank-modal-kuromi" class="w-11 h-11 shrink-0"></div>
@@ -462,6 +642,10 @@
           <strong id="bank-meta-date">-</strong>
         </div>
         <div class="flex justify-between gap-2">
+          <span class="opacity-75">Geradas salvas:</span>
+          <strong id="bank-meta-saved">0</strong>
+        </div>
+        <div class="flex justify-between gap-2">
           <span class="opacity-75">Última verificação:</span>
           <strong id="bank-meta-checked">Ainda não verificada</strong>
         </div>
@@ -478,7 +662,7 @@
         </button>
         <button onclick="closeBankModal(); switchScreen('crossword'); cwGenerateNewPuzzle();" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-km-lav/20 text-purple-800 dark:text-km-lav hover:bg-km-lav/30 transition flex items-center justify-center gap-1.5">
           <span>🎲</span>
-          <span>Gerar nova cruzada offline agora</span>
+          <span>Gerar e salvar nova cruzada agora</span>
         </button>
       </div>
 
@@ -490,7 +674,7 @@
           <button onclick="saveBankUrl()" class="px-3 py-2 rounded-xl text-[11px] font-bold bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border hover:border-km-pink shrink-0 transition">Salvar</button>
         </div>
         <p class="text-[10px] leading-snug text-purple-700/70 dark:text-km-lav/70">
-          Dica: funciona automaticamente com um repositório GitHub público, GitHub Pages, Cloudflare ou Gist raw (HTTPS). Se o repositório for privado, você também pode importar um arquivo <code>.json</code> abaixo!
+          Dica: funciona automaticamente com um repositório GitHub público, GitHub Pages, Cloudflare ou Gist raw (HTTPS). Você também pode importar um arquivo <code>.json</code> abaixo!
         </p>
       </div>
 
@@ -508,9 +692,9 @@
   </div>
 
   <!-- ==================== MODAL COMEMORATIVO DE VITÓRIA ==================== -->
-  <div id="modal-victory" class="fixed inset-0 z-[70] hidden items-center justify-center bg-km-bg/80 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-km-card border-2 border-km-pink rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
-      <div id="vic-kuromi" class="w-24 h-24 mx-auto anim-float"></div>
+  <div id="modal-victory" class="fixed inset-0 z-[85] hidden items-center justify-center bg-km-bg/80 backdrop-blur-sm p-4">
+    <div class="anim-bounce-in bg-white dark:bg-km-card border-2 border-km-pink rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+      <div id="vic-kuromi" class="w-24 h-24 mx-auto anim-cheer"></div>
       <div class="space-y-1">
         <h3 id="vic-title" class="font-display text-2xl font-bold text-km-pinkDark dark:text-km-pink">Parabéns, Luisa! 🖤</h3>
         <p id="vic-subtitle" class="text-xs sm:text-sm text-purple-700/80 dark:text-km-lav/90"></p>
@@ -529,7 +713,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-[75] flex flex-col gap-2 w-[90%] max-w-xs pointer-events-none"></div>
+  <div id="toast-box" class="fixed top-14 left-1/2 -translate-x-1/2 z-[92] flex flex-col gap-2 w-[90%] max-w-xs pointer-events-none"></div>
 
   <script>
     // ==================== UTILITÁRIOS DE SEGURANÇA ====================
@@ -652,6 +836,9 @@
     // ==================== ESTADO GLOBAL & LOCALSTORAGE ====================
     const STORE_KEY = 'jogos_kuromi_luisa_v1';
     const BANK_STORE_KEY = 'jogos_kuromi_luisa_bank_v1';
+    const GENERATED_PACKS_KEY = 'jogos_kuromi_luisa_generated_v1';
+    const BOARD_PROGRESS_KEY = 'jogos_kuromi_luisa_progress_v1';
+    const MAX_SAVED_GENERATED = 30;
     const DEFAULT_BANK_URL = 'https://raw.githubusercontent.com/GabrielSoaresPereira/cruzadas-kuromi-luisa/main/www/data/crosswords-bank.json';
     const ANDROID_CHANNEL_ID = 'kuromi_luisa';
 
@@ -661,7 +848,15 @@
       'Só mais uma Palavra Cruzada e depois 10 minutinhos de leitura, combinado, Luisa? 🎀',
       'Ferenczi aprova essa pausa gentil! Cada palavra resolvida revisa um conceito sem esforço ☕',
       'Luisa, descansar também é cuidar do aparelho psíquico! Mas sem esquecer sua meta de hoje 💀✨',
-      'Toque em "Gerar nova cruzada" sempre que quiser um tabuleiro fresquinho de Psicanálise! ✏️💜'
+      'Toda cruzada que você gera fica salva pra continuar quando voltar! ✏️💜'
+    ];
+
+    const KUROMI_CHEER_PHRASES = [
+      'Arrasou, Luisa! Tudo certinho até aqui! 🖤',
+      'Que orgulho! Freud ia adorar essa precisão! ✨',
+      'Zero erros até agora! Continua assim, gênia! 💜',
+      'Ambiente facilitador 10/10! Tudo certinho! 🎀',
+      'Isso aí, Luisa! Nenhuma letra fora do lugar! 💀✨'
     ];
 
     const AUTO_REMINDER_SLOTS = [
@@ -701,10 +896,16 @@
 
     let state = loadState();
     let cwBank = loadActiveBank();
+    let generatedPacks = loadGeneratedPacks();
+    let boardProgress = loadBoardProgress();
     let currentScreen = 'home';
     let homeQuoteIdx = 0;
     let reminderIntervalId = null;
     let isUpdatingBank = false;
+    let puzzlesModalCatId = 'all';
+    let feedbackAutoTimer = null;
+    let wordPopupTimer = null;
+    let gridResizeObserver = null;
 
     function loadState() {
       try {
@@ -731,6 +932,77 @@
         localStorage.setItem(STORE_KEY, JSON.stringify(state));
       } catch (e) {
         console.error('Erro ao salvar dados:', e);
+      }
+    }
+
+    function loadGeneratedPacks() {
+      try {
+        const raw = localStorage.getItem(GENERATED_PACKS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) return [];
+        return list.filter(p => p && typeof p.id === 'string' && Array.isArray(p.entries) && p.entries.length >= 4 && Number.isInteger(p.rows) && Number.isInteger(p.cols));
+      } catch (e) {
+        console.warn('Erro ao carregar cruzadas geradas:', e);
+        return [];
+      }
+    }
+
+    function saveGeneratedPacks() {
+      try {
+        localStorage.setItem(GENERATED_PACKS_KEY, JSON.stringify(generatedPacks.slice(0, MAX_SAVED_GENERATED)));
+      } catch (e) {
+        console.warn('Erro ao salvar cruzadas geradas:', e);
+      }
+    }
+
+    function upsertGeneratedPack(pack) {
+      if (!pack || !pack.id) return;
+      const entry = {
+        ...pack,
+        isGenerated: true,
+        savedAt: pack.savedAt || Date.now()
+      };
+      generatedPacks = [entry, ...generatedPacks.filter(p => p.id !== entry.id)].slice(0, MAX_SAVED_GENERATED);
+      saveGeneratedPacks();
+    }
+
+    function loadBoardProgress() {
+      try {
+        const raw = localStorage.getItem(BOARD_PROGRESS_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {};
+      } catch (e) {
+        console.warn('Erro ao carregar progresso dos tabuleiros:', e);
+        return {};
+      }
+    }
+
+    function saveBoardProgress() {
+      try {
+        localStorage.setItem(BOARD_PROGRESS_KEY, JSON.stringify(boardProgress));
+      } catch (e) {
+        console.warn('Erro ao salvar progresso dos tabuleiros:', e);
+      }
+    }
+
+    function migrateLegacySavedBoard() {
+      const saved = state.savedBoard;
+      if (!saved) return;
+      if (saved.mode === 'generated' && saved.pack && saved.pack.id && !generatedPacks.some(p => p.id === saved.pack.id)) {
+        upsertGeneratedPack(saved.pack);
+      }
+      const targetId = saved.packId || (saved.pack && saved.pack.id);
+      if (targetId && !boardProgress[targetId] && (saved.userInput || saved.solved)) {
+        boardProgress[targetId] = {
+          userInput: saved.userInput || {},
+          solved: saved.solved || {},
+          won: Boolean(saved.won),
+          hintLevels: {},
+          activeEntryIdx: 0,
+          activeCell: null,
+          updatedAt: Date.now()
+        };
+        saveBoardProgress();
       }
     }
 
@@ -767,9 +1039,7 @@
           description: String(c.description || '').trim()
         });
       }
-      if (categories.length === 0) {
-        throw new Error('Nenhuma categoria válida encontrada.');
-      }
+      if (categories.length === 0) throw new Error('Nenhuma categoria válida encontrada.');
 
       const packs = [];
       const seenPackIds = new Set();
@@ -778,36 +1048,23 @@
         if (seenPackIds.has(p.id) || !catIds.has(p.categoryId)) continue;
         const rows = Number(p.rows);
         const cols = Number(p.cols);
-        if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 4 || cols < 4 || rows > 12 || cols > 12) {
-          continue;
-        }
+        if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 4 || cols < 4 || rows > 12 || cols > 12) continue;
+
         const entries = [];
         const gridCheck = new Map();
         let validPack = true;
         for (const e of p.entries) {
           const word = normalizeWord(e && e.word);
-          if (word.length < 3 || word.length > 11 || (e.dir !== 'H' && e.dir !== 'V')) {
-            validPack = false;
-            break;
-          }
+          if (word.length < 3 || word.length > 11 || (e.dir !== 'H' && e.dir !== 'V')) { validPack = false; break; }
           const r = Number(e.r);
           const c = Number(e.c);
-          if (!Number.isInteger(r) || !Number.isInteger(c)) {
-            validPack = false;
-            break;
-          }
+          if (!Number.isInteger(r) || !Number.isInteger(c)) { validPack = false; break; }
           for (let k = 0; k < word.length; k++) {
             const rr = e.dir === 'V' ? r + k : r;
             const cc = e.dir === 'H' ? c + k : c;
-            if (rr < 0 || cc < 0 || rr >= rows || cc >= cols) {
-              validPack = false;
-              break;
-            }
+            if (rr < 0 || cc < 0 || rr >= rows || cc >= cols) { validPack = false; break; }
             const key = `${rr},${cc}`;
-            if (gridCheck.has(key) && gridCheck.get(key) !== word[k]) {
-              validPack = false;
-              break;
-            }
+            if (gridCheck.has(key) && gridCheck.get(key) !== word[k]) { validPack = false; break; }
             gridCheck.set(key, word[k]);
           }
           if (!validPack) break;
@@ -835,9 +1092,7 @@
           });
         }
       }
-      if (packs.length === 0) {
-        throw new Error('Nenhuma grade de cruzada válida encontrada no banco.');
-      }
+      if (packs.length === 0) throw new Error('Nenhuma grade de cruzada válida encontrada no banco.');
 
       const words = [];
       const seenWords = new Set();
@@ -859,9 +1114,7 @@
           note: String(w.note || `${w.display || word} — conceito de Psicanálise.`).trim()
         });
       }
-      if (words.length < 8) {
-        throw new Error('O banco precisa ter ao menos 8 conceitos válidos.');
-      }
+      if (words.length < 8) throw new Error('O banco precisa ter ao menos 8 conceitos válidos.');
 
       return {
         schemaVersion: 1,
@@ -880,7 +1133,6 @@
         if (rawCustom) {
           const sanitized = validateAndSanitizeBank(JSON.parse(rawCustom));
           const embeddedVer = DEFAULT_CW_BANK && DEFAULT_CW_BANK.bankVersion ? DEFAULT_CW_BANK.bankVersion : '0.0.0';
-          // Se o APK foi atualizado com um banco embutido mais novo que o cache, prioriza o embutido
           if (compareVersions(embeddedVer, sanitized.bankVersion) <= 0) {
             return sanitized;
           }
@@ -950,10 +1202,7 @@
       const timer = setTimeout(() => controller.abort(), 8000);
       try {
         const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}t=${Date.now()}`, {
-          cache: 'no-store',
-          signal: controller.signal
-        });
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store', signal: controller.signal });
         if (!res.ok) {
           const err = new Error(`HTTP ${res.status}`);
           err.status = res.status;
@@ -967,14 +1216,14 @@
 
     function setSyncButtonsLoading(loading) {
       isUpdatingBank = loading;
-      const syncBtn = document.getElementById('cw-sync-btn');
-      const syncIcon = document.getElementById('cw-sync-icon');
-      const modalBtn = document.getElementById('bank-modal-sync-btn');
-      const modalIcon = document.getElementById('bank-modal-sync-icon');
-      if (syncBtn) syncBtn.disabled = loading;
-      if (modalBtn) modalBtn.disabled = loading;
-      if (syncIcon) syncIcon.classList.toggle('anim-spin', loading);
-      if (modalIcon) modalIcon.classList.toggle('anim-spin', loading);
+      ['cw-sync-btn', 'bank-modal-sync-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = loading;
+      });
+      ['cw-sync-icon', 'bank-modal-sync-icon'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('anim-spin', loading);
+      });
     }
 
     async function checkRemoteBankUpdate({ showModalFeedback = false, showToastOnSuccess = true } = {}) {
@@ -998,7 +1247,6 @@
           raw = await fetchBankJson(configuredUrl);
         } catch (err) {
           primaryErr = err;
-          // Fallback para arquivo local empacotado quando servido via HTTP/HTTPS
           if (location.protocol === 'http:' || location.protocol === 'https:') {
             try {
               usedUrl = './data/crosswords-bank.json';
@@ -1019,9 +1267,7 @@
         if (verCmp > 0 || (verCmp === 0 && grew)) {
           const { addedWords, addedPacks } = saveCustomBank(validated, 'remote', usedUrl);
           cwRefreshAfterBankChange();
-          const detail = (addedWords || addedPacks)
-            ? ` (+${addedWords} conceito(s), +${addedPacks} cruzada(s)!)`
-            : '';
+          const detail = (addedWords || addedPacks) ? ` (+${addedWords} conceito(s), +${addedPacks} cruzada(s)!)` : '';
           const msg = `🎀 Banco atualizado para v${validated.bankVersion}!${detail}`;
           if (showModalFeedback) setBankFeedback('success', msg);
           if (showToastOnSuccess) showToast(msg);
@@ -1032,23 +1278,20 @@
           };
           saveState();
           renderBankModal();
-          const msg = `💜 Banco já está atualizado (v${cwBank.bankVersion} • ${cwBank.words.length} conceitos). Toque em "🎲 Nova cruzada" para outro tabuleiro!`;
+          const msg = `💜 Banco já está atualizado (v${cwBank.bankVersion} • ${cwBank.words.length} conceitos). Toque em "🎲 Nova" para gerar e salvar outra cruzada!`;
           if (showModalFeedback) setBankFeedback('info', msg);
           if (showToastOnSuccess) showToast(`Banco já em dia (v${cwBank.bankVersion})! 💜`);
         }
       } catch (err) {
         const is404 = err && err.status === 404;
         const isAbort = err && err.name === 'AbortError';
-        let msg;
-        if (is404) {
-          msg = `Não foi possível acessar o link online (404 — o repositório GitHub pode estar privado). Seus ${cwBank.words.length} conceitos seguem funcionando offline em "🎲 Nova cruzada", ou configure um link público / importe um .json!`;
-        } else if (isAbort) {
-          msg = `Tempo esgotado ao buscar o banco online. Continue jogando offline com os ${cwBank.words.length} conceitos salvos!`;
-        } else {
-          msg = `Sem conexão com o banco online agora. Você pode continuar gerando cruzadas offline (${cwBank.words.length} conceitos) ou importar um .json em ⚙️.`;
-        }
+        const msg = is404
+          ? `Não foi possível acessar o link online (404). Seus ${cwBank.words.length} conceitos seguem funcionando offline em "🎲 Nova"!`
+          : isAbort
+          ? `Tempo esgotado ao buscar o banco online. Continue jogando offline com os ${cwBank.words.length} conceitos salvos!`
+          : `Sem conexão com o banco online agora. Você pode continuar gerando cruzadas offline (${cwBank.words.length} conceitos) ou importar um .json em ⚙️.`;
         if (showModalFeedback) setBankFeedback('error', msg);
-        showToast(is404 ? 'Banco online privado (404). Usando banco local! ⚙️' : 'Sem conexão. Usando banco offline! 💜');
+        showToast(is404 ? 'Banco online indisponível (404). Usando local! ⚙️' : 'Sem conexão. Usando banco offline! 💜');
       } finally {
         setSyncButtonsLoading(false);
       }
@@ -1082,7 +1325,7 @@
         try {
           const parsed = JSON.parse(String(reader.result || ''));
           const validated = validateAndSanitizeBank(parsed);
-          const { addedWords, addedPacks } = saveCustomBank(validated, 'file', state.bankUrl);
+          const { addedWords } = saveCustomBank(validated, 'file', state.bankUrl);
           cwRefreshAfterBankChange();
           const msg = `📂 Banco v${validated.bankVersion} importado! (${validated.words.length} conceitos • ${validated.packs.length} cruzadas${addedWords ? ` • +${addedWords} novos` : ''})`;
           setBankFeedback('success', msg);
@@ -1121,6 +1364,7 @@
       document.getElementById('bank-stat-mastered').textContent = `${getMasteredInBankCount()}/${cwBank.words.length}`;
       document.getElementById('bank-meta-version').textContent = `v${cwBank.bankVersion}`;
       document.getElementById('bank-meta-date').textContent = cwBank.updatedAt || '-';
+      document.getElementById('bank-meta-saved').textContent = String(generatedPacks.length);
       document.getElementById('bank-meta-checked').textContent = (state.bankMeta && state.bankMeta.lastCheckedAt) || 'Ainda não verificada';
       const urlInput = document.getElementById('bank-url-input');
       if (urlInput && document.activeElement !== urlInput) {
@@ -1128,9 +1372,11 @@
       }
     }
 
-    function isBankModalOpen() {
-      const m = document.getElementById('modal-bank');
-      return m && !m.classList.contains('hidden');
+    function isAnyModalOpen() {
+      return ['modal-bank', 'modal-puzzles', 'modal-clues', 'modal-feedback', 'modal-victory'].some(id => {
+        const m = document.getElementById(id);
+        return m && !m.classList.contains('hidden');
+      });
     }
 
     function openBankModal() {
@@ -1164,6 +1410,7 @@
 
     function switchScreen(screenId) {
       currentScreen = screenId;
+      document.body.classList.toggle('cw-lock', screenId === 'crossword');
       document.querySelectorAll('.app-screen').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`screen-${screenId}`);
       if (target) {
@@ -1179,8 +1426,15 @@
         btn.classList.toggle('text-purple-500/70', !active);
         btn.classList.toggle('dark:text-purple-300/60', !active);
       });
-      if (screenId === 'crossword') renderCrossword();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (screenId === 'crossword') {
+        if (window.scrollTo) window.scrollTo(0, 0);
+        renderCrossword();
+        scheduleGridResize();
+      } else {
+        hideWordPopup();
+        renderHome();
+        if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -1190,16 +1444,41 @@
     function showToast(msg) {
       const box = document.getElementById('toast-box');
       const el = document.createElement('div');
-      el.className = 'bg-[#211733] text-white border border-km-pink/60 px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold text-center screen-enter';
+      el.className = 'bg-[#211733] text-white border border-km-pink/60 px-4 py-2 rounded-2xl shadow-lg text-xs font-bold text-center screen-enter';
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => { if (el.parentNode) el.remove(); }, 3000);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 2800);
     }
 
-    function fireConfetti() {
+    function showWordPopup(entry) {
+      const popup = document.getElementById('cw-word-popup');
+      const refEl = document.getElementById('cw-note-ref');
+      document.getElementById('cw-word-popup-title').textContent = `✨ ${entry.display || entry.word} completa!`;
+      if (entry.obraRef) {
+        refEl.textContent = entry.obraRef;
+        refEl.classList.remove('hidden');
+      } else {
+        refEl.classList.add('hidden');
+      }
+      document.getElementById('cw-note-text').textContent = entry.note;
+      popup.classList.remove('hidden');
+      popup.classList.add('flex', 'anim-bounce-in');
+      clearTimeout(wordPopupTimer);
+      wordPopupTimer = setTimeout(hideWordPopup, 4800);
+    }
+
+    function hideWordPopup() {
+      clearTimeout(wordPopupTimer);
+      const popup = document.getElementById('cw-word-popup');
+      if (!popup) return;
+      popup.classList.add('hidden');
+      popup.classList.remove('flex', 'anim-bounce-in');
+    }
+
+    function fireConfetti(count = 24) {
       const layer = document.getElementById('confetti-layer');
       const items = ['💀', '🖤', '💜', '🎀', '✨', '🌸'];
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < count; i++) {
         const span = document.createElement('span');
         span.textContent = items[i % items.length];
         span.className = 'absolute top-0 text-base';
@@ -1210,6 +1489,25 @@
         layer.appendChild(span);
         setTimeout(() => span.remove(), 3400);
       }
+    }
+
+    function burstKuromiSparkles(containerId, symbols = ['✨', '💜', '🎀', '⭐', '🖤', '✨']) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = '';
+      const angles = [-150, -110, -70, -30, 15, 165, -135, -45];
+      angles.forEach((deg, idx) => {
+        const span = document.createElement('span');
+        span.className = 'kuro-sparkle';
+        span.textContent = symbols[idx % symbols.length];
+        const rad = (deg * Math.PI) / 180;
+        const dist = 54 + (idx % 3) * 14;
+        span.style.setProperty('--sx', `${Math.round(Math.cos(rad) * dist)}px`);
+        span.style.setProperty('--sy', `${Math.round(Math.sin(rad) * dist)}px`);
+        span.style.setProperty('--sr', `${(idx % 2 === 0 ? 1 : -1) * 45}deg`);
+        span.style.animationDelay = `${idx * 0.045}s`;
+        box.appendChild(span);
+      });
     }
 
     function openVictoryModal(title, subtitle, onPlayAgain) {
@@ -1225,11 +1523,151 @@
       const modal = document.getElementById('modal-victory');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      fireConfetti();
+      fireConfetti(30);
     }
 
     function closeVictoryModal() {
       const modal = document.getElementById('modal-victory');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== OVERLAY ANIMADO DA KUROMI (FEEDBACK & DICAS EXTRAS) ====================
+    function getBankWordInfo(normWord) {
+      return cwBank.words.find(w => w.word === normWord) || null;
+    }
+
+    function buildProgressiveHint(entry, step) {
+      const info = getBankWordInfo(entry.word);
+      const allClues = [];
+      const addClue = c => {
+        const clean = String(c || '').trim();
+        if (clean && !allClues.includes(clean)) allClues.push(clean);
+      };
+      addClue(entry.clue);
+      if (info) {
+        addClue(info.clue);
+        if (Array.isArray(info.altClues)) info.altClues.forEach(addClue);
+      }
+
+      const display = entry.display || entry.word;
+      const first = entry.word[0];
+      const last = entry.word[entry.word.length - 1];
+      const refText = entry.obraRef || (info && info.obraRef) || '';
+      const altClues = allClues.filter(c => c !== entry.clue);
+
+      const hints = [];
+      if (altClues.length > 0) {
+        hints.push({
+          label: 'Outro ângulo',
+          text: altClues[0]
+        });
+      }
+      hints.push({
+        label: 'Pista da Kuromi',
+        text: `Começa com "${first}", tem ${entry.word.length} letras${refText ? ` e aparece em ${refText}` : ''}.`
+      });
+      // Pista final: esconde o nome caso apareça na nota!
+      const rawNote = (entry.note || (info && info.note) || '');
+      const escapedWord = entry.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escapedDisplay = display.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      let noteTail = rawNote.includes('—') ? rawNote.split('—').slice(1).join('—').trim() : rawNote;
+      noteTail = noteTail
+        .replace(new RegExp(escapedDisplay, 'gi'), '___')
+        .replace(new RegExp(escapedWord, 'gi'), '___');
+
+      const masked = entry.word.split('').map((ch, idx) => (idx === 0 || idx === entry.word.length - 1) ? ch : '_').join(' ');
+      hints.push({
+        label: 'Super dica',
+        text: `${masked} (${entry.word.length} letras)${noteTail ? ` — ${noteTail}` : ''}`
+      });
+
+      const clampedIdx = step % hints.length;
+      return {
+        ...hints[clampedIdx],
+        stepNum: clampedIdx + 1,
+        totalSteps: hints.length
+      };
+    }
+
+    function openFeedbackOverlay(opts) {
+      clearTimeout(feedbackAutoTimer);
+      const modal = document.getElementById('modal-feedback');
+      const card = document.getElementById('fb-card');
+      const kuromiEl = document.getElementById('fb-kuromi');
+      const badge = document.getElementById('fb-badge');
+      const title = document.getElementById('fb-title');
+      const msg = document.getElementById('fb-message');
+      const progWrap = document.getElementById('fb-progress-wrap');
+      const hintBox = document.getElementById('fb-hint-box');
+      const secBtn = document.getElementById('fb-secondary-btn');
+      const priBtn = document.getElementById('fb-primary-btn');
+
+      // Restart bounce animation cleanly
+      card.classList.remove('anim-bounce-in');
+      void card.offsetWidth;
+      card.classList.add('anim-bounce-in');
+
+      kuromiEl.className = `w-full h-full drop-shadow-lg ${opts.animClass || 'anim-cheer'}`;
+      kuromiEl.innerHTML = getKuromiSVG(opts.mood || 'celebrate');
+      badge.className = `inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${opts.badgeClass || 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'}`;
+      badge.textContent = opts.badge || 'Kuromi diz';
+      title.className = `font-display text-xl font-bold leading-tight ${opts.titleClass || 'text-emerald-700 dark:text-emerald-300'}`;
+      title.textContent = opts.title || '';
+      msg.textContent = opts.message || '';
+
+      card.classList.remove('border-km-pink', 'border-emerald-400', 'border-amber-400');
+      card.classList.add(opts.borderClass || 'border-km-pink');
+
+      if (opts.progress) {
+        progWrap.classList.remove('hidden');
+        document.getElementById('fb-progress-bar').style.width = `${opts.progress.pct}%`;
+        document.getElementById('fb-progress-text').textContent = opts.progress.label;
+      } else {
+        progWrap.classList.add('hidden');
+      }
+
+      if (opts.hint) {
+        hintBox.classList.remove('hidden');
+        document.getElementById('fb-hint-word-label').textContent = opts.hint.wordLabel;
+        document.getElementById('fb-hint-step').textContent = `${opts.hint.label} • ${opts.hint.stepNum}/${opts.hint.totalSteps}`;
+        document.getElementById('fb-hint-text').textContent = opts.hint.text;
+      } else {
+        hintBox.classList.add('hidden');
+      }
+
+      if (opts.secondaryLabel && typeof opts.onSecondary === 'function') {
+        secBtn.textContent = opts.secondaryLabel;
+        secBtn.onclick = opts.onSecondary;
+        secBtn.classList.remove('hidden');
+      } else {
+        secBtn.classList.add('hidden');
+      }
+
+      priBtn.textContent = opts.primaryLabel || 'Continuar';
+      priBtn.onclick = () => {
+        closeFeedbackOverlay();
+        if (typeof opts.onPrimary === 'function') opts.onPrimary();
+      };
+
+      if (opts.sparkles) {
+        burstKuromiSparkles('fb-sparkles', opts.sparkles);
+      } else {
+        document.getElementById('fb-sparkles').innerHTML = '';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (opts.autoCloseMs) {
+        feedbackAutoTimer = setTimeout(closeFeedbackOverlay, opts.autoCloseMs);
+      }
+    }
+
+    function closeFeedbackOverlay() {
+      clearTimeout(feedbackAutoTimer);
+      const modal = document.getElementById('modal-feedback');
+      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
@@ -1245,8 +1683,10 @@
       document.getElementById('study-count').textContent = state.studyDays.length;
       document.getElementById('home-cw-wins').textContent = state.crosswordWins || 0;
       document.getElementById('home-cw-mastered').textContent = `${getMasteredInBankCount()}/${cwBank.words.length}`;
+
+      const savedCountText = generatedPacks.length > 0 ? ` • ${generatedPacks.length} salva(s)` : '';
       document.getElementById('home-cw-subtitle').textContent =
-        `${cwBank.packs.length} cruzadas prontas + gerador infinito (${cwBank.words.length} conceitos • v${cwBank.bankVersion}).`;
+        `${cwBank.packs.length} prontas + gerador infinito${savedCountText} (${cwBank.words.length} conceitos).`;
 
       document.getElementById('home-cw-pills').innerHTML = cwBank.categories.map((cat, idx) => `
         <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${
@@ -1255,6 +1695,19 @@
             : 'bg-km-pink/15 text-km-pinkDark dark:text-km-pink'
         }">${escapeHtml(cat.emoji)} ${escapeHtml(cat.name)}</span>
       `).join('');
+
+      const resumeBtn = document.getElementById('home-resume-btn');
+      if (cw.pack && !cw.won) {
+        const solvedNow = Object.keys(cw.solved).length;
+        const icon = cw.mode === 'generated' ? '🎲' : '📌';
+        document.getElementById('home-resume-text').textContent =
+          `Continuar: ${icon} ${cw.pack.name} (${solvedNow}/${cw.entries.length} resolvidas)`;
+        resumeBtn.classList.remove('hidden');
+        resumeBtn.classList.add('flex');
+      } else {
+        resumeBtn.classList.add('hidden');
+        resumeBtn.classList.remove('flex');
+      }
 
       const todayDone = state.studyDays.includes(getTodayStr());
       const btnStudy = document.getElementById('btn-studied-today');
@@ -1273,8 +1726,8 @@
     }
 
     function quickNewCrosswordFromHome() {
-      switchScreen('crossword');
       cwGenerateNewPuzzle();
+      switchScreen('crossword');
     }
 
     function renderNotifHeaderBtn() {
@@ -1404,7 +1857,6 @@
       const slot = AUTO_REMINDER_SLOTS[testNotifIdx % AUTO_REMINDER_SLOTS.length];
       testNotifIdx++;
       const bodyText = `${slot.body} (${state.studyGoal})`;
-
       showNotifTestBanner(slot.title, bodyText);
 
       const { LocalNotifications } = getCapacitorPlugins();
@@ -1466,9 +1918,7 @@
         AUTO_REMINDER_SLOTS.forEach(slot => {
           const target = new Date();
           target.setHours(slot.hour, 0, 0, 0);
-          if (studiedToday || target <= now) {
-            target.setDate(target.getDate() + 1);
-          }
+          if (studiedToday || target <= now) target.setDate(target.getDate() + 1);
           notifications.push({
             id: slot.id,
             title: slot.title,
@@ -1481,17 +1931,14 @@
           });
         });
 
-        if (notifications.length) {
-          await LocalNotifications.schedule({ notifications });
-        }
+        if (notifications.length) await LocalNotifications.schedule({ notifications });
       } catch (e) {
         console.warn('Aviso ao agendar notificações nativas:', e);
       }
     }
 
     function checkWebAutoReminders() {
-      if (state.notificationsMuted) return;
-      if (!document.hidden) return;
+      if (state.notificationsMuted || !document.hidden) return;
       const today = getTodayStr();
       if (state.studyDays.includes(today)) return;
 
@@ -1506,9 +1953,7 @@
           saveState();
           try {
             if ('Notification' in window && Notification.permission === 'granted') {
-              new Notification(slot.title, {
-                body: `${slot.body} (${state.studyGoal})`
-              });
+              new Notification(slot.title, { body: `${slot.body} (${state.studyGoal})` });
             }
           } catch (e) {}
         }
@@ -1530,12 +1975,16 @@
       const { App } = getCapacitorPlugins();
       if (App && App.addListener) {
         App.addListener('appStateChange', ({ isActive }) => {
+          if (!isActive) cwPersistBoard();
           syncNativeAutoReminders(isActive);
         });
       }
       document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cwPersistBoard();
         syncNativeAutoReminders(!document.hidden);
       });
+      window.addEventListener('pagehide', () => cwPersistBoard());
+      window.addEventListener('beforeunload', () => cwPersistBoard());
       syncNativeAutoReminders(false);
     }
 
@@ -1546,12 +1995,8 @@
       const pr = dir === 'H' ? 1 : 0;
       const pc = dir === 'V' ? 1 : 0;
 
-      if (r < 0 || c < 0 || r + dr * (word.length - 1) >= rows || c + dc * (word.length - 1) >= cols) {
-        return -1;
-      }
-      if (grid.has(`${r - dr},${c - dc}`) || grid.has(`${r + dr * word.length},${c + dc * word.length}`)) {
-        return -1;
-      }
+      if (r < 0 || c < 0 || r + dr * (word.length - 1) >= rows || c + dc * (word.length - 1) >= cols) return -1;
+      if (grid.has(`${r - dr},${c - dc}`) || grid.has(`${r + dr * word.length},${c + dc * word.length}`)) return -1;
 
       let intersections = 0;
       for (let k = 0; k < word.length; k++) {
@@ -1561,10 +2006,8 @@
         if (existing) {
           if (existing !== word[k]) return -1;
           intersections++;
-        } else {
-          if (grid.has(`${rr + pr},${cc + pc}`) || grid.has(`${rr - pr},${cc - pc}`)) {
-            return -1;
-          }
+        } else if (grid.has(`${rr + pr},${cc + pc}`) || grid.has(`${rr - pr},${cc - pc}`)) {
+          return -1;
         }
       }
       return intersections;
@@ -1582,7 +2025,6 @@
       const pool = categoryId === 'misto'
         ? cwBank.words.slice()
         : cwBank.words.filter(w => w.categoryId === categoryId);
-
       if (pool.length < 4) return null;
 
       const masteredSet = new Set(state.masteredWords);
@@ -1592,7 +2034,6 @@
       let best = null;
 
       for (let attempt = 0; attempt < 55; attempt++) {
-        // Prioriza conceitos não dominados e fora do histórico recente, com aleatoriedade
         const scored = pool.map(w => {
           let priority = Math.random() * 1.4;
           if (!recentSet.has(w.word)) priority += 2.2;
@@ -1634,9 +2075,7 @@
                   const sr = dir === 'V' ? pr - ck : pr;
                   const sc = dir === 'H' ? pc - ck : pc;
                   const inter = cwCanPlaceWord(grid, GRID, GRID, cand.word, sr, sc, dir);
-                  if (inter > 0) {
-                    options.push({ r: sr, c: sc, dir, inter });
-                  }
+                  if (inter > 0) options.push({ r: sr, c: sc, dir, inter });
                 }
               }
             }
@@ -1668,9 +2107,7 @@
         const cols = maxC - minC + 1;
         const area = rows * cols;
         const score = placed.length * 100 + freshCount * 28 + totalInter * 16 - area * 0.55 - Math.abs(rows - cols) * 3;
-        if (!best || score > best.score) {
-          best = { placed, minR, minC, rows, cols, score, freshCount };
-        }
+        if (!best || score > best.score) best = { placed, minR, minC, rows, cols, score, freshCount };
       }
 
       if (!best) return null;
@@ -1678,7 +2115,7 @@
       const genNum = (state.generatedCount || 0) + 1;
       const cat = cwBank.categories.find(c => c.id === categoryId) || cwBank.categories[0];
       const puzzle = {
-        id: `gen-${categoryId}-${Date.now()}`,
+        id: `gen-${categoryId}-${Date.now()}-${genNum}`,
         categoryId,
         name: `Gerada #${genNum} • ${cat.shortName}`,
         difficulty: best.placed.length >= 8 ? 'Desafio' : 'Leve',
@@ -1686,6 +2123,7 @@
         cols: best.cols,
         isGenerated: true,
         freshCount: best.freshCount,
+        savedAt: Date.now(),
         entries: best.placed.map(({ item, r, c, dir }) => {
           const allClues = [item.clue, ...(Array.isArray(item.altClues) ? item.altClues : [])];
           const chosenClue = allClues[Math.floor(Math.random() * allClues.length)];
@@ -1707,6 +2145,7 @@
       const updatedRecent = state.recentWords.filter(w => !puzzle.entries.some(e => e.word === w));
       puzzle.entries.forEach(e => updatedRecent.push(e.word));
       state.recentWords = updatedRecent.slice(-maxRecent);
+      upsertGeneratedPack(puzzle);
       saveState();
 
       return puzzle;
@@ -1728,6 +2167,7 @@
       cellMap: {},
       userInput: {},
       solved: {},
+      hintLevels: {},
       wrongCells: {},
       activeEntryIdx: 0,
       activeCell: { r: 0, c: 0 },
@@ -1737,34 +2177,47 @@
     function cwPersistBoard() {
       if (!cw.pack) return;
       state.activeCategoryId = cw.categoryId;
+      if (cw.mode === 'generated') {
+        upsertGeneratedPack(cw.pack);
+      }
+      boardProgress[cw.pack.id] = {
+        userInput: { ...cw.userInput },
+        solved: { ...cw.solved },
+        hintLevels: { ...cw.hintLevels },
+        won: Boolean(cw.won),
+        activeEntryIdx: cw.activeEntryIdx,
+        activeCell: { ...cw.activeCell },
+        updatedAt: Date.now()
+      };
+      saveBoardProgress();
       state.savedBoard = {
         mode: cw.mode,
         categoryId: cw.categoryId,
+        packId: cw.pack.id,
         pack: cw.mode === 'generated' ? cw.pack : null,
-        packId: cw.mode === 'pack' ? cw.pack.id : null,
-        userInput: cw.userInput,
-        solved: cw.solved,
-        won: cw.won
+        userInput: { ...cw.userInput },
+        solved: { ...cw.solved },
+        won: Boolean(cw.won)
       };
       saveState();
     }
 
-    function cwHydratePuzzle(pack, mode, savedData = null) {
+    function cwHydratePuzzle(pack, mode, explicitProgress = undefined) {
+      const savedProg = explicitProgress !== undefined ? explicitProgress : (boardProgress[pack.id] || null);
       cw.mode = mode;
       cw.categoryId = pack.categoryId || state.activeCategoryId || cwBank.categories[0].id;
       cw.pack = pack;
       cw.solution = {};
       cw.cellMap = {};
-      cw.userInput = savedData && savedData.userInput ? { ...savedData.userInput } : {};
-      cw.solved = savedData && savedData.solved ? { ...savedData.solved } : {};
+      cw.userInput = savedProg && savedProg.userInput ? { ...savedProg.userInput } : {};
+      cw.solved = savedProg && savedProg.solved ? { ...savedProg.solved } : {};
+      cw.hintLevels = savedProg && savedProg.hintLevels ? { ...savedProg.hintLevels } : {};
       cw.wrongCells = {};
-      cw.won = Boolean(savedData && savedData.won);
+      cw.won = Boolean(savedProg && savedProg.won);
 
       const starts = [];
       pack.entries.forEach(e => {
-        if (!starts.some(s => s.r === e.r && s.c === e.c)) {
-          starts.push({ r: e.r, c: e.c });
-        }
+        if (!starts.some(s => s.r === e.r && s.c === e.c)) starts.push({ r: e.r, c: e.c });
       });
       starts.sort((a, b) => a.r - b.r || a.c - b.c);
       const startNumMap = {};
@@ -1786,13 +2239,25 @@
         return { ...e, num, idx: eIdx, cells };
       });
 
-      const firstUnsolved = cw.entries.find(e => !cw.solved[e.idx]) || cw.entries[0];
-      cw.activeEntryIdx = firstUnsolved.idx;
-      const firstEmpty = firstUnsolved.cells.find(cell => !cw.userInput[cell.key]) || firstUnsolved.cells[0];
-      cw.activeCell = { r: firstEmpty.r, c: firstEmpty.c };
-      document.getElementById('cw-note-banner').classList.add('hidden');
+      if (savedProg && Number.isInteger(savedProg.activeEntryIdx) && cw.entries[savedProg.activeEntryIdx]) {
+        cw.activeEntryIdx = savedProg.activeEntryIdx;
+      } else {
+        const firstUnsolved = cw.entries.find(e => !cw.solved[e.idx]) || cw.entries[0];
+        cw.activeEntryIdx = firstUnsolved.idx;
+      }
+
+      if (savedProg && savedProg.activeCell && cw.cellMap[`${savedProg.activeCell.r}-${savedProg.activeCell.c}`]) {
+        cw.activeCell = { r: savedProg.activeCell.r, c: savedProg.activeCell.c };
+      } else {
+        const entry = cw.entries[cw.activeEntryIdx];
+        const firstEmpty = entry.cells.find(cell => !cw.userInput[cell.key]) || entry.cells[0];
+        cw.activeCell = { r: firstEmpty.r, c: firstEmpty.c };
+      }
+
+      hideWordPopup();
       cwPersistBoard();
       renderCrossword();
+      scheduleGridResize();
     }
 
     function cwSelectCategory(categoryId) {
@@ -1802,7 +2267,9 @@
         const nextUncompleted = catPacks.find(p => !state.completedPacks.includes(p.id)) || catPacks[0];
         cwHydratePuzzle(nextUncompleted, 'pack');
       } else {
-        cwGenerateNewPuzzle(categoryId);
+        const savedInCat = generatedPacks.find(p => p.categoryId === categoryId);
+        if (savedInCat) cwHydratePuzzle(savedInCat, 'generated');
+        else cwGenerateNewPuzzle(categoryId);
       }
     }
 
@@ -1810,6 +2277,27 @@
       const pack = cwBank.packs.find(p => p.id === packId);
       if (!pack) return;
       cwHydratePuzzle(pack, 'pack');
+    }
+
+    function cwLoadGeneratedById(packId) {
+      const pack = generatedPacks.find(p => p.id === packId);
+      if (!pack) return;
+      cwHydratePuzzle(pack, 'generated');
+    }
+
+    function cwDeleteGeneratedPack(packId, event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      generatedPacks = generatedPacks.filter(p => p.id !== packId);
+      delete boardProgress[packId];
+      saveGeneratedPacks();
+      saveBoardProgress();
+      if (cw.mode === 'generated' && cw.pack && cw.pack.id === packId) {
+        cwSelectCategory(cwBank.categories[0].id);
+      }
+      renderPuzzlesModal();
+      renderHome();
+      renderCrossword();
+      showToast('Cruzada salva removida.');
     }
 
     function cwGenerateNewPuzzle(targetCategoryId) {
@@ -1821,9 +2309,9 @@
         showToast('Não foi possível variar agora; carreguei uma cruzada pronta! 💜');
         return;
       }
-      cwHydratePuzzle(puzzle, 'generated');
+      cwHydratePuzzle(puzzle, 'generated', null);
       const freshMsg = puzzle.freshCount > 0 ? ` (${puzzle.freshCount} inéditas!)` : '';
-      showToast(`✨ Nova cruzada gerada${freshMsg}`);
+      showToast(`💾 Salva! Nova cruzada criada${freshMsg}`);
     }
 
     function cwPlayNext() {
@@ -1841,7 +2329,7 @@
       if (cw.mode === 'pack' && cw.pack) {
         const updatedPack = cwBank.packs.find(p => p.id === cw.pack.id);
         if (updatedPack) {
-          cwHydratePuzzle(updatedPack, 'pack', { userInput: cw.userInput, solved: cw.solved, won: cw.won });
+          cwHydratePuzzle(updatedPack, 'pack', boardProgress[updatedPack.id]);
           return;
         }
       }
@@ -1854,7 +2342,7 @@
 
     function cwResetPuzzle() {
       if (!cw.pack) return;
-      cwHydratePuzzle(cw.pack, cw.mode);
+      cwHydratePuzzle(cw.pack, cw.mode, null);
       showToast('Cruzada reiniciada!');
     }
 
@@ -1870,6 +2358,7 @@
         cw.activeEntryIdx = info.words[0];
       }
       cw.activeCell = { r, c };
+      cwPersistBoard();
       renderCrossword();
     }
 
@@ -1880,6 +2369,7 @@
       const firstEmpty = entry.cells.find(cell => !cw.userInput[cell.key]);
       const target = firstEmpty || entry.cells[0];
       cw.activeCell = { r: target.r, c: target.c };
+      cwPersistBoard();
       renderCrossword();
     }
 
@@ -1937,9 +2427,7 @@
       for (let i = pos + 1; i < entry.cells.length; i++) {
         if (!cw.userInput[entry.cells[i].key]) { nextCell = entry.cells[i]; break; }
       }
-      if (!nextCell && pos + 1 < entry.cells.length) {
-        nextCell = entry.cells[pos + 1];
-      }
+      if (!nextCell && pos + 1 < entry.cells.length) nextCell = entry.cells[pos + 1];
       if (nextCell) {
         cw.activeCell = { r: nextCell.r, c: nextCell.c };
       } else if (cw.solved[entry.idx] && !cw.won) {
@@ -1972,17 +2460,6 @@
       });
 
       if (newlySolved) {
-        const refEl = document.getElementById('cw-note-ref');
-        if (newlySolved.obraRef) {
-          refEl.textContent = newlySolved.obraRef;
-          refEl.classList.remove('hidden');
-        } else {
-          refEl.classList.add('hidden');
-        }
-        document.getElementById('cw-note-banner').classList.remove('hidden');
-        document.getElementById('cw-note-text').textContent = newlySolved.note;
-        showToast(`✨ ${newlySolved.display || newlySolved.word} completa!`);
-
         if (Object.keys(cw.solved).length === cw.entries.length && !cw.won) {
           cw.won = true;
           state.crosswordWins = (state.crosswordWins || 0) + 1;
@@ -1991,6 +2468,7 @@
           }
           saveState();
           renderHome();
+          hideWordPopup();
           const masteredLine = newMasteredCount > 0 ? ` (+${newMasteredCount} novo conceito dominado!)` : '';
           openVictoryModal(
             'Cruzada completa, Luisa! ✏️💜',
@@ -2000,6 +2478,7 @@
         } else {
           saveState();
           renderHome();
+          showWordPopup(newlySolved);
         }
       }
     }
@@ -2021,63 +2500,188 @@
       renderCrossword();
     }
 
-    function cwCheckBoard() {
-      cw.wrongCells = {};
-      let errors = 0;
-      Object.keys(cw.userInput).forEach(key => {
-        if (cw.userInput[key] && cw.userInput[key] !== cw.solution[key]) {
-          cw.wrongCells[key] = true;
-          errors++;
+    function cwShowHintFeedbackForEntry(focusEntry, wrongCount, wrongKeysList) {
+      const prevStep = cw.hintLevels[focusEntry.word] || 0;
+      const hint = buildProgressiveHint(focusEntry, prevStep);
+      cw.hintLevels[focusEntry.word] = prevStep + 1;
+      cwPersistBoard();
+
+      const firstWrongKey = focusEntry.cells.find(c => cw.wrongCells[c.key]) || { key: wrongKeysList[0] };
+      const [wr, wc] = firstWrongKey.key.split('-').map(Number);
+
+      openFeedbackOverlay({
+        mood: 'thinking',
+        animClass: 'anim-wiggle',
+        borderClass: 'border-km-pink',
+        badge: `${wrongCount} letra(s) para revisar`,
+        badgeClass: 'bg-rose-500/20 text-rose-700 dark:text-rose-300',
+        title: 'Quase lá, Luisa! 💜',
+        titleClass: 'text-km-pinkDark dark:text-km-pink',
+        message: 'Destaquei em rosa onde revisar e separei outra dica da Kuromi pra te ajudar:',
+        sparkles: ['💭', '✨', '💜', '❓', '🎀'],
+        hint: {
+          wordLabel: `${focusEntry.num}${focusEntry.dir} • ${focusEntry.word.length} letras`,
+          label: hint.label,
+          stepNum: hint.stepNum,
+          totalSteps: hint.totalSteps,
+          text: hint.text
+        },
+        secondaryLabel: '💡 Outra dica',
+        onSecondary: () => cwShowHintFeedbackForEntry(focusEntry, wrongCount, wrongKeysList),
+        primaryLabel: '🎯 Ir pra palavra',
+        onPrimary: () => {
+          cw.activeEntryIdx = focusEntry.idx;
+          if (!isNaN(wr) && !isNaN(wc)) cw.activeCell = { r: wr, c: wc };
+          cwPersistBoard();
+          renderCrossword();
         }
       });
+    }
+
+    function cwCheckBoard() {
+      if (!cw.pack) return;
+      cw.wrongCells = {};
+      const allSolutionKeys = Object.keys(cw.solution);
+      const filledKeys = allSolutionKeys.filter(k => Boolean(cw.userInput[k]));
+      const wrongKeys = filledKeys.filter(k => cw.userInput[k] !== cw.solution[k]);
+      wrongKeys.forEach(k => { cw.wrongCells[k] = true; });
       renderCrossword();
-      if (errors === 0) showToast('Tudo certinho até agora, Luisa! 💜');
-      else showToast(`${errors} letra(s) para revisar (destacadas em rosa)!`);
+
+      // Caso 1: Já venceu!
+      if (cw.won || (filledKeys.length === allSolutionKeys.length && wrongKeys.length === 0)) {
+        cwCheckCompletedWords();
+        if (!document.getElementById('modal-victory').classList.contains('flex')) {
+          fireConfetti(28);
+          openFeedbackOverlay({
+            mood: 'celebrate',
+            animClass: 'anim-cheer',
+            borderClass: 'border-emerald-400',
+            badge: 'Tudo perfeito!',
+            badgeClass: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300',
+            title: 'Parabéns, Luisa! 🖤✨',
+            titleClass: 'text-emerald-700 dark:text-emerald-300',
+            message: 'Você completou 100% desta cruzada sem nenhum erro!',
+            sparkles: ['✨', '💜', '🎀', '🖤', '⭐', '🌸'],
+            primaryLabel: '🎲 Próxima cruzada',
+            onPrimary: () => cwPlayNext()
+          });
+        }
+        return;
+      }
+
+      // Caso 2: Há letras erradas -> Kuromi dá outra dica progressiva!
+      if (wrongKeys.length > 0) {
+        const activeEntry = cw.entries[cw.activeEntryIdx];
+        const focusEntry = (activeEntry && activeEntry.cells.some(c => cw.wrongCells[c.key]))
+          ? activeEntry
+          : cw.entries.find(e => e.cells.some(c => cw.wrongCells[c.key])) || activeEntry || cw.entries[0];
+        cwShowHintFeedbackForEntry(focusEntry, wrongKeys.length, wrongKeys);
+        return;
+      }
+
+      // Caso 3: Nenhuma letra preenchida ainda -> Kuromi anima e dá dica inicial!
+      if (filledKeys.length === 0) {
+        const activeEntry = cw.entries[cw.activeEntryIdx] || cw.entries[0];
+        const hint = buildProgressiveHint(activeEntry, cw.hintLevels[activeEntry.word] || 0);
+        cw.hintLevels[activeEntry.word] = (cw.hintLevels[activeEntry.word] || 0) + 1;
+        cwPersistBoard();
+        openFeedbackOverlay({
+          mood: 'happy',
+          animClass: 'anim-cheer',
+          borderClass: 'border-km-pink',
+          badge: 'Vamos começar!',
+          badgeClass: 'bg-km-pink/20 text-km-pinkDark dark:text-km-pink',
+          title: 'Bora jogar, Luisa! 🎀',
+          titleClass: 'text-km-pinkDark dark:text-km-pink',
+          message: 'Você ainda não preencheu letras. Que tal começar com esta ajudinha?',
+          sparkles: ['✨', '💜', '🎀', '✏️'],
+          hint: {
+            wordLabel: `${activeEntry.num}${activeEntry.dir} • ${activeEntry.word.length} letras`,
+            label: hint.label,
+            stepNum: hint.stepNum,
+            totalSteps: hint.totalSteps,
+            text: hint.text
+          },
+          primaryLabel: 'Começar!'
+        });
+        return;
+      }
+
+      // Caso 4: Tudo certo até aqui! Kuromi parabeniza com confete + progresso!
+      const pct = Math.round((filledKeys.length / allSolutionKeys.length) * 100);
+      const cheerMsg = KUROMI_CHEER_PHRASES[Math.floor(Math.random() * KUROMI_CHEER_PHRASES.length)];
+      fireConfetti(14);
+      openFeedbackOverlay({
+        mood: 'celebrate',
+        animClass: 'anim-cheer',
+        borderClass: 'border-emerald-400',
+        badge: 'Tudo certinho!',
+        badgeClass: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300',
+        title: cheerMsg,
+        titleClass: 'text-emerald-700 dark:text-emerald-300',
+        message: 'Nenhuma letra errada até agora. Continua que você está arrasando!',
+        sparkles: ['✨', '💜', '🎀', '🖤', '⭐', '🌸'],
+        progress: {
+          pct,
+          label: `${filledKeys.length}/${allSolutionKeys.length} letras (${pct}%) • ${Object.keys(cw.solved).length}/${cw.entries.length} palavras`
+        },
+        primaryLabel: 'Continuar 💜',
+        autoCloseMs: 3800
+      });
+    }
+
+    // ==================== AUTO-DIMENSIONAMENTO DA GRADE (ZERO ROLAGEM!) ====================
+    function resizeCwGrid() {
+      if (currentScreen !== 'crossword' || !cw.pack) return;
+      const stage = document.getElementById('cw-grid-stage');
+      const gridEl = document.getElementById('cw-grid');
+      if (!stage || !gridEl) return;
+
+      const availW = stage.clientWidth - 12;
+      const availH = stage.clientHeight - 12;
+      if (availW <= 40 || availH <= 40) return;
+
+      const cols = cw.pack.cols;
+      const rows = cw.pack.rows;
+      const gap = 2.5;
+      const maxCellW = (availW - gap * (cols - 1)) / cols;
+      const maxCellH = (availH - gap * (rows - 1)) / rows;
+      const cellSize = Math.max(18, Math.min(42, Math.floor(Math.min(maxCellW, maxCellH))));
+
+      gridEl.style.gap = `${gap}px`;
+      gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+      gridEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
+      gridEl.style.width = `${cellSize * cols + gap * (cols - 1)}px`;
+      gridEl.style.height = `${cellSize * rows + gap * (rows - 1)}px`;
+      gridEl.style.fontSize = `${Math.max(10, Math.round(cellSize * 0.52))}px`;
+
+      const numSize = Math.max(6, Math.min(9, Math.round(cellSize * 0.25)));
+      gridEl.querySelectorAll('.cw-num').forEach(el => { el.style.fontSize = `${numSize}px`; });
+    }
+
+    function scheduleGridResize() {
+      resizeCwGrid();
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(resizeCwGrid);
+      }
+      setTimeout(resizeCwGrid, 60);
     }
 
     function renderCrossword() {
       if (!cw.pack) return;
       const pack = cw.pack;
 
-      // Abas de Categorias
-      document.getElementById('cw-category-tabs').innerHTML = cwBank.categories.map(cat => {
-        const active = cat.id === cw.categoryId;
-        return `
-          <button onclick="cwSelectCategory('${escapeHtml(cat.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition flex items-center gap-1 ${
-            active
-              ? 'bg-[#2A1845] dark:bg-km-lav text-white dark:text-[#140E1F] shadow-sm'
-              : 'bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border text-purple-700/80 dark:text-km-lav hover:border-km-pink/60'
-          }"><span>${escapeHtml(cat.emoji)}</span><span>${escapeHtml(cat.shortName)}</span></button>
-        `;
-      }).join('');
-
-      // Resumo da cruzada e do banco
-      document.getElementById('cw-board-label').textContent =
-        `${cw.mode === 'generated' ? '🎲 ' : '📌 '}${pack.name} • ${pack.difficulty}`;
-      document.getElementById('cw-bank-summary').textContent =
-        `v${cwBank.bankVersion} • ${cwBank.words.length} conceitos`;
-
-      // Pacotes prontos da categoria ativa
-      const catPacks = cwBank.packs.filter(p => p.categoryId === cw.categoryId);
-      const packButtons = catPacks.map(p => {
-        const isCurrent = cw.mode === 'pack' && cw.pack.id === p.id;
-        const done = state.completedPacks.includes(p.id);
-        return `
-          <button onclick="cwLoadPackById('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition ${
-            isCurrent
-              ? 'bg-km-pink text-white shadow-sm'
-              : 'bg-white dark:bg-km-card border border-km-lightBorder dark:border-km-border text-purple-700/80 dark:text-km-lav'
-          }">${escapeHtml(p.name)}${done ? ' ✓' : ''}</button>
-        `;
-      });
-      if (cw.mode === 'generated') {
-        packButtons.unshift(`
-          <span class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap bg-km-pink text-white shadow-sm">
-            🎲 ${escapeHtml(pack.name)}
-          </span>
-        `);
+      // Cabeçalho compacto da cruzada ativa
+      document.getElementById('cw-board-icon').textContent = cw.mode === 'generated' ? '🎲' : '📌';
+      document.getElementById('cw-board-label').textContent = pack.name;
+      const savedBadge = document.getElementById('cw-saved-count-badge');
+      if (generatedPacks.length > 0) {
+        savedBadge.textContent = `💾 ${generatedPacks.length}`;
+        savedBadge.title = `${generatedPacks.length} cruzada(s) gerada(s) salva(s)`;
+        savedBadge.classList.remove('hidden');
+      } else {
+        savedBadge.classList.add('hidden');
       }
-      document.getElementById('cw-pack-tabs').innerHTML = packButtons.join('');
 
       document.getElementById('cw-solved-count').textContent = Object.keys(cw.solved).length;
       document.getElementById('cw-total-count').textContent = cw.entries.length;
@@ -2085,7 +2689,7 @@
 
       const activeEntry = cw.entries[cw.activeEntryIdx] || cw.entries[0];
       document.getElementById('cw-clue-badge').textContent = `${activeEntry.num}${activeEntry.dir}`;
-      document.getElementById('cw-clue-len').textContent = `${activeEntry.dir === 'H' ? 'Horizontal' : 'Vertical'} • ${activeEntry.word.length} letras`;
+      document.getElementById('cw-clue-len').textContent = `${activeEntry.word.length}L`;
       const refBadge = document.getElementById('cw-clue-ref');
       if (activeEntry.obraRef) {
         refBadge.textContent = activeEntry.obraRef;
@@ -2099,7 +2703,6 @@
       const activeCellKey = `${cw.activeCell.r}-${cw.activeCell.c}`;
 
       const gridEl = document.getElementById('cw-grid');
-      gridEl.style.gridTemplateColumns = `repeat(${pack.cols}, minmax(0, 1fr))`;
       let html = '';
       for (let r = 0; r < pack.rows; r++) {
         for (let c = 0; c < pack.cols; c++) {
@@ -2142,7 +2745,7 @@
         const isCur = e.idx === cw.activeEntryIdx;
         const isDone = Boolean(cw.solved[e.idx]);
         return `
-          <button onclick="cwSelectEntry(${e.idx})" class="w-full text-left p-2 rounded-xl transition flex items-start gap-2 ${
+          <button onclick="cwSelectEntry(${e.idx}); closeCluesModal();" class="w-full text-left p-2 rounded-xl transition flex items-start gap-2 ${
             isCur
               ? 'bg-km-pink/15 border border-km-pink/50 text-km-ink dark:text-white font-semibold'
               : 'hover:bg-km-lightBg dark:hover:bg-km-bg text-purple-800/85 dark:text-purple-100/80'
@@ -2154,19 +2757,133 @@
 
       document.getElementById('cw-clues-h').innerHTML = cw.entries.filter(e => e.dir === 'H').map(renderClueItem).join('');
       document.getElementById('cw-clues-v').innerHTML = cw.entries.filter(e => e.dir === 'V').map(renderClueItem).join('');
+
+      scheduleGridResize();
+    }
+
+    // ==================== GAVETAS (MINHAS CRUZADAS & TODAS AS DICAS) ====================
+    function renderPuzzlesModal() {
+      document.getElementById('puzzles-modal-sub').textContent =
+        `Banco v${cwBank.bankVersion} • ${cwBank.words.length} conceitos • ${generatedPacks.length} gerada(s) salva(s)`;
+
+      const catTabs = [{ id: 'all', shortName: 'Todas', emoji: '✨' }, ...cwBank.categories];
+      document.getElementById('puzzles-cat-tabs').innerHTML = catTabs.map(cat => {
+        const active = cat.id === puzzlesModalCatId;
+        return `
+          <button onclick="puzzlesModalCatId='${escapeHtml(cat.id)}'; renderPuzzlesModal();" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition flex items-center gap-1 ${
+            active
+              ? 'bg-km-pink text-white shadow-sm'
+              : 'bg-km-lightBg dark:bg-km-bg border border-km-lightBorder dark:border-km-border text-purple-700/85 dark:text-km-lav'
+          }"><span>${escapeHtml(cat.emoji)}</span><span>${escapeHtml(cat.shortName)}</span></button>
+        `;
+      }).join('');
+
+      const filteredSaved = puzzlesModalCatId === 'all'
+        ? generatedPacks
+        : generatedPacks.filter(p => p.categoryId === puzzlesModalCatId);
+
+      const savedSection = document.getElementById('puzzles-saved-section');
+      if (filteredSaved.length > 0) {
+        savedSection.classList.remove('hidden');
+        document.getElementById('puzzles-saved-count').textContent = `${filteredSaved.length} salva(s)`;
+        document.getElementById('puzzles-saved-list').innerHTML = filteredSaved.map(p => {
+          const prog = boardProgress[p.id];
+          const solvedCount = prog && prog.solved ? Object.keys(prog.solved).length : 0;
+          const isCurrent = cw.mode === 'generated' && cw.pack && cw.pack.id === p.id;
+          const isDone = Boolean(prog && prog.won);
+          const dateLabel = p.savedAt
+            ? new Date(p.savedAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
+            : '';
+          return `
+            <div onclick="cwLoadGeneratedById('${escapeHtml(p.id)}'); closePuzzlesModal();" class="cursor-pointer p-2.5 rounded-2xl border transition flex items-center justify-between gap-2 ${
+              isCurrent
+                ? 'bg-km-pink/15 border-km-pink text-km-ink dark:text-white'
+                : 'bg-km-lightBg dark:bg-km-bg border-km-lightBorder dark:border-km-border hover:border-km-pink/60'
+            }">
+              <div class="min-w-0 leading-tight">
+                <p class="text-xs font-bold truncate">🎲 ${escapeHtml(p.name)} ${isDone ? '✓' : ''}</p>
+                <p class="text-[10px] text-purple-700/75 dark:text-km-lav/75 mt-0.5">${solvedCount}/${p.entries.length} resolvidas${dateLabel ? ` • salva em ${dateLabel}` : ''} • ${escapeHtml(p.difficulty || 'Desafio')}</p>
+              </div>
+              <button onclick="cwDeleteGeneratedPack('${escapeHtml(p.id)}', event)" title="Remover cruzada salva" class="w-8 h-8 rounded-xl text-xs bg-white/70 dark:bg-km-card border border-km-lightBorder dark:border-km-border hover:border-rose-400 hover:text-rose-500 transition shrink-0 flex items-center justify-center">🗑️</button>
+            </div>
+          `;
+        }).join('');
+      } else {
+        savedSection.classList.add('hidden');
+      }
+
+      const filteredReady = puzzlesModalCatId === 'all'
+        ? cwBank.packs
+        : cwBank.packs.filter(p => p.categoryId === puzzlesModalCatId);
+
+      document.getElementById('puzzles-ready-list').innerHTML = filteredReady.map(p => {
+        const prog = boardProgress[p.id];
+        const solvedCount = prog && prog.solved ? Object.keys(prog.solved).length : 0;
+        const isCurrent = cw.mode === 'pack' && cw.pack && cw.pack.id === p.id;
+        const isDone = state.completedPacks.includes(p.id) || Boolean(prog && prog.won);
+        return `
+          <button onclick="cwLoadPackById('${escapeHtml(p.id)}'); closePuzzlesModal();" class="w-full text-left p-2.5 rounded-2xl border transition flex items-center justify-between gap-2 ${
+            isCurrent
+              ? 'bg-km-pink/15 border-km-pink text-km-ink dark:text-white'
+              : 'bg-km-lightBg dark:bg-km-bg border-km-lightBorder dark:border-km-border hover:border-km-pink/60'
+          }">
+            <div class="min-w-0 leading-tight">
+              <p class="text-xs font-bold truncate">📌 ${escapeHtml(p.name)} ${isDone ? '✓' : ''}</p>
+              <p class="text-[10px] text-purple-700/75 dark:text-km-lav/75 mt-0.5">${solvedCount}/${p.entries.length} resolvidas • ${escapeHtml(p.difficulty || 'Clássica')}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+              isDone ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-km-lav/20 text-purple-800 dark:text-km-lav'
+            }">${isDone ? 'Completa' : 'Abrir'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openPuzzlesModal() {
+      puzzlesModalCatId = 'all';
+      renderPuzzlesModal();
+      const modal = document.getElementById('modal-puzzles');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePuzzlesModal() {
+      const modal = document.getElementById('modal-puzzles');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openCluesModal() {
+      if (!cw.pack) return;
+      document.getElementById('clues-modal-sub').textContent = `${cw.pack.name} • ${Object.keys(cw.solved).length}/${cw.entries.length} resolvidas`;
+      const modal = document.getElementById('modal-clues');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCluesModal() {
+      const modal = document.getElementById('modal-clues');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function restoreInitialBoard() {
+      migrateLegacySavedBoard();
       const saved = state.savedBoard;
       try {
-        if (saved && saved.mode === 'generated' && saved.pack && Array.isArray(saved.pack.entries) && saved.pack.entries.length >= 4) {
-          cwHydratePuzzle(saved.pack, 'generated', saved);
-          return;
+        if (saved && saved.mode === 'generated') {
+          const targetId = saved.packId || (saved.pack && saved.pack.id);
+          const foundGen = generatedPacks.find(p => p.id === targetId) || (saved.pack && saved.pack.entries ? saved.pack : null);
+          if (foundGen) {
+            upsertGeneratedPack(foundGen);
+            cwHydratePuzzle(foundGen, 'generated', boardProgress[foundGen.id] || saved);
+            return;
+          }
         }
         if (saved && saved.mode === 'pack' && saved.packId) {
           const found = cwBank.packs.find(p => p.id === saved.packId);
           if (found) {
-            cwHydratePuzzle(found, 'pack', saved);
+            cwHydratePuzzle(found, 'pack', boardProgress[found.id] || saved);
             return;
           }
         }
@@ -2180,7 +2897,14 @@
     }
 
     window.addEventListener('keydown', e => {
-      if (currentScreen !== 'crossword' || isBankModalOpen()) return;
+      if (e.key === 'Escape') {
+        closeFeedbackOverlay();
+        closePuzzlesModal();
+        closeCluesModal();
+        closeBankModal();
+        return;
+      }
+      if (currentScreen !== 'crossword' || isAnyModalOpen()) return;
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (e.key === 'Backspace') {
         e.preventDefault();
@@ -2197,12 +2921,22 @@
       }
     });
 
+    window.addEventListener('resize', scheduleGridResize);
+    window.addEventListener('orientationchange', scheduleGridResize);
+
     // ==================== INICIALIZAÇÃO ====================
     function init() {
       document.getElementById('header-kuromi').innerHTML = getKuromiSVG('normal');
       document.getElementById('home-kuromi-svg').innerHTML = getKuromiSVG('normal');
       document.getElementById('cw-banner-kuromi').innerHTML = getKuromiSVG('happy');
       document.getElementById('notif-test-kuromi').innerHTML = getKuromiSVG('happy');
+
+      const stage = document.getElementById('cw-grid-stage');
+      if (typeof ResizeObserver === 'function' && stage) {
+        gridResizeObserver = new ResizeObserver(() => resizeCwGrid());
+        gridResizeObserver.observe(stage);
+      }
+
       applyTheme();
       restoreInitialBoard();
       renderHome();
