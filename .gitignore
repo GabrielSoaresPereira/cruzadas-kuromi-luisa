@@ -2,3 +2,6 @@
 android/
 .venv/
 *.log
+*.jks
+*.keystore
+SECRETS_GITHUB.txt
